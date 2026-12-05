@@ -140,7 +140,7 @@
   .page-head p { color: var(--muted); font-size: 1.05rem; line-height: 1.6; margin: 0; }
 
   /* ===================================================
-     FEATURED CURRICULUM CARD: DATA FUNDAMENTALS (PHASE 1)
+     FEATURED CURRICULUM CARDS
      =================================================== */
   .series-card-featured {
     background: #ffffff;
@@ -247,6 +247,10 @@
       grid-template-columns: repeat(11, 1fr);
       gap: 6px;
     }
+    .round-strip-row.cols-7 {
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
   }
 
   .strip-node {
@@ -309,6 +313,15 @@
   .c-9  { background: linear-gradient(135deg, #F97316, #C2410C); }
   .c-10 { background: linear-gradient(135deg, #0D9488, #115E59); }
   .c-11 { background: linear-gradient(135deg, #D97706, #B45309); }
+
+  /* Phase 2 Palette */
+  .p2-1 { background: linear-gradient(135deg, #0EA5E9, #0369A1); }
+  .p2-2 { background: linear-gradient(135deg, #6366F1, #4338CA); }
+  .p2-3 { background: linear-gradient(135deg, #10B981, #047857); }
+  .p2-4 { background: linear-gradient(135deg, #F59E0B, #B45309); }
+  .p2-5 { background: linear-gradient(135deg, #EC4899, #BE185D); }
+  .p2-6 { background: linear-gradient(135deg, #EF4444, #B91C1C); }
+  .p2-7 { background: linear-gradient(135deg, #8B5CF6, #6D28D9); }
 
   .strip-node.upcoming {
     opacity: 0.75;
@@ -596,6 +609,87 @@
       </a>
       <span class="series-meta-note">
         Opens the full radial diagram and curriculum hub on its own page
+      </span>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       FEATURED CURRICULUM: UNDERSTANDING & PREPARING DATA (PHASE 2)
+       =================================================== -->
+  <section class="series-card-featured">
+    <div class="series-card-header">
+      <span class="series-pill">Curriculum Series · Phase 2</span>
+      <span class="series-count-pill">7 Planned Chapters · Coming Soon</span>
+    </div>
+
+    <h2>
+      <a href="understanding-preparing-data.html">
+        Phase 2: Understanding &amp; Preparing Data
+      </a>
+    </h2>
+
+    <p class="series-synopsis">
+      Raw observations are rarely ready for statistical modeling or AI right out of the box. In this 7-chapter Phase 2 curriculum, we learn how to inspect, diagnose, and clean real-world datasets: starting with why we study representative samples rather than entire populations, distinguishing independent predictors from dependent outcomes, and separating discrete counts from continuous measurements. Next, we tackle imperfect data head-on—identifying missingness mechanisms (MCAR, MAR, MNAR), choosing between deletion and imputation, eliminating duplicates and inconsistencies, and enforcing strict practical data types (int, float, string, boolean, datetime).
+    </p>
+
+    <!-- Quick Round Navigation Strip (Clicking any circle previews that upcoming chapter!) -->
+    <div class="round-strip-wrapper">
+      <div class="round-strip-title">
+        <span>🔄</span> Quick Navigation Wheel — Click any number to explore (Coming Soon):
+      </div>
+      <div class="round-strip-row cols-7">
+        <!-- 1 -->
+        <a href="understanding-preparing-data.html#chapter-1" class="strip-node" title="1. Population vs Sample — Why We Sample Instead of Studying Everyone (Coming Soon)">
+          <span class="strip-circle p2-1">1</span>
+          <span class="strip-label">Population</span>
+        </a>
+
+        <!-- 2 -->
+        <a href="understanding-preparing-data.html#chapter-2" class="strip-node" title="2. Variables in Data — Dependent vs Independent (Coming Soon)">
+          <span class="strip-circle p2-2">2</span>
+          <span class="strip-label">Variables</span>
+        </a>
+
+        <!-- 3 -->
+        <a href="understanding-preparing-data.html#chapter-3" class="strip-node" title="3. Discrete vs Continuous Variables (Coming Soon)">
+          <span class="strip-circle p2-3">3</span>
+          <span class="strip-label">Discrete/Cont</span>
+        </a>
+
+        <!-- 4 -->
+        <a href="understanding-preparing-data.html#chapter-4" class="strip-node" title="4. Missing Data — Types (MCAR, MAR, MNAR) and Why It Matters (Coming Soon)">
+          <span class="strip-circle p2-4">4</span>
+          <span class="strip-label">Missing Types</span>
+        </a>
+
+        <!-- 5 -->
+        <a href="understanding-preparing-data.html#chapter-5" class="strip-node" title="5. Handling Missing Data — Deletion vs Imputation (Coming Soon)">
+          <span class="strip-circle p2-5">5</span>
+          <span class="strip-label">Imputation</span>
+        </a>
+
+        <!-- 6 -->
+        <a href="understanding-preparing-data.html#chapter-6" class="strip-node" title="6. Data Cleaning — Duplicates, Errors, Inconsistencies (Coming Soon)">
+          <span class="strip-circle p2-6">6</span>
+          <span class="strip-label">Data Cleaning</span>
+        </a>
+
+        <!-- 7 -->
+        <a href="understanding-preparing-data.html#chapter-7" class="strip-node" title="7. Data Types in Practice — int, float, string, boolean, datetime (Coming Soon)">
+          <span class="strip-circle p2-7">7</span>
+          <span class="strip-label">Data Types</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Launcher to the Dedicated Interactive Wheel Page -->
+    <div class="series-action-row">
+      <a href="understanding-preparing-data.html" class="btn-primary-wheel">
+        <span>Open Phase 2 Learning Wheel</span>
+        <span>→</span>
+      </a>
+      <span class="series-meta-note">
+        Opens the 7-segment radial roadmap &amp; upcoming chapter previews
       </span>
     </div>
   </section>
