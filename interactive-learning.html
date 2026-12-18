@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Learning — Guided Courses &amp; Placement Prep — Dr. Premanand S.</title>
+<meta name="description" content="Choose a subject to master interactively with 4W's & 1H breakdowns, real-time industry applications, placement spotlights, and guided practice levels.">
+<meta name="author" content="Dr. Premanand S.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Interactive Learning — Dr. Premanand S.">
+<meta property="og:description" content="Interactive subject portal featuring 4W's & 1H explanations, placement spotlights, real-world use cases, and guided mastery.">
+<meta property="og:image" content="https://anandprems.github.io/premanand.jpeg">
+<meta property="og:url" content="https://anandprems.github.io/interactive-learning.html">
+
+<link rel="icon" href="premanand.jpeg" type="image/jpeg">
+<meta name="theme-color" content="#1F6459">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #141f24;
+  --paper: #EEF2F1;
+  --paper-alt: #E3E9E7;
+  --paper-card: #FFFFFF;
+  --line: #C6D1CD;
+  --line-light: rgba(198, 209, 205, 0.55);
+  --signal: #2E8C7F;
+  --signal-dark: #1F6459;
+  --signal-light: rgba(46, 140, 127, 0.1);
+  --muted: #5B6B68;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Source Serif 4", "Georgia", serif;
+  font-weight: 600;
+  margin: 0 0 .4em;
+  letter-spacing: -0.015em;
+}
+
+a {
+  color: var(--signal-dark);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+a:hover { text-decoration: underline; }
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header & Navigation */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(238, 242, 241, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+nav.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.brand:hover { text-decoration: none; }
+
+.brand-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--signal);
+  display: block;
+  flex-shrink: 0;
+}
+.brand-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.brand .name { font-family: "Source Serif 4", serif; font-weight: 700; font-size: 1.05rem; }
+.degree-chip {
+  font-size: .68rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--signal-dark);
+  padding: 2px 7px;
+  border-radius: 12px;
+  letter-spacing: .03em;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  font-size: .88rem;
+  font-weight: 500;
+  flex-wrap: wrap;
+}
+nav a { color: var(--ink); padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
+nav a:hover { color: var(--signal-dark); background: rgba(46, 140, 127, 0.08); text-decoration: none; }
+
+/* Hero */
+.learn-hero {
+  padding: 48px 0 28px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--signal-light);
+  color: var(--signal-dark);
+  border: 1px solid rgba(46, 140, 127, 0.25);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.learn-hero h1 {
+  font-size: 2.45rem;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+}
+
+.learn-hero p {
+  max-width: 720px;
+  margin: 0 auto 24px;
+  color: #33413E;
+  font-size: 1.03rem;
+}
+
+/* Method Pillars Strip */
+.method-strip {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.method-chip {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 13px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(20, 31, 36, 0.04);
+}
+
+/* Subject Picker Section */
+.section-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 2px solid var(--signal-light);
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+}
+
+.section-heading-row h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--signal-dark);
+}
+
+.section-heading-row span {
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Subject Cards Grid */
+.subjects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 42px;
+}
+
+@media (max-width: 740px) {
+  .subjects-grid { grid-template-columns: 1fr; }
+}
+
+.subject-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(20, 31, 36, 0.04);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.subject-card.featured-active {
+  border: 2px solid var(--signal);
+  box-shadow: 0 12px 30px rgba(46, 140, 127, 0.12);
+}
+
+.subject-card.featured-active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 180px;
+  height: 100%;
+  background: radial-gradient(circle at top right, rgba(46, 140, 127, 0.09), transparent 72%);
+  pointer-events: none;
+}
+
+.subject-card.featured-active:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(46, 140, 127, 0.18);
+  text-decoration: none;
+}
+
+.subject-card.coming-soon {
+  border-style: dashed;
+  background: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+}
+
+.subject-card.coming-soon:hover {
+  transform: translateY(-2px);
+  border-color: var(--signal);
+  background: #ffffff;
+  text-decoration: none;
+}
+
+.subject-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.course-code-badge {
+  font-family: "Fira Code", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.03em;
+}
+
+.code-oodp {
+  background: linear-gradient(135deg, #1F6459, #2E8C7F);
+  color: #ffffff;
+}
+
+.code-py {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+}
+
+.code-java {
+  background: #FFF7ED;
+  color: #C2410C;
+  border: 1px solid #FED7AA;
+}
+
+.code-c {
+  background: #F5F3FF;
+  color: #6D28D9;
+  border: 1px solid #DDD6FE;
+}
+
+.status-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-planned {
+  background: #ECFDF5;
+  color: #047857;
+  border: 1px solid #6EE7B7;
+}
+
+.status-planned::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+  display: inline-block;
+}
+
+.status-soon {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+
+.subject-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.subject-num-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #ffffff;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.num-1 { background: linear-gradient(135deg, #0D9488, #115E59); }
+.num-2 { background: linear-gradient(135deg, #3B82F6, #1D4ED8); }
+.num-3 { background: linear-gradient(135deg, #F97316, #C2410C); }
+.num-4 { background: linear-gradient(135deg, #8B5CF6, #6D28D9); }
+
+.subject-card h3 {
+  margin: 0;
+  font-size: 1.32rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.subject-desc {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  color: #33413E;
+  line-height: 1.58;
+}
+
+.subject-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.subject-tags span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--paper);
+  border: 1px solid var(--line-light);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.subject-footer-action {
+  padding-top: 14px;
+  border-top: 1px solid var(--line-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.cta-enter {
+  background: var(--signal-dark);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background .2s ease;
+}
+
+.subject-card.featured-active:hover .cta-enter {
+  background: var(--signal);
+}
+
+.cta-soon-text {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.84rem;
+}
+
+/* Coming Soon Toast Banner */
+.soon-notice {
+  display: none;
+  background: #FFFBEB;
+  border: 1px solid #FCD34D;
+  border-left: 4px solid #D97706;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 28px;
+  font-size: 0.92rem;
+  color: #78350F;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.soon-notice.show {
+  display: flex;
+  animation: fadeIn .25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 36px 0 50px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media(max-width: 640px) {
+  nav.wrap { flex-direction: column; gap: 10px; }
+  nav ul { justify-content: center; gap: 10px; font-size: .82rem; }
+  .learn-hero h1 { font-size: 1.95rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-avatar"><img src="premanand.jpeg" alt="Premanand S."></span>
+      <span class="name">Premanand S.</span>
+      <span class="degree-chip">Ph.D.</span>
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#research">Research</a></li>
+      <li><a href="index.html#teaching">Teaching</a></li>
+      <li><a href="interactive-learning.html" style="color:var(--signal-dark);font-weight:700;">Interactive Learning</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <div class="learn-hero">
+    <span class="hero-badge">Interactive Subject Portal · Step 1</span>
+    <h1>Interactive Learning</h1>
+    <p>
+      Which subject would you like to master today? Each course is crafted beyond textbook syntax—connecting core concepts through <strong>4W’s &amp; 1H</strong>, <strong>real-time industry engineering</strong>, <strong>placement interview spotlights</strong>, and progressive practice levels.
+    </p>
+
+    <div class="method-strip">
+      <span class="method-chip">🧭 4W’s &amp; 1H Intuition</span>
+      <span class="method-chip">💼 Placement Spotlight</span>
+      <span class="method-chip">⚡ Real-Time Engineering</span>
+      <span class="method-chip">🎯 Guided Units &amp; Practice</span>
+    </div>
+  </div>
+
+  <!-- Dynamic Notice when clicking a Coming Soon subject -->
+  <div class="soon-notice" id="soonNotice">
+    <span id="soonText">This subject module is currently in preparation. Explore <strong>26CSC1001J — Object Oriented Design and Programming</strong> to preview the interactive format!</span>
+    <a href="courses/oodp.html" style="font-weight:700;white-space:nowrap;">Open OODP →</a>
+  </div>
+
+  <div class="section-heading-row">
+    <h2>Select a Subject</h2>
+    <span>Click a course card to begin</span>
+  </div>
+
+  <div class="subjects-grid">
+
+    <!-- 1. 26CSC1001J - OODP (Active / Planned!) -->
+    <a href="courses/oodp.html" class="subject-card featured-active">
+      <div>
+        <div class="subject-top-row">
+          <span class="course-code-badge code-oodp">26CSC1001J</span>
+          <span class="status-pill status-planned">Planned! · Overview Live</span>
+        </div>
+
+        <div class="subject-title-row">
+          <span class="subject-num-circle num-1">1</span>
+          <h3>Object Oriented Design and Programming (OODP)</h3>
+        </div>
+
+        <p class="subject-desc">
+          Shift from writing linear scripts to architecting living software systems. Explore why OOP exists, how industry giants structure scalable apps, and where OODP decides campus placement interviews.
+        </p>
+
+        <div class="subject-tags">
+          <span>4W’s &amp; 1H</span>
+          <span>Placement Spotlight</span>
+          <span>Real-Time Systems</span>
+          <span>Course Content Next</span>
+        </div>
+      </div>
+
+      <div class="subject-footer-action">
+        <span style="color:var(--signal-dark);">Subject Overview Ready</span>
+        <span class="cta-enter">Explore OODP →</span>
+      </div>
+    </a>
+
+    <!-- 2. Python Programming (Coming Soon!) -->
+    <div class="subject-card coming-soon" onclick="showSoon('Python Programming')">
+      <div>
+        <div class="subject-top-row">
+          <span class="course-code-badge code-py">PYTHON</span>
+          <span class="status-pill status-soon">Coming Soon!</span>
+        </div>
+
+        <div class="subject-title-row">
+          <span class="subject-num-circle num-2">2</span>
+          <h3>Python Programming</h3>
+        </div>
+
+        <p class="subject-desc">
+          From algorithmic thinking and Pythonic data structures to automation, data science foundations, and coding interview patterns.
+        </p>
+
+        <div class="subject-tags">
+          <span>4W’s &amp; 1H</span>
+          <span>Data Structures</span>
+          <span>AI &amp; Automation</span>
+        </div>
+      </div>
+
+      <div class="subject-footer-action">
+        <span class="cta-soon-text">⏳ In Preparation</span>
+        <span style="color:var(--muted);font-size:0.84rem;">Notify / Preview →</span>
+      </div>
+    </div>
+
+    <!-- 3. Problem Solving using Java (Coming Soon!) -->
+    <div class="subject-card coming-soon" onclick="showSoon('Problem Solving using Java')">
+      <div>
+        <div class="subject-top-row">
+          <span class="course-code-badge code-java">JAVA</span>
+          <span class="status-pill status-soon">Coming Soon!</span>
+        </div>
+
+        <div class="subject-title-row">
+          <span class="subject-num-circle num-3">3</span>
+          <h3>Problem Solving using Java</h3>
+        </div>
+
+        <p class="subject-desc">
+          Enterprise-grade programming fundamentals, JVM execution model, collections, exception handling, and object-oriented problem solving.
+        </p>
+
+        <div class="subject-tags">
+          <span>JVM &amp; Core Java</span>
+          <span>Collections</span>
+          <span>Placement Prep</span>
+        </div>
+      </div>
+
+      <div class="subject-footer-action">
+        <span class="cta-soon-text">⏳ In Preparation</span>
+        <span style="color:var(--muted);font-size:0.84rem;">Preview Soon →</span>
+      </div>
+    </div>
+
+    <!-- 4. Programming for Problem Solving (C) (Coming Soon!) -->
+    <div class="subject-card coming-soon" onclick="showSoon('Programming for Problem Solving (C)')">
+      <div>
+        <div class="subject-top-row">
+          <span class="course-code-badge code-c">C / PPS</span>
+          <span class="status-pill status-soon">Coming Soon!</span>
+        </div>
+
+        <div class="subject-title-row">
+          <span class="subject-num-circle num-4">4</span>
+          <h3>Programming for Problem Solving</h3>
+        </div>
+
+        <p class="subject-desc">
+          Build foundational computational intuition from scratch: flowcharts, control logic, memory pointers, arrays, and structured C engineering.
+        </p>
+
+        <div class="subject-tags">
+          <span>Algorithms &amp; Logic</span>
+          <span>Pointers &amp; Memory</span>
+          <span>First-Year Core</span>
+        </div>
+      </div>
+
+      <div class="subject-footer-action">
+        <span class="cta-soon-text">⏳ In Preparation</span>
+        <span style="color:var(--muted);font-size:0.84rem;">Preview Soon →</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;margin-bottom:50px;">
+    <a href="index.html" style="font-weight:600;display:inline-flex;align-items:center;gap:6px;">
+      &larr; Back to Portfolio Home
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    &copy; 2026 Dr. Premanand S. &middot; Interactive Learning Portal &middot; Hosted on GitHub Pages
+  </div>
+</footer>
+
+<script>
+  function showSoon(subjectName) {
+    const notice = document.getElementById('soonNotice');
+    const text = document.getElementById('soonText');
+    text.innerHTML = `<strong>${subjectName}</strong> is marked <em>Coming Soon!</em> &mdash; meanwhile, check out <strong>26CSC1001J &mdash; Object Oriented Design and Programming</strong> to see how each course is structured.`;
+    notice.classList.add('show');
+    notice.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+</script>
+
+</body>
+</html>
