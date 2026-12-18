@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Content — 26CSC1001J OODP — Dr. Premanand S.</title>
+<meta name="description" content="Unit-by-unit course content and upcoming interactive subtopics for 26CSC1001J Object Oriented Design and Programming.">
+<meta name="author" content="Dr. Premanand S.">
+
+<link rel="icon" href="../premanand.jpeg" type="image/jpeg">
+<meta name="theme-color" content="#1F6459">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #141f24;
+  --paper: #EEF2F1;
+  --paper-alt: #E3E9E7;
+  --paper-card: #FFFFFF;
+  --line: #C6D1CD;
+  --line-light: rgba(198, 209, 205, 0.55);
+  --signal: #2E8C7F;
+  --signal-dark: #1F6459;
+  --signal-light: rgba(46, 140, 127, 0.1);
+  --muted: #5B6B68;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Source Serif 4", "Georgia", serif;
+  font-weight: 600;
+  margin: 0 0 .4em;
+  letter-spacing: -0.015em;
+}
+
+a {
+  color: var(--signal-dark);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+a:hover { text-decoration: underline; }
+
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(238, 242, 241, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+nav.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.brand:hover { text-decoration: none; }
+
+.brand-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--signal);
+  display: block;
+  flex-shrink: 0;
+}
+.brand-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.brand .name { font-family: "Source Serif 4", serif; font-weight: 700; font-size: 1.05rem; }
+.degree-chip {
+  font-size: .68rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--signal-dark);
+  padding: 2px 7px;
+  border-radius: 12px;
+  letter-spacing: .03em;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  font-size: .88rem;
+  font-weight: 500;
+  flex-wrap: wrap;
+}
+nav a { color: var(--ink); padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
+nav a:hover { color: var(--signal-dark); background: rgba(46, 140, 127, 0.08); text-decoration: none; }
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 26px 0 18px;
+}
+
+.breadcrumb span.sep { color: var(--line); }
+
+.page-header-box {
+  background: #ffffff;
+  border: 2px solid var(--signal);
+  border-radius: 14px;
+  padding: 28px;
+  margin-bottom: 28px;
+  box-shadow: 0 10px 28px rgba(46, 140, 127, 0.08);
+}
+
+.pill-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 16px;
+  margin-bottom: 10px;
+}
+
+.page-header-box h1 {
+  font-size: 2rem;
+  margin: 0 0 8px;
+}
+
+.page-header-box p {
+  margin: 0;
+  color: #33413E;
+  font-size: 0.96rem;
+}
+
+.units-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.unit-card {
+  background: #ffffff;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.unit-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.unit-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--signal-light);
+  border: 2px solid var(--signal);
+  color: var(--signal-dark);
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.unit-left h3 {
+  margin: 0 0 2px;
+  font-size: 1.12rem;
+  color: var(--ink);
+}
+
+.unit-left p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.unit-status {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #92400E;
+  background: #FEF3C7;
+  border: 1px solid #FDE68A;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.bottom-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 60px;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 36px 0 50px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  nav.wrap { flex-direction: column; gap: 10px; }
+  nav ul { justify-content: center; gap: 10px; font-size: .82rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="../index.html" class="brand">
+      <span class="brand-avatar"><img src="../premanand.jpeg" alt="Premanand S."></span>
+      <span class="name">Premanand S.</span>
+      <span class="degree-chip">Ph.D.</span>
+    </a>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+      <li><a href="../index.html#teaching">Teaching</a></li>
+      <li><a href="../interactive-learning.html" style="color:var(--signal-dark);font-weight:700;">Interactive Learning</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <div class="breadcrumb">
+    <a href="../interactive-learning.html">Interactive Learning</a>
+    <span class="sep">/</span>
+    <a href="oodp.html">26CSC1001J &mdash; OODP</a>
+    <span class="sep">/</span>
+    <span>Course Content</span>
+  </div>
+
+  <div class="page-header-box">
+    <span class="pill-soon">⏳ Syllabus Roadmap · Coming Soon</span>
+    <h1>26CSC1001J — Course Content (Units 1 to 5)</h1>
+    <p>
+      Each unit below will unlock interactive subtopics (<code>4W’s + 1H</code>), concept-check MCQs, a one-page Unit Summary, and a 4-tier <strong>Test Yourself</strong> challenge (Easy Theory, Intermediate, HOTS, and Placement Oriented).
+    </p>
+  </div>
+
+  <div class="units-stack">
+    <div class="unit-card">
+      <div class="unit-left">
+        <span class="unit-circle">U1</span>
+        <div>
+          <h3>Unit 1 — Core Foundations &amp; Object Modeling</h3>
+          <p>Subtopics 1.1, 1.2, 1.3 &middot; 4W’s &amp; 1H + MCQs + Unit 1 Test Yourself</p>
+        </div>
+      </div>
+      <span class="unit-status">In Preparation</span>
+    </div>
+
+    <div class="unit-card">
+      <div class="unit-left">
+        <span class="unit-circle">U2</span>
+        <div>
+          <h3>Unit 2 — Encapsulation, Constructors &amp; Relationships</h3>
+          <p>Subtopics, Practice MCQs, Summary &amp; Placement Questions</p>
+        </div>
+      </div>
+      <span class="unit-status">Coming Soon</span>
+    </div>
+
+    <div class="unit-card">
+      <div class="unit-left">
+        <span class="unit-circle">U3</span>
+        <div>
+          <h3>Unit 3 — Inheritance &amp; Polymorphism</h3>
+          <p>Subtopics, Practice MCQs, Summary &amp; Placement Questions</p>
+        </div>
+      </div>
+      <span class="unit-status">Coming Soon</span>
+    </div>
+
+    <div class="unit-card">
+      <div class="unit-left">
+        <span class="unit-circle">U4</span>
+        <div>
+          <h3>Unit 4 — Abstraction, Interfaces &amp; Exception Safety</h3>
+          <p>Subtopics, Practice MCQs, Summary &amp; Placement Questions</p>
+        </div>
+      </div>
+      <span class="unit-status">Coming Soon</span>
+    </div>
+
+    <div class="unit-card">
+      <div class="unit-left">
+        <span class="unit-circle">U5</span>
+        <div>
+          <h3>Unit 5 — Design Patterns, Collections &amp; Real-World LLD</h3>
+          <p>Subtopics, Practice MCQs, Summary &amp; Placement Questions</p>
+        </div>
+      </div>
+      <span class="unit-status">Coming Soon</span>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <a href="oodp.html">&larr; Back to OODP Overview (4W’s &amp; 1H + Placements)</a>
+    <a href="../interactive-learning.html">All Subjects &rarr;</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    &copy; 2026 Dr. Premanand S. &middot; Interactive Learning &middot; 26CSC1001J OODP
+  </div>
+</footer>
+
+</body>
+</html>
