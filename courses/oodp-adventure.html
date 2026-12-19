@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adventure Quest — Why We Learn OODP — Dr. Premanand S.</title>
+<meta name="theme-color" content="#1F6459">
+<link rel="icon" href="../premanand.jpeg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700&display=swap" rel="stylesheet">
+
+<style>
+:root{--bg:#EEF2F1;--paper:#EEF2F1;--card:#fff;--ink:#141f24;--mute:#5B6B68;--muted:#5B6B68;--line:#C6D1CD;--brand:#1F6459;--signal:#2E8C7F;--signal-dark:#1F6459;--code:#12201e;--codeink:#d7f5ee}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.7}
+h1,h2,h3,h4{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.28}
+a{color:var(--signal-dark);text-decoration:none}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:100;background:rgba(238,242,241,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);flex-shrink:0}
+.brand-avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid var(--signal);display:block;flex-shrink:0}
+.brand-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.brand .name{font-family:"Source Serif 4",serif;font-weight:700;font-size:1.05rem}
+.degree-chip{font-size:.68rem;font-weight:700;color:#fff;background:var(--signal-dark);padding:2px 7px;border-radius:12px;letter-spacing:.03em}
+nav ul{list-style:none;display:flex;align-items:center;gap:14px;margin:0;padding:0;font-size:.88rem;font-weight:500;flex-wrap:wrap}
+nav ul a{color:var(--ink);padding:4px 8px;border-radius:4px;white-space:nowrap}
+nav ul a:hover{color:var(--signal-dark);background:rgba(46,140,127,.08)}
+footer{border-top:1px solid var(--line);padding:36px 0 50px;text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
+@media(max-width:640px){nav.wrap{flex-direction:column;gap:10px}nav ul{justify-content:center;gap:10px;font-size:.82rem}}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+.crumb{font-size:.85rem;color:var(--mute);margin:16px 0 0}.crumb a{color:inherit}
+.sky{position:relative;overflow:hidden;border-radius:22px;margin:14px 0;padding:22px 22px 90px;color:#fff;background:linear-gradient(#3aa0ff,#8fd3ff 70%,#d6f1ff)}
+.hud{display:flex;gap:10px;flex-wrap:wrap;font:700 .78rem/1 monospace;letter-spacing:.06em}
+.hud span{background:rgba(0,0,0,.32);padding:6px 10px;border-radius:8px}
+.sky h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.1;margin:22px 0 8px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.sky p{max-width:620px;font-size:1.05rem;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.cloud{position:absolute;font-size:2.4rem;opacity:.9;animation:fl 18s linear infinite}
+.c1{top:14%;right:-10%}.c2{top:46%;right:-20%;animation-duration:26s;font-size:3rem}
+@keyframes fl{to{transform:translateX(-120vw)}}
+.ground{position:absolute;left:0;right:0;bottom:0;height:64px;background:repeating-linear-gradient(90deg,#b45309 0 38px,#92400e 38px 40px);border-top:16px solid #22c55e}
+.run{position:absolute;bottom:62px;font-size:2.2rem;left:-60px;animation:rn 9s linear infinite}
+.run2{animation-delay:-4s;bottom:62px}
+@keyframes rn{to{left:105%}}
+.coinrow{position:absolute;bottom:120px;left:55%;font-size:1.6rem;letter-spacing:8px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+h2.sec{margin:40px 0 4px;font-size:1.6rem}
+.lead{color:var(--mute);margin:0 0 14px}
+.q{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.q div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.q b{display:block;font-size:1.6rem}
+.q small{color:var(--mute)}
+.chap{background:var(--card);border:1px solid var(--line);border-left:10px solid var(--c);border-radius:18px;margin:22px 0;padding:20px}
+.chap .lv{display:inline-block;background:var(--c);color:#fff;font:700 .75rem monospace;padding:3px 10px;border-radius:8px;letter-spacing:.08em}
+.chap h3{margin:8px 0 6px;font-size:1.35rem}
+.chap .prob{background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:.95rem}
+pre{background:var(--code);color:var(--codeink);padding:12px 14px;border-radius:12px;overflow-x:auto;font-size:.8rem;margin:10px 0}
+.sec-unlock{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:2px dashed var(--c);border-radius:12px;padding:10px 14px;font-size:.88rem}
+.sec-unlock b{color:var(--c)}
+.sec-unlock span{background:var(--c);color:#fff;border-radius:99px;padding:1px 10px;font-size:.76rem}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.blk{border:0;cursor:pointer;font:inherit;text-align:left;border-radius:16px;padding:16px;min-height:150px;color:#fff;background:#f59e0b;box-shadow:0 6px 0 #b45309;transition:.15s}
+.blk:hover{transform:translateY(-3px)}
+.blk .qm{font-size:2.6rem;font-weight:900;display:block;text-align:center}
+.blk .rev{display:none;font-size:.9rem}
+.blk.open{background:#16a34a;box-shadow:0 6px 0 #166534}
+.blk.open .qm{display:none}.blk.open .rev{display:block}
+.road{display:flex;flex-wrap:wrap;gap:0;align-items:center;justify-content:center;margin:18px 0;font-weight:700;font-size:.85rem}
+.road span{background:var(--c);color:#fff;border-radius:10px;padding:8px 12px;margin:4px}
+.road i{font-style:normal;font-size:1.1rem}
+.end{background:linear-gradient(135deg,#1F6459,#2a8f7f 55%,#f59e0b);color:#fff;border-radius:22px;padding:28px;text-align:center;margin:36px 0 10px}
+.end h2{margin:0 0 8px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.btns a{padding:11px 22px;border-radius:12px;font-weight:700;text-decoration:none;background:#fff;color:#1F6459}
+.btns a.alt{background:transparent;color:#fff;border:2px solid #fff}
+.jb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-size:.78rem;font-weight:700}
+.jb span,.jb b{padding:5px 12px;border-radius:99px;text-decoration:none;border:1.5px solid var(--line);color:var(--mute)}
+.jb b{background:#f59e0b;border-color:#f59e0b;color:#1b1464}
+.jb i{font-style:normal;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a href="../index.html" class="brand"><span class="brand-avatar"><img src="../premanand.jpeg" alt="Premanand S."></span><span class="name">Premanand S.</span><span class="degree-chip">Ph.D.</span></a>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+      <li><a href="../index.html#teaching">Teaching</a></li>
+      <li><a href="../interactive-learning.html" style="color:var(--signal-dark);font-weight:700;">Interactive Learning</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="wrap">
+<p class="crumb"><a href="https://anandprems.github.io/interactive-learning.html">Interactive Learning</a> / <a href="https://anandprems.github.io/courses/oodp.html">26CSC1001J OODP</a> / The Story</p>
+<div class="jb"><span>1 Overview</span><i>›</i><span>2 Bonus Stage</span><i>›</i><b>3 The Story</b><i>›</i><span>4 Syllabus</span></div>
+
+<header class="sky">
+<div class="hud"><span>PLAYER: YOU</span><span>🪙 × 00</span><span>❤️ × 3</span><span>WORLD 1-1</span><span>⭐ SCORE 000000</span></div>
+<span class="cloud c1">☁️</span><span class="cloud c2">☁️</span>
+<h1>Nobody hates games. 🎮</h1>
+<p>You have run, jumped, stomped enemies and chased the high score in side-scrolling platform games. But have you ever wondered: <b>who built all that, and how?</b></p>
+<div class="coinrow">🪙🪙🪙</div><span class="run">🏃</span><span class="run run2">👾</span>
+<div class="ground"></div>
+</header>
+
+<h2 class="sec">🕹️ Behind every game screen, a programmer asked these questions</h2>
+<p class="lead">Press start on any platformer and your brain notices only the fun. A programmer notices the problems:</p>
+<div class="q">
+<div><b>🏃</b>How does the hero remember its <i>lives</i> and <i>score</i>?<br><small>Data + behaviour together</small></div>
+<div><b>👾🦅🐢</b>How can 50 enemies all “attack” but each in its own way?<br><small>One command, many behaviours</small></div>
+<div><b>💥</b>What happens if a level file is missing?<br><small>The game must not crash</small></div>
+<div><b>🏆</b>How is the leaderboard sorted in a blink?<br><small>Ready-made data tools</small></div>
+</div>
+
+<h2 class="sec">🗺️ Our adventure: build “Adventure Quest”</h2>
+<p class="lead">An original 2D platformer. We will not just play it; we will build it, one level at a time. Each level secretly unlocks a skill from your syllabus.</p>
+
+<div id="chaps"></div>
+
+<h2 class="sec">❓ Hit the blocks: why are we learning this?</h2>
+<p class="lead">Tap each block to see what is inside.</p>
+<div class="blocks" id="blocks"></div>
+
+<h2 class="sec">🚩 Your roadmap from here</h2>
+<div class="road" id="road"></div>
+
+<section class="end">
+<h2>🎬 That was the teaser trailer!</h2>
+<p style="margin:0 auto;max-width:640px">Hope we are clear on <b>why</b> we are learning Object Oriented Design and Programming, and how the roadmap fits together: design it, build it, extend it, protect it, and scale it. The main film starts on the next page, where every level is broken down topic by topic.</p>
+<div class="btns"><a href="https://anandprems.github.io/courses/oodp-content.html">▶ Press Start: Course Content</a><a class="alt" href="https://anandprems.github.io/courses/oodp-bridge.html">← Bonus Stage</a></div>
+</section>
+</div>
+<footer><div class="wrap">© 2026 Dr. Premanand S. · Interactive Learning · 26CSC1001J OODP</div></footer>
+
+<script>
+var C=[
+["#2563eb","LEVEL 1","🗺️ The Blueprint","Nobody builds a game by typing code on day one. The team first draws a map.",
+"Who are the players? What can they do? Which objects exist (Hero, Enemy, Coin, Level)? How do they talk when the hero touches an enemy?",null,
+"UML and Object-Oriented Software Design","Use case · Class · Activity · Sequence · State chart · Component · Deployment diagrams"],
+["#16a34a","LEVEL 2","🧑‍🚀 Spawn the Hero","Time to bring the hero to life, with a name, 3 lives and a score of 0, and keep cheaters from setting lives to 999.",
+"Create the Player, Enemy and Coin objects. Initialise them properly. Keep a whole row of coins and track every object in memory.",
+"class Player {\nprivate: int lives, score;   // no cheating!\npublic:  Player() : lives(3), score(0) {}\n         void collectCoin() { score += 10; }\n};","Classes, Objects, Constructors, Arrays and Pointers","Encapsulation · Constructors · Arrays of objects · Pointers · Static &amp; dynamic memory"],
+["#ea580c","LEVEL 3","👾 Enemies Everywhere","Walkers, flyers and a giant boss. All are enemies, yet each attacks in a different way. Copying code for each would be a nightmare.",
+"Write the common enemy traits once and let new enemy types inherit them. Then one command, attack(), should do the right thing for each.",
+"Enemy* e[] = { &walker, &flyer, &boss };\nfor (Enemy* x : e) x->attack();  // each behaves differently","Inheritance, Polymorphism and Operator Overloading","Inheritance types · Virtual functions · Abstract classes · Overloading · Friend functions"],
+["#dc2626","LEVEL 4","🛡️ Game Over? Not Today","The player picks level 99, which does not exist. The save file is missing. A crash would ruin the game, so the game must handle it gracefully.",
+"Catch the errors, show a friendly message and keep playing. Also build one reusable inventory that holds coins, keys or power-ups of any type.",
+"try { enterLevel(99); }\ncatch (const invalid_argument& e) {\n  cout << \"Game Error: \" << e.what();\n}","Exceptions and Templates","try · throw · catch · Custom exceptions · Function &amp; class templates"],
+["#7c3aed","LEVEL 5","🏆 The Leaderboard","Thousands of players, thousands of scores. Sort them, search them, count them and undo the last move, all without writing everything from scratch.",
+"Pick the right ready-made container and algorithm, so the game stays fast however big it grows.",
+"map<int,int> leaderboard;   // playerID → score\nleaderboard[101] += 100;\nsort(coins.begin(), coins.end());","STL, Iterators, Containers and Algorithms","vector · list · stack · map · sort · find · count · transform · lambda"]
+];
+var h="",r="";
+C.forEach(function(c,i){
+h+='<section class="chap" style="--c:'+c[0]+'"><span class="lv">'+c[1]+'</span><h3>'+c[2]+'</h3><p>'+c[3]+'</p><div class="prob">🎯 <b>The challenge:</b> '+c[4]+'</div>';
+if(c[5])h+='<pre>'+c[5].replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</pre>';
+h+='<div class="sec-unlock">🔓 <b>Secret unlocked:</b> <span>'+c[6]+'</span><em style="color:var(--mute)">'+c[7]+'</em></div></section>';
+r+=(i?'<i>➜</i>':'')+'<span style="--c:'+c[0]+'">'+c[1].replace("LEVEL ","L")+' '+c[6].split(",")[0].split(" and ")[0]+'</span>';
+});
+r+='<i>➜</i><span style="--c:#f59e0b">🏰 Full Game!</span>';
+document.getElementById("chaps").innerHTML=h;
+document.getElementById("road").innerHTML=r;
+var B=[["💼 Placements","Zoho machine-coding rounds, Amazon design rounds and TCS/Infosys interviews all test how you model real systems with classes."],["📱 Real apps","Swiggy, UPI and games are built from collaborating objects. This is how real software is organised."],["🧹 Clean code","Code that is easy to change and hard to break, so a new enemy or payment type never breaks old features."],["🤝 Teamwork","50 engineers can work on one codebase when each one owns a well-designed class."]];
+document.getElementById("blocks").innerHTML=B.map(function(b){return'<button class="blk" onclick="this.classList.toggle(\'open\')"><span class="qm">?</span><span class="rev"><b>'+b[0]+'</b><br>'+b[1]+'</span></button>'}).join("");
+</script>
+</body>
+</html>
