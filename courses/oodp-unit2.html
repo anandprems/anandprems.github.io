@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2: Classes, Objects, Constructors, Arrays and Pointers — OODP — Dr. Premanand S.</title>
+<style>
+:root{--bg:#EEF2F1;--paper:#EEF2F1;--card:#fff;--ink:#141f24;--mute:#5B6B68;--muted:#5B6B68;--line:#C6D1CD;--brand:#1F6459;--signal:#2E8C7F;--signal-dark:#1F6459;--code:#12201e;--codeink:#d7f5ee}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.7}
+h1,h2,h3,h4{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.28}
+a{color:var(--signal-dark);text-decoration:none}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:100;background:rgba(238,242,241,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);flex-shrink:0}
+.brand-avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid var(--signal);display:block;flex-shrink:0}
+.brand-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.brand .name{font-family:"Source Serif 4",serif;font-weight:700;font-size:1.05rem}
+.degree-chip{font-size:.68rem;font-weight:700;color:#fff;background:var(--signal-dark);padding:2px 7px;border-radius:12px;letter-spacing:.03em}
+nav ul{list-style:none;display:flex;align-items:center;gap:14px;margin:0;padding:0;font-size:.88rem;font-weight:500;flex-wrap:wrap}
+nav ul a{color:var(--ink);padding:4px 8px;border-radius:4px;white-space:nowrap}
+nav ul a:hover{color:var(--signal-dark);background:rgba(46,140,127,.08)}
+footer{border-top:1px solid var(--line);padding:36px 0 50px;text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
+@media(max-width:640px){nav.wrap{flex-direction:column;gap:10px}nav ul{justify-content:center;gap:10px;font-size:.82rem}}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+a{color:inherit}
+.crumb{font-size:.85rem;color:var(--mute);margin:18px 0 0}
+.hero{padding:26px 0 8px}
+.hero h1{font-size:clamp(1.8rem,5vw,2.8rem);margin:6px 0;line-height:1.15}
+.hero p{color:var(--mute);max-width:720px}
+.tag{display:inline-block;background:var(--brand);color:#fff;border-radius:99px;padding:3px 12px;font-size:.78rem}
+.sc{background:linear-gradient(135deg,#1F6459,#2a8f7f 55%,#e8a33d);color:#fff;border-radius:18px;padding:24px;margin:18px 0}
+.sc h2{margin:0 0 6px}.sc ul{columns:2;padding-left:18px;margin:10px 0 0}
+@media(max-width:600px){.sc ul{columns:1}}
+.map{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.map a{flex:1 1 150px;text-decoration:none;border-radius:12px;padding:10px 12px;color:#fff;font-size:.85rem;font-weight:600;background:var(--c)}
+.map a span{display:block;font-weight:400;opacity:.9;font-size:.76rem}
+.unit{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:18px;margin:26px 0;overflow:hidden}
+.uh{padding:22px 22px 6px}
+.uh .n{display:inline-block;background:var(--c);color:#fff;border-radius:10px;padding:2px 12px;font-weight:700;font-size:.8rem}
+.uh h2{margin:8px 0 2px;font-size:1.45rem}
+.uh .sub{color:var(--c);font-weight:700;font-size:.9rem}
+.story{margin:14px 22px;padding:14px 16px;border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:0 12px 12px 0}
+.story b{color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:0 22px}
+.g{border:1px solid var(--line);border-radius:14px;padding:14px}
+.g h4{margin:0 0 4px;color:var(--c);font-size:.98rem}
+.g p{margin:4px 0 8px;font-size:.86rem;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{font-size:.74rem;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink);border-radius:99px;padding:2px 9px}
+pre{background:var(--code);color:var(--codeink);margin:16px 22px;padding:14px;border-radius:12px;overflow-x:auto;font-size:.8rem;line-height:1.5}
+.cap{margin:16px 22px 0;font-size:.8rem;color:var(--mute);font-weight:600}
+.out{margin:16px 0 0;padding:14px 22px;background:var(--c);color:#fff;font-size:.92rem}
+.apps{display:flex;gap:6px;flex-wrap:wrap;padding:0 22px;margin-top:14px}
+.apps span{font-size:.76rem;border:1.5px dashed var(--c);border-radius:8px;padding:3px 9px}
+.journey{display:flex;flex-direction:column;gap:0;margin:20px 0}
+.j{display:flex;gap:14px;align-items:stretch}
+.j i{flex:0 0 46px;display:grid;place-items:center;background:var(--c);color:#fff;font-style:normal;font-weight:800;border-radius:12px;margin:5px 0}
+.j div{flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;margin:5px 0}
+.final{background:linear-gradient(135deg,#1F6459,#2a8f7f);color:#fff;text-align:center;border-radius:18px;padding:26px;margin:20px 0}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0}
+.btns a{background:var(--brand);color:#fff;padding:10px 20px;border-radius:10px;text-decoration:none;font-weight:600}
+.btns a.alt{background:transparent;color:var(--brand);border:2px solid var(--brand)}
+h3.sec{margin:30px 0 0}
+.jb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-size:.78rem;font-weight:700}
+.jb span,.jb b{padding:5px 12px;border-radius:99px;text-decoration:none;border:1.5px solid var(--line);color:var(--mute)}
+.jb b{background:#f59e0b;border-color:#f59e0b;color:#1b1464}
+.jb i{font-style:normal;color:var(--mute)}
+
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:20px 0}
+.uc{display:block;background:var(--card);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:18px;padding:18px;color:var(--ink);transition:.15s}
+.uc:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.1);text-decoration:none}
+.uc .n{display:inline-block;background:var(--c);color:#fff;border-radius:10px;padding:2px 12px;font-weight:700;font-size:.8rem}
+.uc h3{margin:8px 0 2px;font-size:1.12rem}.uc .s{color:var(--c);font-weight:700;font-size:.82rem}
+.uc p{margin:8px 0;font-size:.86rem;color:var(--mute)}
+.uc .go{display:inline-block;background:var(--c);color:#fff;border-radius:99px;padding:5px 14px;font-weight:700;font-size:.82rem}
+.tps{padding:0 22px}
+details.tp{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;background:var(--card);margin:8px 0}
+details.tp summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+details.tp summary::-webkit-details-marker{display:none}
+details.tp summary::after{content:"+";margin-left:auto;color:var(--c);font-weight:800}
+details.tp[open] summary::after{content:"\2013"}
+.tp .no{background:var(--c);color:#fff;border-radius:8px;font-size:.74rem;padding:1px 8px;font-family:monospace}
+.tp .bd{padding:0 14px 12px;font-size:.92rem}.tp .bd p{margin:4px 0}
+.ex{border:2px solid var(--c);background:transparent;color:var(--c);font:700 .82rem inherit;border-radius:99px;padding:5px 14px;cursor:pointer;margin:6px 22px 0}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a href="../index.html" class="brand"><span class="brand-avatar"><img src="../premanand.jpeg" alt="Premanand S."></span><span class="name">Premanand S.</span><span class="degree-chip">Ph.D.</span></a>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+      <li><a href="../index.html#teaching">Teaching</a></li>
+      <li><a href="../interactive-learning.html" style="color:var(--signal-dark);font-weight:700;">Interactive Learning</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="wrap">
+<p class="crumb"><a href="https://anandprems.github.io/interactive-learning.html">Interactive Learning</a> / <a href="https://anandprems.github.io/courses/oodp.html">26CSC1001J OODP</a> / <a href="https://anandprems.github.io/courses/oodp-content.html">Syllabus</a> / Unit 2</p>
+<div class="jb"><span>1 Overview</span><i>›</i><span>2 Bonus Stage</span><i>›</i><span>3 The Story</span><i>›</i><b>4 Syllabus</b></div>
+<section class="unit" style="--c:#16a34a"><div class="uh"><span class="n">Unit 2 of 5</span><h2>🧱 Classes, Objects, Constructors, Arrays and Pointers</h2><div class="sub">Building the C++ foundation</div></div>
+<div class="story"><b>Central scenario: Smart Campus Student Management System.</b><br>Records began as separate variables and arrays. As students multiplied, the data became unmanageable. Now we organise data and operations together in C++.</div>
+<div class="cap">📚 19 sub-topics. Tap a topic to see its scenario and meaning.</div>
+<button class="ex" onclick="var d=document.querySelectorAll('details.tp'),o=this.dataset.o!=='1';d.forEach(function(x){x.open=o});this.dataset.o=o?'1':'0';this.textContent=o?'Collapse all':'Expand all'">Expand all</button>
+<div class="tps" style="margin-top:10px"><details class="tp"><summary><span class="no">01</span>Fundamentals of OOP</summary><div class="bd"><p>🎯 <b>Scenario:</b> College needs a structured way to manage student data</p><p>📘 <b>Meaning:</b> A paradigm that organises programs around objects with data and behaviour</p></div></details><details class="tp"><summary><span class="no">02</span>Encapsulation</summary><div class="bd"><p>🎯 <b>Scenario:</b> Keep student data and operations together</p><p>📘 <b>Meaning:</b> Combines data and methods in a class and controls access</p></div></details><details class="tp"><summary><span class="no">03</span>Inheritance</summary><div class="bd"><p>🎯 <b>Scenario:</b> Student, faculty, admin share person details</p><p>📘 <b>Meaning:</b> A new class acquires properties and behaviour of an existing class</p></div></details><details class="tp"><summary><span class="no">04</span>Polymorphism</summary><div class="bd"><p>🎯 <b>Scenario:</b> Different users perform similar operations differently</p><p>📘 <b>Meaning:</b> One interface, different behaviours</p></div></details><details class="tp"><summary><span class="no">05</span>Abstraction</summary><div class="bd"><p>🎯 <b>Scenario:</b> Registration without exposing internals</p><p>📘 <b>Meaning:</b> Expose essentials, hide implementation</p></div></details><details class="tp"><summary><span class="no">06</span>Classes and Objects</summary><div class="bd"><p>🎯 <b>Scenario:</b> Student class and individual student objects</p><p>📘 <b>Meaning:</b> A class is a blueprint; an object is an instance</p></div></details><details class="tp"><summary><span class="no">07</span>Data members</summary><div class="bd"><p>🎯 <b>Scenario:</b> Student ID, name, department, marks</p><p>📘 <b>Meaning:</b> Variables declared inside a class</p></div></details><details class="tp"><summary><span class="no">08</span>Member functions</summary><div class="bd"><p>🎯 <b>Scenario:</b> Display info, calculate total marks</p><p>📘 <b>Meaning:</b> Operations an object can perform</p></div></details><details class="tp"><summary><span class="no">09</span>Access specifiers</summary><div class="bd"><p>🎯 <b>Scenario:</b> Stop direct changes to marks</p><p>📘 <b>Meaning:</b> public, private and protected control access</p></div></details><details class="tp"><summary><span class="no">10</span>Constructors</summary><div class="bd"><p>🎯 <b>Scenario:</b> Initialise ID, name, department at creation</p><p>📘 <b>Meaning:</b> Special function called automatically when an object is created</p></div></details><details class="tp"><summary><span class="no">11</span>Default / parameterized / copy</summary><div class="bd"><p>🎯 <b>Scenario:</b> Default student, predefined student, copy of a record</p><p>📘 <b>Meaning:</b> No-argument, argument-taking and same-class-object constructors</p></div></details><details class="tp"><summary><span class="no">12</span>Function and constructor overloading</summary><div class="bd"><p>🎯 <b>Scenario:</b> Totals from different numbers of marks</p><p>📘 <b>Meaning:</b> Same name, different parameter lists</p></div></details><details class="tp"><summary><span class="no">13</span>Arrays and data types</summary><div class="bd"><p>🎯 <b>Scenario:</b> Marks for multiple subjects</p><p>📘 <b>Meaning:</b> Same-type elements in contiguous memory</p></div></details><details class="tp"><summary><span class="no">14</span>Arrays of objects</summary><div class="bd"><p>🎯 <b>Scenario:</b> Records for many students</p><p>📘 <b>Meaning:</b> Multiple instances of one class</p></div></details><details class="tp"><summary><span class="no">15</span>Pointers and pointer arithmetic</summary><div class="bd"><p>🎯 <b>Scenario:</b> Access and walk through student data by address</p><p>📘 <b>Meaning:</b> A variable holding an address; arithmetic moves through elements</p></div></details><details class="tp"><summary><span class="no">16</span>Static variables and functions</summary><div class="bd"><p>🎯 <b>Scenario:</b> Count total students created</p><p>📘 <b>Meaning:</b> Class-level members shared by all objects</p></div></details><details class="tp"><summary><span class="no">17</span>Dynamic object creation</summary><div class="bd"><p>🎯 <b>Scenario:</b> Allocate student records when required</p><p>📘 <b>Meaning:</b> Create objects at run time with new</p></div></details><details class="tp"><summary><span class="no">18</span>Type conversion</summary><div class="bd"><p>🎯 <b>Scenario:</b> Marks and percentages across data types</p><p>📘 <b>Meaning:</b> Implicit or explicit change of a value&#x27;s type</p></div></details><details class="tp"><summary><span class="no">19</span>Access control and security</summary><div class="bd"><p>🎯 <b>Scenario:</b> Protect private student information</p><p>📘 <b>Meaning:</b> Restrict which code may use class members</p></div></details></div><div class="cap">💻 One program that grows: class → constructors → arrays of objects → pointers → static members</div><pre>class Student {
+private:
+  int studentID; string name; float marks;
+public:
+  Student() { studentID = 0; name = &quot;Unknown&quot;; marks = 0; }
+  Student(int id, string n, float m) { studentID = id; name = n; marks = m; }
+  void display() { cout &lt;&lt; studentID &lt;&lt; &quot; &quot; &lt;&lt; name &lt;&lt; &quot; &quot; &lt;&lt; marks &lt;&lt; endl; }
+};
+int main() { Student s1; Student s2(101, &quot;Arun&quot;, 85.5); s1.display(); s2.display(); }</pre>
+<div class="cap" style="margin-bottom:6px">🌍 Application scenarios from the syllabus</div><div class="apps"><span>🎓 Student Records</span><span>📊 Marks Totals</span></div>
+<div class="out">🎯 <b>Unit outcome:</b> Create classes, instantiate objects, initialise data and manage collections using arrays and pointers.</div></section>
+<div class="btns"><a class="alt" href="https://anandprems.github.io/courses/oodp-unit1.html">← Unit 1</a><a class="alt" href="https://anandprems.github.io/courses/oodp-content.html">All Units</a><a href="https://anandprems.github.io/courses/oodp-unit3.html">Unit 3 →</a></div></div>
+<footer><div class="wrap">© 2026 Dr. Premanand S. · Interactive Learning · 26CSC1001J OODP</div></footer>
+</body>
+</html>
