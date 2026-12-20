@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1 Summary and Brush-Up — OODP — Dr. Premanand S.</title>
+<style>
+:root{--bg:#EEF2F1;--paper:#EEF2F1;--card:#fff;--ink:#141f24;--mute:#5B6B68;--muted:#5B6B68;--line:#C6D1CD;--brand:#1F6459;--signal:#2E8C7F;--signal-dark:#1F6459;--code:#12201e;--codeink:#d7f5ee}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.7}
+h1,h2,h3,h4{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.28}
+a{color:var(--signal-dark);text-decoration:none}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:100;background:rgba(238,242,241,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);flex-shrink:0}
+.brand-avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid var(--signal);display:block;flex-shrink:0}
+.brand-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.brand .name{font-family:"Source Serif 4",serif;font-weight:700;font-size:1.05rem}
+.degree-chip{font-size:.68rem;font-weight:700;color:#fff;background:var(--signal-dark);padding:2px 7px;border-radius:12px;letter-spacing:.03em}
+nav ul{list-style:none;display:flex;align-items:center;gap:14px;margin:0;padding:0;font-size:.88rem;font-weight:500;flex-wrap:wrap}
+nav ul a{color:var(--ink);padding:4px 8px;border-radius:4px;white-space:nowrap}
+nav ul a:hover{color:var(--signal-dark);background:rgba(46,140,127,.08)}
+footer{border-top:1px solid var(--line);padding:36px 0 50px;text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
+@media(max-width:640px){nav.wrap{flex-direction:column;gap:10px}nav ul{justify-content:center;gap:10px;font-size:.82rem}}
+
+*{box-sizing:border-box}
+.crumb{font-size:.85rem;color:var(--mute);margin:16px 0 0}.crumb a{color:inherit}
+.jb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-size:.78rem;font-weight:700}
+.jb span,.jb b{padding:5px 12px;border-radius:99px;text-decoration:none;border:1.5px solid var(--line);color:var(--mute)}
+.jb b{background:#f59e0b;border-color:#f59e0b;color:#1b1464}
+.jb i{font-style:normal;color:var(--mute)}
+.aq-bridge{position:relative;overflow:hidden;margin:14px 0 30px;border-radius:22px;padding:32px 26px 110px;color:#fff;background:linear-gradient(160deg,#1b1464,#3b2fa8 55%,#7c3aed)}
+.aq-bridge h1{margin:8px 0 12px;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15;color:#fff}
+.aq-tag{display:inline-block;background:#f59e0b;color:#1b1464;font:800 .74rem monospace;letter-spacing:.1em;padding:4px 10px;border-radius:8px}
+.aq-lines{margin:14px 0;max-width:640px;font-size:1.05rem}
+.aq-lines p{margin:8px 0}.aq-lines b{color:#fde68a}
+.aq-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.aq-chips span{background:rgba(255,255,255,.15);border-radius:99px;padding:4px 12px;font-size:.85rem}
+.aq-btn{display:inline-block;margin-top:8px;background:#f59e0b;color:#1b1464;font-weight:800;text-decoration:none;padding:14px 28px;border-radius:14px;box-shadow:0 5px 0 #b45309;transition:.15s}
+.aq-btn:hover{transform:translateY(-2px)}
+.aq-skip{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:.85rem}
+.aq-skip a{color:#e0d7ff}
+.aq-ground{position:absolute;left:0;right:0;bottom:0;height:58px;background:repeating-linear-gradient(90deg,#b45309 0 38px,#92400e 38px 40px);border-top:14px solid #22c55e}
+.aq-run{position:absolute;bottom:56px;left:-60px;font-size:2rem;animation:aqrun 9s linear infinite}
+.aq-run.b{animation-delay:-4.5s}
+.aq-coin{position:absolute;bottom:112px;right:12%;font-size:1.6rem;letter-spacing:8px;animation:aqbob 1.6s ease-in-out infinite}
+@keyframes aqrun{to{left:105%}}@keyframes aqbob{50%{transform:translateY(-10px)}}
+
+.hero2{position:relative;overflow:hidden;border-radius:22px;margin:14px 0;padding:30px 26px;color:#fff;background:linear-gradient(135deg,#0f766e,#2563eb 60%,#7c3aed)}
+.hero2 h1{color:#fff;font-size:clamp(1.8rem,5vw,2.7rem);margin:8px 0}.hero2 p{max-width:660px;margin:6px 0}
+.tg{display:inline-block;background:#f59e0b;color:#1b1464;font:800 .74rem monospace;letter-spacing:.1em;padding:4px 10px;border-radius:8px}
+h2.sec{margin:38px 0 6px;font-size:1.55rem}.lead{color:var(--mute);margin:0 0 14px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:8px;margin:16px 0}
+.flow div{flex:1 1 150px;max-width:210px;background:var(--card);border:2px solid var(--c);border-radius:16px;padding:12px;text-align:center;font-size:.85rem}
+.flow div b{display:block;font-size:1.8rem}.flow i{align-self:center;font-style:normal;font-size:1.4rem;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.cd{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:14px}
+.cd b{font-size:1.5rem}.cd h4{margin:4px 0;color:var(--c)}.cd p{margin:4px 0;font-size:.88rem;color:var(--mute)}
+.note{border-radius:14px;padding:12px 16px;margin:14px 0;background:color-mix(in srgb,var(--c) 10%,transparent);border-left:6px solid var(--c);font-size:.93rem}
+.part{margin:40px 0 4px;padding:12px 18px;border-radius:14px;background:var(--c);color:#fff;font-weight:700;font-size:1.05rem}
+.step{background:var(--card);border:1px solid var(--line);border-left:10px solid var(--c);border-radius:18px;padding:18px 20px;margin:16px 0}
+.step .no{display:inline-block;background:var(--c);color:#fff;font:700 .78rem monospace;padding:3px 10px;border-radius:8px}
+.step h3{margin:6px 0;font-size:1.2rem}.step p{margin:6px 0}
+.term{background:#0b1512;border-radius:12px;margin:10px 0;overflow:hidden}
+.term .tb{display:flex;align-items:center;gap:6px;padding:7px 12px;background:#1d2b27;color:#9bb5b0;font-size:.74rem}
+.term .tb i{width:10px;height:10px;border-radius:50%;background:#f87171}.term .tb i+i{background:#fbbf24}.term .tb i+i+i{background:#34d399}
+.term .tb span{margin-left:8px;flex:1}
+.term button{background:var(--c);color:#fff;border:0;border-radius:8px;padding:3px 10px;font-size:.74rem;font-weight:700;cursor:pointer}
+.term pre{margin:0;padding:12px 14px;color:#d7f5ee;font-size:.84rem;overflow-x:auto}
+.term pre .o{color:#7dd3a8}
+.shot{margin:10px 0}.shot img{max-width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.shot .ph{display:none}
+.shot.missing img{display:none}
+.shot.missing .ph{display:block;border:2px dashed var(--c);border-radius:12px;padding:16px;text-align:center;color:var(--mute);font-size:.85rem;background:color-mix(in srgb,var(--c) 6%,transparent)}
+kbd{background:#e5ebe9;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:.82rem}
+details.fx{border:1px solid var(--line);border-left:6px solid #dc2626;border-radius:12px;background:var(--card);margin:8px 0;padding:10px 14px}
+details.fx summary{cursor:pointer;font-weight:700}
+table.cs{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:.9rem}
+table.cs td,table.cs th{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left}
+table.cs th{background:#1F6459;color:#fff}
+.done{background:linear-gradient(135deg,#1F6459,#2a8f7f 55%,#f59e0b);color:#fff;text-align:center;border-radius:22px;padding:28px;margin:34px 0 10px}
+.done h2{color:#fff;margin:0 0 8px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.btns a{padding:11px 22px;border-radius:12px;font-weight:700;background:#fff;color:#1F6459}
+.btns a.alt{background:transparent;color:#fff;border:2px solid #fff}
+
+.hud2{position:sticky;top:60px;z-index:50;background:#14213d;color:#fff;border-radius:12px;padding:8px 14px;margin:12px 0;font:700 .8rem monospace;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hud2 .bar{flex:1 1 160px;height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.hud2 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fbbf24,#f59e0b);transition:width .3s}
+.story{font-style:italic;color:var(--mute);border-left:4px solid var(--c);padding-left:12px;margin:8px 0 10px}
+.step ol{margin:8px 0 8px 18px;padding:0}.step li{margin:4px 0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin:12px 0}
+.shots .shot{margin:0}.shots .shot img{cursor:zoom-in;width:100%}
+.shot figcaption{font-size:.8rem;color:var(--mute);margin-top:4px}
+.shot.missing .ph{display:block}
+.clear{display:inline-block;margin-top:8px;background:#16a34a;color:#fff;border-radius:99px;padding:3px 14px;font:700 .78rem monospace}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px}
+.video{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff7ed;border:2px dashed #ea580c;border-radius:14px;padding:12px 16px;margin:16px 0;font-size:.92rem}
+
+.hero3{border-radius:22px;margin:14px 0;padding:28px 26px;color:#fff;background:linear-gradient(135deg,#1d4ed8,#2563eb 50%,#7c3aed)}
+.hero3 h1{color:#fff;font-size:clamp(1.8rem,5vw,2.6rem);margin:8px 0}.hero3 p{max-width:680px;margin:6px 0}
+.w4{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.w{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:18px;padding:16px}
+.w .L{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--c);color:#fff;font:800 1.2rem "Source Serif 4",serif}
+.w h3{margin:8px 0 4px;color:var(--c);font-size:1.15rem}.w ul{margin:6px 0 0;padding-left:18px;font-size:.92rem}.w li{margin:4px 0}
+.ana{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:.92rem}
+.ana td{padding:10px 14px;background:var(--card);border:1px solid var(--line)}
+.ana td:first-child{border-radius:12px 0 0 12px;border-right:0;font-weight:600}.ana td:last-child{border-radius:0 12px 12px 0;border-left:0}
+.ana td.ar{width:40px;text-align:center;border-left:0;border-right:0;color:var(--mute)}
+.ana th{padding:6px 14px;text-align:left;color:#fff;background:#1F6459;font-size:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips span{font-size:.8rem;border-radius:99px;padding:3px 11px;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.chips span.st{background:var(--c);color:#fff;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}
+.uml{width:240px;max-width:100%;border:2px solid #1d4ed8;border-radius:6px;background:#fff;font:.82rem monospace;margin:8px 0}
+.uml div{padding:6px 10px;border-bottom:2px solid #1d4ed8}.uml div:last-child{border-bottom:0}.uml .t{text-align:center;font-weight:800;background:#dbeafe}
+.rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:12px 0;font-size:.82rem}
+.rel b{border:2px solid #1d4ed8;background:#dbeafe;border-radius:6px;padding:6px 14px}.rel i{font-style:normal;color:var(--mute)}
+.mf{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.mf div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.9rem}
+.mf b.x{color:#dc2626}.mf b.v{color:#16a34a}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.qz p{margin:0 0 8px;font-weight:600}
+.qz button{display:block;width:100%;text-align:left;font:inherit;background:#f4f7f6;border:2px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;cursor:pointer}
+.qz button.ok{background:#dcfce7;border-color:#16a34a}.qz button.no{background:#fee2e2;border-color:#dc2626}
+.qz .ex{display:none;font-size:.88rem;color:var(--mute);margin-top:6px}
+.take{background:linear-gradient(135deg,#1F6459,#2a8f7f);color:#fff;border-radius:20px;padding:22px 24px;margin:30px 0}
+.take h2{color:#fff;margin:0 0 8px}.take li{margin:5px 0}
+.btns span.dis{padding:11px 22px;border-radius:12px;font-weight:700;background:rgba(255,255,255,.25);color:#fff}
+
+.hero4{border-radius:22px;margin:14px 0;padding:28px 26px;color:#fff;background:linear-gradient(135deg,#0f766e,#16a34a 50%,#2563eb)}
+.hero4 h1{color:#fff;font-size:clamp(1.8rem,5vw,2.6rem);margin:8px 0}.hero4 p{max-width:680px;margin:6px 0}
+.syms{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.syms div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;font-size:.8rem}
+.syms .s{height:54px;display:grid;place-items:center;margin-bottom:6px;font-size:.72rem;font-weight:700;color:#1e3a8a}
+.s.ov span{border:2px solid #1d4ed8;background:#dbeafe;border-radius:50%;padding:10px 16px}
+.s.bx span{border:2px solid #1d4ed8;background:#dbeafe;padding:12px 16px}
+.s.pk span{border:2px solid #1d4ed8;background:#dbeafe;padding:12px 16px;border-top-left-radius:0;position:relative}
+.s.nt span{border:2px solid #ca8a04;background:#fef9c3;padding:12px 16px;border-top-right-radius:14px;color:#713f12}
+.s.cm span{border:2px solid #1d4ed8;background:#dbeafe;padding:12px 16px;box-shadow:-6px 0 0 -2px #1d4ed8}
+.s.ac{font-size:2rem}
+.tabs3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+
+.hero5{border-radius:22px;margin:14px 0;padding:28px 26px;color:#fff;background:linear-gradient(135deg,#be185d,#7c3aed 55%,#2563eb)}
+.hero5 h1{color:#fff;font-size:clamp(1.8rem,5vw,2.6rem);margin:8px 0}.hero5 p{max-width:680px;margin:6px 0}
+.dg{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;margin:12px 0}
+.dg svg{display:block;min-width:620px;width:100%;height:auto}
+.dg text{font-family:Inter,system-ui,sans-serif;font-size:13px;fill:#16302c}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:10px 0}
+.cmp div{border:2px solid var(--c);border-radius:14px;padding:12px 14px;background:var(--card);font-size:.92rem}
+.cmp h4{margin:0 0 4px;color:var(--c)}
+.dg text.lb{fill:#be185d;font-style:italic;font-size:12px;paint-order:stroke;stroke:#f8fafc;stroke-width:4px}
+.dg.mini svg{min-width:460px}
+
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.stg{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:16px;padding:14px}
+.stg h4{margin:0 0 2px;color:var(--c);font-size:1.02rem}.stg p{margin:4px 0 8px;font-size:.88rem;color:var(--mute)}
+.stg .tl a{display:inline-block;margin:2px 3px 2px 0;font-size:.76rem;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--c);color:#fff}
+.tl2{border-left:4px solid var(--line);margin:12px 0 12px 16px;padding-left:22px}
+.tl2 div{position:relative;margin:14px 0;font-size:.93rem}
+.tl2 div::before{content:attr(data-n);position:absolute;left:-41px;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:.76rem;font-weight:800}
+.tl2 b{color:var(--c)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:6px 0;cursor:pointer;font-size:.93rem}
+.chk input{margin-top:5px;accent-color:#16a34a;transform:scale(1.25)}
+.prog{height:12px;border-radius:99px;background:#dfe8e5;overflow:hidden;margin:10px 0 4px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#f59e0b);transition:.3s}
+.score{display:none;margin:14px 0;border-radius:16px;padding:16px 20px;background:#1F6459;color:#fff}
+.score button{margin-top:8px;border:0;border-radius:10px;padding:6px 16px;font-weight:700;cursor:pointer}
+table.cs td a{font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a href="../index.html" class="brand"><span class="brand-avatar"><img src="../premanand.jpeg" alt="Premanand S."></span><span class="name">Premanand S.</span><span class="degree-chip">Ph.D.</span></a>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+      <li><a href="../index.html#teaching">Teaching</a></li>
+      <li><a href="../interactive-learning.html" style="color:var(--signal-dark);font-weight:700;">Interactive Learning</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="wrap">
+<p class="crumb"><a href="https://anandprems.github.io/interactive-learning.html">Interactive Learning</a> / <a href="https://anandprems.github.io/courses/oodp.html">26CSC1001J OODP</a> / <a href="https://anandprems.github.io/courses/oodp-content.html">Syllabus</a> / <a href="https://anandprems.github.io/courses/oodp-unit1.html">Unit 1</a> / Summary</p><div class="jb"><span>1 Overview</span><i>›</i><span>2 Bonus Stage</span><i>›</i><span>3 The Story</span><i>›</i><span>4 Setup</span><i>›</i><b>5 Syllabus</b></div>
+<div class="hero5" style="background:linear-gradient(135deg,#0f766e,#2563eb 50%,#7c3aed)"><span class="tg">📋 UNIT 1 · BRUSH-UP</span><h1>Unit 1 in One Page: The Big Picture</h1><p>You have walked through 16 topics. Now step back and see how they connect: from <b>why we draw</b> to <b>where the software runs</b>. Use this page to revise and clear any doubts before we start coding in Unit 2.</p></div>
+<div class="note" style="--c:#7c3aed">🎮 <b>Game version:</b> Unit 1 gave Adventure Quest its <b>design document</b>: the rulebook (UML), the character list (use cases and classes), the level scripts (activity, sequence, state) and the setup guide (component, deployment). Next we build the game.</div>
+<h2 class="sec">🗺️ The connectivity map</h2><p class="lead">The 16 topics fall into six stages. Each stage answers a question and hands its result to the next. Tap a topic to revisit it.</p><div class="stages"><div class="stg" style="--c:#2563eb"><h4>1 · Why UML?</h4><p>Why draw before you build, and what makes UML work for everyone.</p><div class="tl"><a href="https://anandprems.github.io/courses/oodp-u1-t1.html">1 Purpose</a><a href="https://anandprems.github.io/courses/oodp-u1-t2.html">2 Characteristics</a></div></div><div class="stg" style="--c:#be185d"><h4>2 · Requirements</h4><p>Who uses the system and what they want to achieve.</p><div class="tl"><a href="https://anandprems.github.io/courses/oodp-u1-t3.html">3 Use case diagram</a><a href="https://anandprems.github.io/courses/oodp-u1-t4.html">4 Actors</a><a href="https://anandprems.github.io/courses/oodp-u1-t5.html">5 Use cases</a><a href="https://anandprems.github.io/courses/oodp-u1-t6.html">6 Relationships</a></div></div><div class="stg" style="--c:#16a34a"><h4>3 · Structure</h4><p>What things exist, what they hold, how they connect.</p><div class="tl"><a href="https://anandprems.github.io/courses/oodp-u1-t7.html">7 Class diagram</a><a href="https://anandprems.github.io/courses/oodp-u1-t8.html">8 Attributes and methods</a><a href="https://anandprems.github.io/courses/oodp-u1-t9.html">9 Class relationships</a></div></div><div class="stg" style="--c:#ea580c"><h4>4 · Behaviour</h4><p>How things work, talk and change over time.</p><div class="tl"><a href="https://anandprems.github.io/courses/oodp-u1-t10.html">10 Activity</a><a href="https://anandprems.github.io/courses/oodp-u1-t11.html">11 Sequence</a><a href="https://anandprems.github.io/courses/oodp-u1-t12.html">12 Collaboration</a><a href="https://anandprems.github.io/courses/oodp-u1-t13.html">13 State chart</a></div></div><div class="stg" style="--c:#d97706"><h4>5 · Architecture</h4><p>How the software is organised and where it runs.</p><div class="tl"><a href="https://anandprems.github.io/courses/oodp-u1-t14.html">14 Component</a><a href="https://anandprems.github.io/courses/oodp-u1-t15.html">15 Deployment</a></div></div><div class="stg" style="--c:#0f766e"><h4>6 · Integration</h4><p>How all views fit together and stay consistent.</p><div class="tl"><a href="https://anandprems.github.io/courses/oodp-u1-t16.html">16 UML integration</a></div></div></div>
+<h2 class="sec">🛍️ One feature, the whole unit</h2><p class="lead">Follow <b>Place Order</b> through every stage of the unit.</p><div class="tl2"><div data-n="1" style="--c:#2563eb"><b>Decide to model first.</b> Purpose and characteristics (1–2): draw before coding, using a standard language.</div><div data-n="2" style="--c:#be185d"><b>Who and what.</b> Student, Administrator, Payment Service (4) with goals such as <i>Place Order</i> (3, 5).</div><div data-n="3" style="--c:#be185d"><b>Connect the goals.</b> <i>Checkout</i> includes <i>Make Payment</i>; <i>Apply Coupon</i> extends it (6).</div><div data-n="4" style="--c:#16a34a"><b>Find the things.</b> Cart, Order, Payment, Product (7) with attributes and methods (8).</div><div data-n="5" style="--c:#16a34a"><b>Link the things.</b> Order is composed of OrderLines; Cart has Products (9).</div><div data-n="6" style="--c:#ea580c"><b>Map the process.</b> Purchase workflow with decisions and parallel steps (10).</div><div data-n="7" style="--c:#ea580c"><b>Script the conversation.</b> checkout ➜ createOrder ➜ pay (11, 12).</div><div data-n="8" style="--c:#ea580c"><b>Track the life cycle.</b> Placed ➜ Paid ➜ Shipped ➜ Delivered (13).</div><div data-n="9" style="--c:#d97706"><b>Organise and place.</b> Order module (14) runs on the application server (15).</div><div data-n="10" style="--c:#0f766e"><b>Check it all agrees.</b> Names, operations and states match across diagrams (16).</div></div>
+<h2 class="sec">🔗 Who feeds whom</h2><p class="lead">Diagrams are not isolated. Each one hands something to another, and each one checks the others.</p><table class="cs"><tr><th>From</th><th>To</th><th>What passes along</th></tr><tr><td>Actors ➜ Use cases</td><td>Requirements</td><td>Each actor's goals become use cases</td></tr><tr><td>Use cases ➜ Class diagram</td><td>Structure</td><td>Nouns in use case descriptions suggest classes</td></tr><tr><td>Class diagram ➜ Sequence</td><td>Behaviour</td><td>Each message must be an operation of a class</td></tr><tr><td>Sequence ➜ Class diagram</td><td>Structure</td><td>New messages reveal missing operations</td></tr><tr><td>Class status ↔ State chart</td><td>Behaviour</td><td>States mirror the status attribute</td></tr><tr><td>Class diagram ➜ Component</td><td>Architecture</td><td>Classes are grouped into modules</td></tr><tr><td>Component ➜ Deployment</td><td>Architecture</td><td>Modules are placed on nodes</td></tr><tr><td>Deployment ➜ Requirements</td><td>Loop back</td><td>Hardware limits can change requirements</td></tr></table>
+<h2 class="sec">⚖️ Two families of diagrams</h2><div class="cmp"><div style="--c:#16a34a"><h4>🧱 Structural: what exists</h4><div class='chips' style='--c:#16a34a'><span class='st'>Class (7–9)</span><span class='st'>Component (14)</span><span class='st'>Deployment (15)</span></div></div><div style="--c:#ea580c"><h4>🎬 Behavioural: what happens</h4><div class='chips' style='--c:#ea580c'><span class='st'>Use case (3–6)</span><span class='st'>Activity (10)</span><span class='st'>Sequence (11)</span><span class='st'>Collaboration (12)</span><span class='st'>State chart (13)</span></div></div></div>
+<h2 class="sec">🤔 Easy to mix up</h2><table class="cs"><tr><th>Easy to mix up</th><th>The difference</th></tr><tr><td><b>include</b> vs <b>extend</b></td><td>include = always needed; extend = optional and conditional</td></tr><tr><td><b>aggregation</b> vs <b>composition</b></td><td>Aggregation: parts survive the whole. Composition: parts die with it</td></tr><tr><td><b>sequence</b> vs <b>collaboration</b></td><td>Sequence stresses time order; collaboration stresses links and numbers</td></tr><tr><td><b>activity</b> vs <b>state chart</b></td><td>Activity: steps of a process. State chart: states of one object</td></tr><tr><td><b>component</b> vs <b>deployment</b></td><td>Component: software modules. Deployment: where they run</td></tr><tr><td><b>actor</b> vs <b>class</b></td><td>An actor is outside the system; a class is inside</td></tr><tr><td><b>association</b> vs <b>dependency</b></td><td>Association: lasting link. Dependency: temporary use</td></tr></table>
+<h2 class="sec">✏️ Symbol cheat sheet</h2><table class="cs"><tr><th>Diagram</th><th>Key symbols</th></tr><tr><td>Use case</td><td>Stick figure actor · oval use case · rectangle boundary · dashed «include» / «extend»</td></tr><tr><td>Class</td><td>3-compartment box · + - # · hollow / filled diamond · hollow triangle</td></tr><tr><td>Activity</td><td>● start · rounded action · ◇ decision · bar fork/join · ◉ end</td></tr><tr><td>Sequence</td><td>Lifelines · activation bars · solid call · dashed return</td></tr><tr><td>Collaboration</td><td>Objects · links · numbered messages</td></tr><tr><td>State chart</td><td>● start · rounded state · event [guard] / action · ◉ end</td></tr><tr><td>Component</td><td>Box with tabs · dashed dependency · interface</td></tr><tr><td>Deployment</td><td>3D node · artifact · labelled path</td></tr></table>
+<h2 class="sec">📑 All 16 topics at a glance</h2><table class="cs"><tr><th>#</th><th>Topic</th><th>One-line takeaway</th><th></th></tr><tr><td>1</td><td><b>Purpose of UML</b></td><td>A standard visual language to specify, visualise, construct and document software before coding.</td><td><a href="https://anandprems.github.io/courses/oodp-u1-t1.html">Revisit →</a></td></tr><tr><td>2</td><td><b>Characteristics</b></td><td>Standard, visual, language/process/tool independent, extensible, multi-view, semi-formal, object-oriented.</td><td><a href="https://anandprems.github.io/courses/oodp-u1-t2.html">Revisit →</a></td></tr><tr><td>3</td><td><b>Use Case Diagram</b></td><td>Actors and the goals they achieve, inside a system boundary.</td><td><a href="https://anandprems.github.io/courses/oodp-u1-t3.html">Revisit →</a></td></tr><tr><td>4</td><td><b>Actors</b></td><td>External roles (person, system, device, time), named by role.</td><td><a href="https://anandprems.github.io/courses/oodp-u1-t4.html">Revisit →</a></td></tr><tr><td>5</td><td><b>Use Cases</b></td><td>Verb + noun goals with main, alternate and exception flows.</td><td><a href="https://anandprems.github.io/courses/oodp-u1-t5.html">Revisit →</a></td></tr><tr><td>6</td><td><b>Relationships</b></td><td>Association; include (always); extend (optional); generalization.</td><td><a href="https://anandprems.github.io/courses/oodp-u1-t6.html">Revisit →</a></td></tr><tr><td>7</td><td><b>Class Diagram</b></td><td>Classes with attributes and operations: the blueprint for code.</td><td><a href="https://anandprems.github.io/courses/oodp-u1-t7.html">Revisit →</a></td></tr><tr><td>8</td><td><b>Attributes and Methods</b></td><td>Data (state) and behaviour; + - # visibility; static is underlined.</td><td><a href="https://anandprems.github.io/courses/oodp-u1-t8.html">Revisit →</a></td></tr><tr><td>9</td><td><b>Class Relationships</b></td><td>Association, aggregation, composition, generalization, dependency, realization; multiplicity.</td><td><a href="https://anandprems.github.io/courses/oodp-u1-t9.html">Revisit →</a></td></tr><tr><td>10</td><td><b>Activity Diagram</b></td><td>A workflow: actions, decisions, fork/join, swimlanes.</td><td><a href="https://anandprems.github.io/courses/oodp-u1-t10.html">Revisit →</a></td></tr><tr><td>11</td><td><b>Sequence Diagram</b></td><td>Messages between lifelines in time order; dashed returns.</td><td><a href="https://anandprems.github.io/courses/oodp-u1-t11.html">Revisit →</a></td></tr><tr><td>12</td><td><b>Collaboration Diagram</b></td><td>The same interaction, emphasising links and numbered messages.</td><td><a href="https://anandprems.github.io/courses/oodp-u1-t12.html">Revisit →</a></td></tr><tr><td>13</td><td><b>State Chart</b></td><td>States and event-driven transitions of one object.</td><td><a href="https://anandprems.github.io/courses/oodp-u1-t13.html">Revisit →</a></td></tr><tr><td>14</td><td><b>Component Diagram</b></td><td>Modules, interfaces and dependencies.</td><td><a href="https://anandprems.github.io/courses/oodp-u1-t14.html">Revisit →</a></td></tr><tr><td>15</td><td><b>Deployment Diagram</b></td><td>Nodes, artifacts and communication paths.</td><td><a href="https://anandprems.github.io/courses/oodp-u1-t15.html">Revisit →</a></td></tr><tr><td>16</td><td><b>UML Integration</b></td><td>Eight views of one system, kept consistent.</td><td><a href="https://anandprems.github.io/courses/oodp-u1-t16.html">Revisit →</a></td></tr></table>
+<h2 class="sec">🌉 Bridge to Unit 2: UML to C++</h2><p class="lead">Everything you drew now turns into code.</p><table class="cs"><tr><th>UML</th><th>C++</th></tr><tr><td>Class</td><td><code>class</code></td></tr><tr><td>Attribute</td><td>Data member</td></tr><tr><td>Operation</td><td>Member function</td></tr><tr><td>+ / - / #</td><td><code>public / private / protected</code></td></tr><tr><td>Association / aggregation</td><td>Pointer or member</td></tr><tr><td>Composition</td><td>Member object</td></tr><tr><td>Generalization</td><td><code>class B : public A</code></td></tr><tr><td>State (status)</td><td><code>enum</code> and guarded methods</td></tr><tr><td>Sequence message</td><td>Method call</td></tr></table>
+<h2 class="sec">🧪 Unit 1 self-test</h2><p class="lead">Ten mixed questions. Tap an answer; your score appears at the end.</p><div id="quiz"></div><div class="score" id="score"></div>
+<h2 class="sec">✅ Can you do these?</h2><p class="lead">Tick each skill you are confident about.</p><div class="chk"><label><input type="checkbox" onchange="upd()"> Explain why and when UML is used, and its main characteristics.</label><label><input type="checkbox" onchange="upd()"> Identify actors and write use cases as verb + noun.</label><label><input type="checkbox" onchange="upd()"> Choose between include, extend and generalization.</label><label><input type="checkbox" onchange="upd()"> Draw a class with attributes, methods and visibility.</label><label><input type="checkbox" onchange="upd()"> Pick the right class relationship using the life test.</label><label><input type="checkbox" onchange="upd()"> Show a process as an activity diagram and an interaction as a sequence diagram.</label><label><input type="checkbox" onchange="upd()"> Model an object's life cycle with a state chart.</label><label><input type="checkbox" onchange="upd()"> Explain how component and deployment diagrams differ, and how all diagrams connect.</label></div><div class="prog"><i id="pb"></i></div><p id="pt" style="margin:0;font-size:.9rem;color:var(--mute)">0 of 8 ticked</p>
+<section class="take"><h2>🏁 Unit 1 outcome</h2><ul><li>You can <b>analyse a real-world problem</b> and design its UML representations before implementation.</li><li>You know <b>which diagram answers which question</b>.</li><li>You can keep diagrams <b>consistent</b> and translate them to <b>C++ classes</b>.</li></ul></section>
+<div class="btns" style="margin-top:0"><a href="https://anandprems.github.io/courses/oodp-u1-t16.html" style="background:#1F6459;color:#fff">← Topic 16: UML Integration</a><a href="https://anandprems.github.io/courses/oodp-unit1.html" style="background:#2563eb;color:#fff">Unit 1 topics</a><a href="https://anandprems.github.io/courses/oodp-u1-apps.html" style="background:#ea580c;color:#fff">Next: Applications →</a></div></div>
+<script>
+var Q=[["Which is NOT one of UML's four purposes?", ["Specify", "Visualise", "Compile", "Document"], 2, "The four are specify, visualise, construct and document."], ["Using one class diagram for C++, Java or Python shows UML is…", ["Language independent", "Tool dependent", "Hardware dependent", "Process dependent"], 0, "UML describes the design, not a language."], ["An external Payment Service in a use case diagram is a(n)…", ["Class", "Actor", "Component", "Activity"], 1, "External systems are actors."], ["Use cases are best named as…", ["Nouns", "Verb + noun", "Classes", "Tables"], 1, "They describe goals, so they start with an action."], ["Apply Coupon happens only sometimes. Use…", ["include", "extend", "composition", "dependency"], 1, "Optional behaviour is an extend."], ["In a class box, - before an attribute means…", ["Public", "Private", "Protected", "Static"], 1, "Minus is private."], ["Order is deleted and its OrderLines go too. This is…", ["Aggregation", "Composition", "Association", "Dependency"], 1, "Parts that die with the whole mean composition."], ["Which diagram shows messages in time order?", ["Class", "Sequence", "Component", "Deployment"], 1, "Sequence diagrams run time downward."], ["State chart transitions are labelled with…", ["Events", "Classes", "Servers", "Actors"], 0, "Events trigger transitions between states."], ["Which diagram shows where software runs?", ["Use case", "State chart", "Component", "Deployment"], 3, "Deployment shows nodes and artifacts."]],done,score;
+function build(){done=0;score=0;document.getElementById("score").style.display="none";var h="";Q.forEach(function(q,i){h+='<div class="qz" id="q'+i+'"><p>'+(i+1)+'. '+q[0]+'</p>'+q[1].map(function(o,j){return'<button onclick="ans('+i+','+j+')">'+o+'</button>'}).join("")+'<div class="ex"></div></div>'});document.getElementById("quiz").innerHTML=h}
+function ans(i,j){var q=Q[i],b=document.querySelectorAll("#q"+i+" button");if(b[0].disabled)return;b.forEach(function(x,k){x.disabled=true;if(k==q[2])x.classList.add("ok")});if(j!=q[2])b[j].classList.add("no");else score++;var e=document.querySelector("#q"+i+" .ex");e.style.display="block";e.textContent=(j==q[2]?"✅ Correct. ":"❌ Not quite. ")+q[3];done++;if(done==Q.length){var s=document.getElementById("score");s.style.display="block";s.innerHTML="🎯 You scored "+score+" / "+Q.length+". "+(score>=9?"Excellent! You are ready for Unit 2.":score>=6?"Good. Revisit the topics you missed using the cheat sheet above.":"Revise the topic pages and try again.")+"<br><button onclick='build()'>Try again</button>"}}
+function upd(){var c=document.querySelectorAll(".chk input"),n=0;c.forEach(function(x){if(x.checked)n++});document.getElementById("pb").style.width=(n*100/c.length)+"%";document.getElementById("pt").textContent=n+" of "+c.length+" ticked"+(n==c.length?" 🎉 Unit 1 cleared! On to Unit 2.":"")}
+build();
+</script>
+<footer><div class="wrap">© 2026 Dr. Premanand S. · Interactive Learning · 26CSC1001J OODP</div></footer>
+</body>
+</html>
