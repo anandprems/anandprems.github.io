@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1 Applications — UML at Work — OODP — Dr. Premanand S.</title>
+<style>
+:root{--bg:#EEF2F1;--paper:#EEF2F1;--card:#fff;--ink:#141f24;--mute:#5B6B68;--muted:#5B6B68;--line:#C6D1CD;--brand:#1F6459;--signal:#2E8C7F;--signal-dark:#1F6459;--code:#12201e;--codeink:#d7f5ee}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.7}
+h1,h2,h3,h4{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.28}
+a{color:var(--signal-dark);text-decoration:none}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:100;background:rgba(238,242,241,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);flex-shrink:0}
+.brand-avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid var(--signal);display:block;flex-shrink:0}
+.brand-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.brand .name{font-family:"Source Serif 4",serif;font-weight:700;font-size:1.05rem}
+.degree-chip{font-size:.68rem;font-weight:700;color:#fff;background:var(--signal-dark);padding:2px 7px;border-radius:12px;letter-spacing:.03em}
+nav ul{list-style:none;display:flex;align-items:center;gap:14px;margin:0;padding:0;font-size:.88rem;font-weight:500;flex-wrap:wrap}
+nav ul a{color:var(--ink);padding:4px 8px;border-radius:4px;white-space:nowrap}
+nav ul a:hover{color:var(--signal-dark);background:rgba(46,140,127,.08)}
+footer{border-top:1px solid var(--line);padding:36px 0 50px;text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
+@media(max-width:640px){nav.wrap{flex-direction:column;gap:10px}nav ul{justify-content:center;gap:10px;font-size:.82rem}}
+
+*{box-sizing:border-box}
+.crumb{font-size:.85rem;color:var(--mute);margin:16px 0 0}.crumb a{color:inherit}
+.jb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-size:.78rem;font-weight:700}
+.jb span,.jb b{padding:5px 12px;border-radius:99px;text-decoration:none;border:1.5px solid var(--line);color:var(--mute)}
+.jb b{background:#f59e0b;border-color:#f59e0b;color:#1b1464}
+.jb i{font-style:normal;color:var(--mute)}
+.aq-bridge{position:relative;overflow:hidden;margin:14px 0 30px;border-radius:22px;padding:32px 26px 110px;color:#fff;background:linear-gradient(160deg,#1b1464,#3b2fa8 55%,#7c3aed)}
+.aq-bridge h1{margin:8px 0 12px;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15;color:#fff}
+.aq-tag{display:inline-block;background:#f59e0b;color:#1b1464;font:800 .74rem monospace;letter-spacing:.1em;padding:4px 10px;border-radius:8px}
+.aq-lines{margin:14px 0;max-width:640px;font-size:1.05rem}
+.aq-lines p{margin:8px 0}.aq-lines b{color:#fde68a}
+.aq-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.aq-chips span{background:rgba(255,255,255,.15);border-radius:99px;padding:4px 12px;font-size:.85rem}
+.aq-btn{display:inline-block;margin-top:8px;background:#f59e0b;color:#1b1464;font-weight:800;text-decoration:none;padding:14px 28px;border-radius:14px;box-shadow:0 5px 0 #b45309;transition:.15s}
+.aq-btn:hover{transform:translateY(-2px)}
+.aq-skip{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:.85rem}
+.aq-skip a{color:#e0d7ff}
+.aq-ground{position:absolute;left:0;right:0;bottom:0;height:58px;background:repeating-linear-gradient(90deg,#b45309 0 38px,#92400e 38px 40px);border-top:14px solid #22c55e}
+.aq-run{position:absolute;bottom:56px;left:-60px;font-size:2rem;animation:aqrun 9s linear infinite}
+.aq-run.b{animation-delay:-4.5s}
+.aq-coin{position:absolute;bottom:112px;right:12%;font-size:1.6rem;letter-spacing:8px;animation:aqbob 1.6s ease-in-out infinite}
+@keyframes aqrun{to{left:105%}}@keyframes aqbob{50%{transform:translateY(-10px)}}
+
+.hero2{position:relative;overflow:hidden;border-radius:22px;margin:14px 0;padding:30px 26px;color:#fff;background:linear-gradient(135deg,#0f766e,#2563eb 60%,#7c3aed)}
+.hero2 h1{color:#fff;font-size:clamp(1.8rem,5vw,2.7rem);margin:8px 0}.hero2 p{max-width:660px;margin:6px 0}
+.tg{display:inline-block;background:#f59e0b;color:#1b1464;font:800 .74rem monospace;letter-spacing:.1em;padding:4px 10px;border-radius:8px}
+h2.sec{margin:38px 0 6px;font-size:1.55rem}.lead{color:var(--mute);margin:0 0 14px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:8px;margin:16px 0}
+.flow div{flex:1 1 150px;max-width:210px;background:var(--card);border:2px solid var(--c);border-radius:16px;padding:12px;text-align:center;font-size:.85rem}
+.flow div b{display:block;font-size:1.8rem}.flow i{align-self:center;font-style:normal;font-size:1.4rem;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.cd{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:14px}
+.cd b{font-size:1.5rem}.cd h4{margin:4px 0;color:var(--c)}.cd p{margin:4px 0;font-size:.88rem;color:var(--mute)}
+.note{border-radius:14px;padding:12px 16px;margin:14px 0;background:color-mix(in srgb,var(--c) 10%,transparent);border-left:6px solid var(--c);font-size:.93rem}
+.part{margin:40px 0 4px;padding:12px 18px;border-radius:14px;background:var(--c);color:#fff;font-weight:700;font-size:1.05rem}
+.step{background:var(--card);border:1px solid var(--line);border-left:10px solid var(--c);border-radius:18px;padding:18px 20px;margin:16px 0}
+.step .no{display:inline-block;background:var(--c);color:#fff;font:700 .78rem monospace;padding:3px 10px;border-radius:8px}
+.step h3{margin:6px 0;font-size:1.2rem}.step p{margin:6px 0}
+.term{background:#0b1512;border-radius:12px;margin:10px 0;overflow:hidden}
+.term .tb{display:flex;align-items:center;gap:6px;padding:7px 12px;background:#1d2b27;color:#9bb5b0;font-size:.74rem}
+.term .tb i{width:10px;height:10px;border-radius:50%;background:#f87171}.term .tb i+i{background:#fbbf24}.term .tb i+i+i{background:#34d399}
+.term .tb span{margin-left:8px;flex:1}
+.term button{background:var(--c);color:#fff;border:0;border-radius:8px;padding:3px 10px;font-size:.74rem;font-weight:700;cursor:pointer}
+.term pre{margin:0;padding:12px 14px;color:#d7f5ee;font-size:.84rem;overflow-x:auto}
+.term pre .o{color:#7dd3a8}
+.shot{margin:10px 0}.shot img{max-width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.shot .ph{display:none}
+.shot.missing img{display:none}
+.shot.missing .ph{display:block;border:2px dashed var(--c);border-radius:12px;padding:16px;text-align:center;color:var(--mute);font-size:.85rem;background:color-mix(in srgb,var(--c) 6%,transparent)}
+kbd{background:#e5ebe9;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:.82rem}
+details.fx{border:1px solid var(--line);border-left:6px solid #dc2626;border-radius:12px;background:var(--card);margin:8px 0;padding:10px 14px}
+details.fx summary{cursor:pointer;font-weight:700}
+table.cs{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:.9rem}
+table.cs td,table.cs th{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left}
+table.cs th{background:#1F6459;color:#fff}
+.done{background:linear-gradient(135deg,#1F6459,#2a8f7f 55%,#f59e0b);color:#fff;text-align:center;border-radius:22px;padding:28px;margin:34px 0 10px}
+.done h2{color:#fff;margin:0 0 8px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.btns a{padding:11px 22px;border-radius:12px;font-weight:700;background:#fff;color:#1F6459}
+.btns a.alt{background:transparent;color:#fff;border:2px solid #fff}
+
+.hud2{position:sticky;top:60px;z-index:50;background:#14213d;color:#fff;border-radius:12px;padding:8px 14px;margin:12px 0;font:700 .8rem monospace;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hud2 .bar{flex:1 1 160px;height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.hud2 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fbbf24,#f59e0b);transition:width .3s}
+.story{font-style:italic;color:var(--mute);border-left:4px solid var(--c);padding-left:12px;margin:8px 0 10px}
+.step ol{margin:8px 0 8px 18px;padding:0}.step li{margin:4px 0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin:12px 0}
+.shots .shot{margin:0}.shots .shot img{cursor:zoom-in;width:100%}
+.shot figcaption{font-size:.8rem;color:var(--mute);margin-top:4px}
+.shot.missing .ph{display:block}
+.clear{display:inline-block;margin-top:8px;background:#16a34a;color:#fff;border-radius:99px;padding:3px 14px;font:700 .78rem monospace}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px}
+.video{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff7ed;border:2px dashed #ea580c;border-radius:14px;padding:12px 16px;margin:16px 0;font-size:.92rem}
+
+.hero3{border-radius:22px;margin:14px 0;padding:28px 26px;color:#fff;background:linear-gradient(135deg,#1d4ed8,#2563eb 50%,#7c3aed)}
+.hero3 h1{color:#fff;font-size:clamp(1.8rem,5vw,2.6rem);margin:8px 0}.hero3 p{max-width:680px;margin:6px 0}
+.w4{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.w{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:18px;padding:16px}
+.w .L{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--c);color:#fff;font:800 1.2rem "Source Serif 4",serif}
+.w h3{margin:8px 0 4px;color:var(--c);font-size:1.15rem}.w ul{margin:6px 0 0;padding-left:18px;font-size:.92rem}.w li{margin:4px 0}
+.ana{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:.92rem}
+.ana td{padding:10px 14px;background:var(--card);border:1px solid var(--line)}
+.ana td:first-child{border-radius:12px 0 0 12px;border-right:0;font-weight:600}.ana td:last-child{border-radius:0 12px 12px 0;border-left:0}
+.ana td.ar{width:40px;text-align:center;border-left:0;border-right:0;color:var(--mute)}
+.ana th{padding:6px 14px;text-align:left;color:#fff;background:#1F6459;font-size:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips span{font-size:.8rem;border-radius:99px;padding:3px 11px;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.chips span.st{background:var(--c);color:#fff;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}
+.uml{width:240px;max-width:100%;border:2px solid #1d4ed8;border-radius:6px;background:#fff;font:.82rem monospace;margin:8px 0}
+.uml div{padding:6px 10px;border-bottom:2px solid #1d4ed8}.uml div:last-child{border-bottom:0}.uml .t{text-align:center;font-weight:800;background:#dbeafe}
+.rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:12px 0;font-size:.82rem}
+.rel b{border:2px solid #1d4ed8;background:#dbeafe;border-radius:6px;padding:6px 14px}.rel i{font-style:normal;color:var(--mute)}
+.mf{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.mf div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.9rem}
+.mf b.x{color:#dc2626}.mf b.v{color:#16a34a}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.qz p{margin:0 0 8px;font-weight:600}
+.qz button{display:block;width:100%;text-align:left;font:inherit;background:#f4f7f6;border:2px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;cursor:pointer}
+.qz button.ok{background:#dcfce7;border-color:#16a34a}.qz button.no{background:#fee2e2;border-color:#dc2626}
+.qz .ex{display:none;font-size:.88rem;color:var(--mute);margin-top:6px}
+.take{background:linear-gradient(135deg,#1F6459,#2a8f7f);color:#fff;border-radius:20px;padding:22px 24px;margin:30px 0}
+.take h2{color:#fff;margin:0 0 8px}.take li{margin:5px 0}
+.btns span.dis{padding:11px 22px;border-radius:12px;font-weight:700;background:rgba(255,255,255,.25);color:#fff}
+
+.hero4{border-radius:22px;margin:14px 0;padding:28px 26px;color:#fff;background:linear-gradient(135deg,#0f766e,#16a34a 50%,#2563eb)}
+.hero4 h1{color:#fff;font-size:clamp(1.8rem,5vw,2.6rem);margin:8px 0}.hero4 p{max-width:680px;margin:6px 0}
+.syms{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.syms div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;font-size:.8rem}
+.syms .s{height:54px;display:grid;place-items:center;margin-bottom:6px;font-size:.72rem;font-weight:700;color:#1e3a8a}
+.s.ov span{border:2px solid #1d4ed8;background:#dbeafe;border-radius:50%;padding:10px 16px}
+.s.bx span{border:2px solid #1d4ed8;background:#dbeafe;padding:12px 16px}
+.s.pk span{border:2px solid #1d4ed8;background:#dbeafe;padding:12px 16px;border-top-left-radius:0;position:relative}
+.s.nt span{border:2px solid #ca8a04;background:#fef9c3;padding:12px 16px;border-top-right-radius:14px;color:#713f12}
+.s.cm span{border:2px solid #1d4ed8;background:#dbeafe;padding:12px 16px;box-shadow:-6px 0 0 -2px #1d4ed8}
+.s.ac{font-size:2rem}
+.tabs3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+
+.hero5{border-radius:22px;margin:14px 0;padding:28px 26px;color:#fff;background:linear-gradient(135deg,#be185d,#7c3aed 55%,#2563eb)}
+.hero5 h1{color:#fff;font-size:clamp(1.8rem,5vw,2.6rem);margin:8px 0}.hero5 p{max-width:680px;margin:6px 0}
+.dg{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;margin:12px 0}
+.dg svg{display:block;min-width:620px;width:100%;height:auto}
+.dg text{font-family:Inter,system-ui,sans-serif;font-size:13px;fill:#16302c}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:10px 0}
+.cmp div{border:2px solid var(--c);border-radius:14px;padding:12px 14px;background:var(--card);font-size:.92rem}
+.cmp h4{margin:0 0 4px;color:var(--c)}
+.dg text.lb{fill:#be185d;font-style:italic;font-size:12px;paint-order:stroke;stroke:#f8fafc;stroke-width:4px}
+.dg.mini svg{min-width:460px}
+
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.stg{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:16px;padding:14px}
+.stg h4{margin:0 0 2px;color:var(--c);font-size:1.02rem}.stg p{margin:4px 0 8px;font-size:.88rem;color:var(--mute)}
+.stg .tl a{display:inline-block;margin:2px 3px 2px 0;font-size:.76rem;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--c);color:#fff}
+.tl2{border-left:4px solid var(--line);margin:12px 0 12px 16px;padding-left:22px}
+.tl2 div{position:relative;margin:14px 0;font-size:.93rem}
+.tl2 div::before{content:attr(data-n);position:absolute;left:-41px;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:.76rem;font-weight:800}
+.tl2 b{color:var(--c)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:6px 0;cursor:pointer;font-size:.93rem}
+.chk input{margin-top:5px;accent-color:#16a34a;transform:scale(1.25)}
+.prog{height:12px;border-radius:99px;background:#dfe8e5;overflow:hidden;margin:10px 0 4px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#f59e0b);transition:.3s}
+.score{display:none;margin:14px 0;border-radius:16px;padding:16px 20px;background:#1F6459;color:#fff}
+.score button{margin-top:8px;border:0;border-radius:10px;padding:6px 16px;font-weight:700;cursor:pointer}
+table.cs td a{font-weight:700}
+
+.app{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:18px;padding:18px 20px;margin:22px 0;scroll-margin-top:80px}
+.app h3{margin:4px 0;color:var(--c);font-size:1.3rem}.app .tag2{display:inline-block;background:var(--c);color:#fff;border-radius:99px;font:700 .74rem monospace;padding:3px 12px}
+.app h5{margin:14px 0 4px;font-size:.92rem;color:var(--ink)}
+.app .chips{margin:4px 0}.app .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;align-items:start}
+.try{border:2px dashed var(--c);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:.92rem;background:color-mix(in srgb,var(--c) 7%,transparent)}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pick a{background:var(--c);color:#fff;border-radius:99px;padding:2px 12px;font-size:.78rem;font-weight:700}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.jump a{background:var(--c);color:#fff;border-radius:99px;padding:6px 16px;font-weight:700;font-size:.88rem}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a href="../index.html" class="brand"><span class="brand-avatar"><img src="../premanand.jpeg" alt="Premanand S."></span><span class="name">Premanand S.</span><span class="degree-chip">Ph.D.</span></a>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+      <li><a href="../index.html#teaching">Teaching</a></li>
+      <li><a href="../interactive-learning.html" style="color:var(--signal-dark);font-weight:700;">Interactive Learning</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="wrap">
+<p class="crumb"><a href="https://anandprems.github.io/interactive-learning.html">Interactive Learning</a> / <a href="https://anandprems.github.io/courses/oodp.html">26CSC1001J OODP</a> / <a href="https://anandprems.github.io/courses/oodp-content.html">Syllabus</a> / <a href="https://anandprems.github.io/courses/oodp-unit1.html">Unit 1</a> / Applications</p><div class="jb"><span>1 Overview</span><i>›</i><span>2 Bonus Stage</span><i>›</i><span>3 The Story</span><i>›</i><span>4 Setup</span><i>›</i><b>5 Syllabus</b></div>
+<div class="hero5" style="background:linear-gradient(135deg,#ea580c,#be185d 50%,#7c3aed)"><span class="tg">🌍 UNIT 1 · APPLICATIONS</span><h1>UML at Work: Five Real Applications</h1><p>The syllabus names five applications: Online Shopping, ATM, Vehicle Management, Banking and Student Grade Processing. Here is how each one uses the diagrams you just learned.</p></div>
+<div class="note" style="--c:#ea580c">🧭 <b>How to use this page:</b> read each case, spot the actors and use cases, then try the exercise at the end. The same applications return in Units 2 to 5 as C++ programs.</div>
+<div class="jump"><a href="#shop" style="--c:#2563eb">🛍️ Online Shopping</a><a href="#atm" style="--c:#0f766e">🏧 ATM</a><a href="#vehicle" style="--c:#ea580c">🚗 Vehicle Mgmt</a><a href="#bank" style="--c:#7c3aed">🏦 Banking</a><a href="#grades" style="--c:#16a34a">🎓 Grade Processing</a></div><section class="app" id="shop" style="--c:#2563eb"><span class="tag2">APPLICATION 1</span><h3>🛍️ Online Shopping</h3><p>Students buy books, stationery and uniforms online. This is the running example of the whole unit.</p><div class="row"><div><h5>🧍 Actors</h5><div class="chips" style="--c:#2563eb"><span>Student</span><span>Administrator</span><span>Payment Service</span></div><h5>🎯 Use cases</h5><div class="chips" style="--c:#2563eb"><span>Login</span><span>Search Products</span><span>Add to Cart</span><span>Checkout</span><span>Track Order</span><span>Manage Products</span></div></div><div><h5>📦 Key classes</h5><div style="display:flex;flex-wrap:wrap;gap:8px"><div class="uml"><div class="t">Cart</div><div>- cartID : int</div><div>+ addProduct()<br>+ placeOrder()</div></div><div class="uml"><div class="t">Order</div><div>- orderID : int<br>- status : string</div><div>+ pay()</div></div></div></div></div><h5>🧱 Class diagram (core)</h5><div class="dg mini"><svg viewBox="0 0 520 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Online shopping classes"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#be185d" stroke-width="1.6"/></marker><marker id="op" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#334155" stroke-width="1.6"/></marker><marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#475569" stroke-width="1.5"/></marker><marker id="dia" viewBox="0 0 16 12" refX="15" refY="6" markerWidth="16" markerHeight="12" orient="auto"><path d="M1 6 L8 1 L15 6 L8 11 Z" fill="#fff" stroke="#475569" stroke-width="1.5"/></marker><marker id="fdia" viewBox="0 0 16 12" refX="15" refY="6" markerWidth="16" markerHeight="12" orient="auto"><path d="M1 6 L8 1 L15 6 L8 11 Z" fill="#475569" stroke="#475569" stroke-width="1.5"/></marker><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#334155"/></marker></defs><rect x="5" y="30" width="130" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="70" y="55" text-anchor="middle">Student</text><rect x="195" y="30" width="130" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="260" y="55" text-anchor="middle">Cart</text><rect x="385" y="30" width="130" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="450" y="55" text-anchor="middle">Product</text><rect x="195" y="130" width="130" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="260" y="155" text-anchor="middle">Order</text><rect x="385" y="130" width="130" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="450" y="155" text-anchor="middle">Payment</text><line x1="135" y1="50" x2="195" y2="50" stroke="#475569" stroke-width="1.7"/><text x="165" y="42" text-anchor="middle" class="sm">owns</text><line x1="325" y1="50" x2="385" y2="50" stroke="#475569" stroke-width="1.7"/><text x="355" y="42" text-anchor="middle" class="sm">contains</text><line x1="260" y1="70" x2="260" y2="130" stroke="#475569" stroke-width="1.7"/><text x="270" y="105" text-anchor="start" class="sm">creates</text><line x1="325" y1="150" x2="385" y2="150" stroke="#475569" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#op)"/><text x="355" y="142" text-anchor="middle" class="sm">uses</text></svg></div><h5>🧰 Diagrams that help here</h5><div class="pick" style="--c:#2563eb"><a href="https://anandprems.github.io/courses/oodp-u1-t3.html">T3 Use case</a><a href="https://anandprems.github.io/courses/oodp-u1-t7.html">T7 Class</a><a href="https://anandprems.github.io/courses/oodp-u1-t10.html">T10 Activity</a><a href="https://anandprems.github.io/courses/oodp-u1-t13.html">T13 State chart</a></div><div class="try"><b>✏️ Try it:</b> Add a <b>Coupon</b> class and decide: is it aggregation or association with Order?</div></section><section class="app" id="atm" style="--c:#0f766e"><span class="tag2">APPLICATION 2</span><h3>🏧 ATM</h3><p>A customer inserts a card, enters a PIN, and withdraws cash or checks the balance. The machine talks to the bank's server.</p><div class="row"><div><h5>🧍 Actors</h5><div class="chips" style="--c:#0f766e"><span>Customer</span><span>Bank Server</span><span>Technician</span></div><h5>🎯 Use cases</h5><div class="chips" style="--c:#0f766e"><span>Insert Card</span><span>Verify PIN</span><span>Withdraw Cash</span><span>Check Balance</span><span>Eject Card</span></div></div><div><h5>📦 Key classes</h5><div style="display:flex;flex-wrap:wrap;gap:8px"><div class="uml"><div class="t">ATM</div><div>- cashAvailable : float<br>- state : string</div><div>+ insertCard()<br>+ verifyPIN()</div></div><div class="uml"><div class="t">Account</div><div>- balance : float</div><div>+ withdraw(a)<br>+ getBalance()</div></div></div></div></div><h5>🔁 State chart of the ATM</h5><div class="dg mini"><svg viewBox="0 0 520 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ATM state chart"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#be185d" stroke-width="1.6"/></marker><marker id="op" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#334155" stroke-width="1.6"/></marker><marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#475569" stroke-width="1.5"/></marker><marker id="dia" viewBox="0 0 16 12" refX="15" refY="6" markerWidth="16" markerHeight="12" orient="auto"><path d="M1 6 L8 1 L15 6 L8 11 Z" fill="#fff" stroke="#475569" stroke-width="1.5"/></marker><marker id="fdia" viewBox="0 0 16 12" refX="15" refY="6" markerWidth="16" markerHeight="12" orient="auto"><path d="M1 6 L8 1 L15 6 L8 11 Z" fill="#475569" stroke="#475569" stroke-width="1.5"/></marker><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#334155"/></marker></defs><circle cx="14" cy="60" r="9" fill="#334155"/><line x1="23" y1="60" x2="25" y2="60" stroke="#475569" stroke-width="1.7"/><rect x="25" y="38" width="110" height="44" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="80" y="64" text-anchor="middle">Idle</text><rect x="205" y="38" width="110" height="44" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="260" y="64" text-anchor="middle">Card Inserted</text><rect x="385" y="38" width="110" height="44" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="440" y="64" text-anchor="middle">Authenticated</text><rect x="385" y="138" width="110" height="44" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="440" y="164" text-anchor="middle">Transacting</text><rect x="205" y="128" width="110" height="44" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="260" y="154" text-anchor="middle">Blocked</text><line x1="135" y1="60" x2="205" y2="60" stroke="#475569" stroke-width="1.7" marker-end="url(#op)"/><text x="170" y="52" text-anchor="middle" class="sm">insert card</text><line x1="315" y1="60" x2="385" y2="60" stroke="#475569" stroke-width="1.7" marker-end="url(#op)"/><text x="350" y="52" text-anchor="middle" class="sm">PIN ok</text><line x1="440" y1="82" x2="440" y2="138" stroke="#475569" stroke-width="1.7" marker-end="url(#op)"/><text x="450" y="115" text-anchor="start" class="sm">select</text><line x1="260" y1="82" x2="260" y2="128" stroke="#475569" stroke-width="1.7" marker-end="url(#op)"/><text x="270" y="108" text-anchor="start" class="sm">3 wrong PINs</text><polyline points="440,182 440,215 80,215 80,84" fill="none" stroke="#334155" stroke-width="1.7" marker-end="url(#op)"/><text x="260" y="208" text-anchor="middle" class="sm">eject card</text></svg></div><h5>🧰 Diagrams that help here</h5><div class="pick" style="--c:#0f766e"><a href="https://anandprems.github.io/courses/oodp-u1-t3.html">T3 Use case</a><a href="https://anandprems.github.io/courses/oodp-u1-t11.html">T11 Sequence</a><a href="https://anandprems.github.io/courses/oodp-u1-t13.html">T13 State chart</a></div><div class="try"><b>✏️ Try it:</b> Draw the <b>sequence diagram</b> for Withdraw Cash: Customer, ATM, Bank Server. What message returns when the balance is too low?</div></section><section class="app" id="vehicle" style="--c:#ea580c"><span class="tag2">APPLICATION 3</span><h3>🚗 Vehicle Management</h3><p>A campus keeps track of its cars, bikes and trucks: registration, service history and tax. Common data lives in a base class.</p><div class="row"><div><h5>🧍 Actors</h5><div class="chips" style="--c:#ea580c"><span>Transport Officer</span><span>Driver</span><span>Mechanic</span></div><h5>🎯 Use cases</h5><div class="chips" style="--c:#ea580c"><span>Register Vehicle</span><span>Assign Driver</span><span>Record Service</span><span>Calculate Tax</span></div></div><div><h5>📦 Key classes</h5><div style="display:flex;flex-wrap:wrap;gap:8px"><div class="uml"><div class="t">Vehicle</div><div># regNo : string<br># speed : float</div><div>+ start()<br>+ calculateTax()</div></div><div class="uml"><div class="t">Truck</div><div>- loadCapacity : float</div><div>+ calculateTax()</div></div></div></div></div><h5>🧬 Generalization: one base class, many types</h5><div class="dg mini"><svg viewBox="0 0 520 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vehicle hierarchy"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#be185d" stroke-width="1.6"/></marker><marker id="op" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#334155" stroke-width="1.6"/></marker><marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#475569" stroke-width="1.5"/></marker><marker id="dia" viewBox="0 0 16 12" refX="15" refY="6" markerWidth="16" markerHeight="12" orient="auto"><path d="M1 6 L8 1 L15 6 L8 11 Z" fill="#fff" stroke="#475569" stroke-width="1.5"/></marker><marker id="fdia" viewBox="0 0 16 12" refX="15" refY="6" markerWidth="16" markerHeight="12" orient="auto"><path d="M1 6 L8 1 L15 6 L8 11 Z" fill="#475569" stroke="#475569" stroke-width="1.5"/></marker><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#334155"/></marker></defs><rect x="195" y="10" width="130" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="260" y="35" text-anchor="middle">Vehicle</text><rect x="15" y="120" width="130" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="80" y="145" text-anchor="middle">Car</text><rect x="195" y="120" width="130" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="260" y="145" text-anchor="middle">Bike</text><rect x="375" y="120" width="130" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="440" y="145" text-anchor="middle">Truck</text><line x1="80" y1="120" x2="260" y2="78" stroke="#475569" stroke-width="1.7"/><line x1="260" y1="120" x2="260" y2="78" stroke="#475569" stroke-width="1.7"/><line x1="440" y1="120" x2="260" y2="78" stroke="#475569" stroke-width="1.7"/><polygon points="260,60 249,78 271,78" fill="#fff" stroke="#475569" stroke-width="1.8"/></svg></div><h5>🧰 Diagrams that help here</h5><div class="pick" style="--c:#ea580c"><a href="https://anandprems.github.io/courses/oodp-u1-t7.html">T7 Class</a><a href="https://anandprems.github.io/courses/oodp-u1-t8.html">T8 Attributes and methods</a><a href="https://anandprems.github.io/courses/oodp-u1-t9.html">T9 Class relationships</a></div><div class="try"><b>✏️ Try it:</b> Add a <b>Bus</b> class. Which attributes belong in <b>Vehicle</b> and which only in <b>Bus</b>?</div></section><section class="app" id="bank" style="--c:#7c3aed"><span class="tag2">APPLICATION 4</span><h3>🏦 Banking</h3><p>Customers hold savings or current accounts, deposit, withdraw and transfer money. Each account type has its own rules.</p><div class="row"><div><h5>🧍 Actors</h5><div class="chips" style="--c:#7c3aed"><span>Customer</span><span>Bank Clerk</span><span>Manager</span></div><h5>🎯 Use cases</h5><div class="chips" style="--c:#7c3aed"><span>Open Account</span><span>Deposit</span><span>Withdraw</span><span>Transfer</span><span>View Statement</span></div></div><div><h5>📦 Key classes</h5><div style="display:flex;flex-wrap:wrap;gap:8px"><div class="uml"><div class="t">Account</div><div># accNo : int<br># balance : float</div><div>+ deposit(a)<br>+ withdraw(a)</div></div><div class="uml"><div class="t">SavingsAccount</div><div>- interestRate : float</div><div>+ addInterest()</div></div></div></div></div><h5>🧬 Account hierarchy</h5><div class="dg mini"><svg viewBox="0 0 520 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Generalization diagram"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#be185d" stroke-width="1.6"/></marker><marker id="op" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#334155" stroke-width="1.6"/></marker><marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#475569" stroke-width="1.5"/></marker><marker id="dia" viewBox="0 0 16 12" refX="15" refY="6" markerWidth="16" markerHeight="12" orient="auto"><path d="M1 6 L8 1 L15 6 L8 11 Z" fill="#fff" stroke="#475569" stroke-width="1.5"/></marker><marker id="fdia" viewBox="0 0 16 12" refX="15" refY="6" markerWidth="16" markerHeight="12" orient="auto"><path d="M1 6 L8 1 L15 6 L8 11 Z" fill="#475569" stroke="#475569" stroke-width="1.5"/></marker><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#334155"/></marker></defs><rect x="185" y="10" width="150" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="260" y="35" text-anchor="middle">Account</text><line x1="130" y1="130" x2="260" y2="78" stroke="#475569" stroke-width="1.8"/><rect x="55" y="120" width="150" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="130" y="145" text-anchor="middle">SavingsAccount</text><line x1="390" y1="130" x2="260" y2="78" stroke="#475569" stroke-width="1.8"/><rect x="315" y="120" width="150" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="390" y="145" text-anchor="middle">CurrentAccount</text><polygon points="260,60 249,78 271,78" fill="#fff" stroke="#475569" stroke-width="1.8"/></svg></div><h5>🧰 Diagrams that help here</h5><div class="pick" style="--c:#7c3aed"><a href="https://anandprems.github.io/courses/oodp-u1-t3.html">T3 Use case</a><a href="https://anandprems.github.io/courses/oodp-u1-t6.html">T6 Relationships</a><a href="https://anandprems.github.io/courses/oodp-u1-t9.html">T9 Class relationships</a><a href="https://anandprems.github.io/courses/oodp-u1-t11.html">T11 Sequence</a></div><div class="try"><b>✏️ Try it:</b> Transfer money needs <b>Withdraw</b> and <b>Deposit</b>. Show this with <b>include</b>. Which use case is the base?</div></section><section class="app" id="grades" style="--c:#16a34a"><span class="tag2">APPLICATION 5</span><h3>🎓 Student Grade Processing</h3><p>A department enters marks, checks them, calculates totals and grades, and prints a report. A neat workflow problem.</p><div class="row"><div><h5>🧍 Actors</h5><div class="chips" style="--c:#16a34a"><span>Teacher</span><span>Exam Cell</span><span>Student</span></div><h5>🎯 Use cases</h5><div class="chips" style="--c:#16a34a"><span>Enter Marks</span><span>Calculate Grade</span><span>Generate Report</span><span>View Result</span></div></div><div><h5>📦 Key classes</h5><div style="display:flex;flex-wrap:wrap;gap:8px"><div class="uml"><div class="t">Student</div><div>- rollNo : int<br>- marks : float[ ]</div><div>+ total()<br>+ average()</div></div><div class="uml"><div class="t">GradeSheet</div><div>- grade : char</div><div>+ assignGrade()<br>+ print()</div></div></div></div></div><h5>🔄 Grade processing workflow</h5><div class="flow" style="--c:#7c3aed"><div style="--c:#2563eb"><b>📝</b>Enter marks</div><i>➜</i><div style="--c:#dc2626"><b>⚠️</b>Validate (0–100)</div><i>➜</i><div style="--c:#16a34a"><b>➕</b>Total and average</div><i>➜</i><div style="--c:#ea580c"><b>🏅</b>Assign grade</div><i>➜</i><div style="--c:#0f766e"><b>📄</b>Print report</div></div><h5>🧰 Diagrams that help here</h5><div class="pick" style="--c:#16a34a"><a href="https://anandprems.github.io/courses/oodp-u1-t5.html">T5 Use cases</a><a href="https://anandprems.github.io/courses/oodp-u1-t8.html">T8 Attributes and methods</a><a href="https://anandprems.github.io/courses/oodp-u1-t10.html">T10 Activity</a></div><div class="try"><b>✏️ Try it:</b> Turn the workflow into an <b>activity diagram</b>. Add a decision for marks outside 0 to 100.</div></section>
+<h2 class="sec">🧠 Which diagram for which application?</h2>
+<table class="cs"><tr><th>Application</th><th>Main actors</th><th>Best-fit diagrams</th><th>Why</th></tr><tr><td>🛍️ Online Shopping</td><td>Student, Admin</td><td>Use case, class, activity</td><td>Many features and a purchase workflow</td></tr><tr><td>🏧 ATM</td><td>Customer, Bank</td><td>State chart, sequence</td><td>A strict state flow and a bank conversation</td></tr><tr><td>🚗 Vehicle Mgmt</td><td>Officer, Driver</td><td>Class (generalization)</td><td>Different vehicles share base data</td></tr><tr><td>🏦 Banking</td><td>Customer, Clerk</td><td>Class, sequence, include</td><td>Account types and a transfer built from two steps</td></tr><tr><td>🎓 Grade Processing</td><td>Teacher, Exam Cell</td><td>Activity, class</td><td>A step-by-step calculation process</td></tr></table>
+<section class="take"><h2>🏁 Key takeaways</h2><ul><li>The <b>same UML toolkit</b> works for every application.</li><li>Start with <b>actors and use cases</b>, then <b>classes</b>, then the diagram that fits the problem (state, sequence or activity).</li><li>Shared data points to a <b>base class</b>; a life cycle points to a <b>state chart</b>; a process points to an <b>activity diagram</b>.</li></ul></section>
+<div class="btns" style="margin-top:0"><a href="https://anandprems.github.io/courses/oodp-u1-summary.html" style="background:#1F6459;color:#fff">← Unit 1 Summary</a><a href="https://anandprems.github.io/courses/oodp-unit1.html" style="background:#2563eb;color:#fff">Unit 1 topics</a><a href="https://anandprems.github.io/courses/oodp-unit2.html" style="background:#16a34a;color:#fff">▶ Press Start: Unit 2 →</a></div></div>
+<footer><div class="wrap">© 2026 Dr. Premanand S. · Interactive Learning · 26CSC1001J OODP</div></footer>
+</body>
+</html>
