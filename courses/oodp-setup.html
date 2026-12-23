@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup: Install MSYS2 and VS Code — OODP — Dr. Premanand S.</title>
+<style>
+:root{--bg:#EEF2F1;--paper:#EEF2F1;--card:#fff;--ink:#141f24;--mute:#5B6B68;--muted:#5B6B68;--line:#C6D1CD;--brand:#1F6459;--signal:#2E8C7F;--signal-dark:#1F6459;--code:#12201e;--codeink:#d7f5ee}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.7}
+h1,h2,h3,h4{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.28}
+a{color:var(--signal-dark);text-decoration:none}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:100;background:rgba(238,242,241,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);flex-shrink:0}
+.brand-avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid var(--signal);display:block;flex-shrink:0}
+.brand-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.brand .name{font-family:"Source Serif 4",serif;font-weight:700;font-size:1.05rem}
+.degree-chip{font-size:.68rem;font-weight:700;color:#fff;background:var(--signal-dark);padding:2px 7px;border-radius:12px;letter-spacing:.03em}
+nav ul{list-style:none;display:flex;align-items:center;gap:14px;margin:0;padding:0;font-size:.88rem;font-weight:500;flex-wrap:wrap}
+nav ul a{color:var(--ink);padding:4px 8px;border-radius:4px;white-space:nowrap}
+nav ul a:hover{color:var(--signal-dark);background:rgba(46,140,127,.08)}
+footer{border-top:1px solid var(--line);padding:36px 0 50px;text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
+@media(max-width:640px){nav.wrap{flex-direction:column;gap:10px}nav ul{justify-content:center;gap:10px;font-size:.82rem}}
+
+*{box-sizing:border-box}
+.crumb{font-size:.85rem;color:var(--mute);margin:16px 0 0}.crumb a{color:inherit}
+.jb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-size:.78rem;font-weight:700}
+.jb span,.jb b{padding:5px 12px;border-radius:99px;text-decoration:none;border:1.5px solid var(--line);color:var(--mute)}
+.jb b{background:#f59e0b;border-color:#f59e0b;color:#1b1464}
+.jb i{font-style:normal;color:var(--mute)}
+.aq-bridge{position:relative;overflow:hidden;margin:14px 0 30px;border-radius:22px;padding:32px 26px 110px;color:#fff;background:linear-gradient(160deg,#1b1464,#3b2fa8 55%,#7c3aed)}
+.aq-bridge h1{margin:8px 0 12px;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15;color:#fff}
+.aq-tag{display:inline-block;background:#f59e0b;color:#1b1464;font:800 .74rem monospace;letter-spacing:.1em;padding:4px 10px;border-radius:8px}
+.aq-lines{margin:14px 0;max-width:640px;font-size:1.05rem}
+.aq-lines p{margin:8px 0}.aq-lines b{color:#fde68a}
+.aq-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.aq-chips span{background:rgba(255,255,255,.15);border-radius:99px;padding:4px 12px;font-size:.85rem}
+.aq-btn{display:inline-block;margin-top:8px;background:#f59e0b;color:#1b1464;font-weight:800;text-decoration:none;padding:14px 28px;border-radius:14px;box-shadow:0 5px 0 #b45309;transition:.15s}
+.aq-btn:hover{transform:translateY(-2px)}
+.aq-skip{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:.85rem}
+.aq-skip a{color:#e0d7ff}
+.aq-ground{position:absolute;left:0;right:0;bottom:0;height:58px;background:repeating-linear-gradient(90deg,#b45309 0 38px,#92400e 38px 40px);border-top:14px solid #22c55e}
+.aq-run{position:absolute;bottom:56px;left:-60px;font-size:2rem;animation:aqrun 9s linear infinite}
+.aq-run.b{animation-delay:-4.5s}
+.aq-coin{position:absolute;bottom:112px;right:12%;font-size:1.6rem;letter-spacing:8px;animation:aqbob 1.6s ease-in-out infinite}
+@keyframes aqrun{to{left:105%}}@keyframes aqbob{50%{transform:translateY(-10px)}}
+
+.hero2{position:relative;overflow:hidden;border-radius:22px;margin:14px 0;padding:30px 26px;color:#fff;background:linear-gradient(135deg,#0f766e,#2563eb 60%,#7c3aed)}
+.hero2 h1{color:#fff;font-size:clamp(1.8rem,5vw,2.7rem);margin:8px 0}.hero2 p{max-width:660px;margin:6px 0}
+.tg{display:inline-block;background:#f59e0b;color:#1b1464;font:800 .74rem monospace;letter-spacing:.1em;padding:4px 10px;border-radius:8px}
+h2.sec{margin:38px 0 6px;font-size:1.55rem}.lead{color:var(--mute);margin:0 0 14px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:8px;margin:16px 0}
+.flow div{flex:1 1 150px;max-width:210px;background:var(--card);border:2px solid var(--c);border-radius:16px;padding:12px;text-align:center;font-size:.85rem}
+.flow div b{display:block;font-size:1.8rem}.flow i{align-self:center;font-style:normal;font-size:1.4rem;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.cd{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:14px}
+.cd b{font-size:1.5rem}.cd h4{margin:4px 0;color:var(--c)}.cd p{margin:4px 0;font-size:.88rem;color:var(--mute)}
+.note{border-radius:14px;padding:12px 16px;margin:14px 0;background:color-mix(in srgb,var(--c) 10%,transparent);border-left:6px solid var(--c);font-size:.93rem}
+.part{margin:40px 0 4px;padding:12px 18px;border-radius:14px;background:var(--c);color:#fff;font-weight:700;font-size:1.05rem}
+.step{background:var(--card);border:1px solid var(--line);border-left:10px solid var(--c);border-radius:18px;padding:18px 20px;margin:16px 0}
+.step .no{display:inline-block;background:var(--c);color:#fff;font:700 .78rem monospace;padding:3px 10px;border-radius:8px}
+.step h3{margin:6px 0;font-size:1.2rem}.step p{margin:6px 0}
+.term{background:#0b1512;border-radius:12px;margin:10px 0;overflow:hidden}
+.term .tb{display:flex;align-items:center;gap:6px;padding:7px 12px;background:#1d2b27;color:#9bb5b0;font-size:.74rem}
+.term .tb i{width:10px;height:10px;border-radius:50%;background:#f87171}.term .tb i+i{background:#fbbf24}.term .tb i+i+i{background:#34d399}
+.term .tb span{margin-left:8px;flex:1}
+.term button{background:var(--c);color:#fff;border:0;border-radius:8px;padding:3px 10px;font-size:.74rem;font-weight:700;cursor:pointer}
+.term pre{margin:0;padding:12px 14px;color:#d7f5ee;font-size:.84rem;overflow-x:auto}
+.term pre .o{color:#7dd3a8}
+.shot{margin:10px 0}.shot img{max-width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.shot .ph{display:none}
+.shot.missing img{display:none}
+.shot.missing .ph{display:block;border:2px dashed var(--c);border-radius:12px;padding:16px;text-align:center;color:var(--mute);font-size:.85rem;background:color-mix(in srgb,var(--c) 6%,transparent)}
+kbd{background:#e5ebe9;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:.82rem}
+details.fx{border:1px solid var(--line);border-left:6px solid #dc2626;border-radius:12px;background:var(--card);margin:8px 0;padding:10px 14px}
+details.fx summary{cursor:pointer;font-weight:700}
+table.cs{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:.9rem}
+table.cs td,table.cs th{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left}
+table.cs th{background:#1F6459;color:#fff}
+.done{background:linear-gradient(135deg,#1F6459,#2a8f7f 55%,#f59e0b);color:#fff;text-align:center;border-radius:22px;padding:28px;margin:34px 0 10px}
+.done h2{color:#fff;margin:0 0 8px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.btns a{padding:11px 22px;border-radius:12px;font-weight:700;background:#fff;color:#1F6459}
+.btns a.alt{background:transparent;color:#fff;border:2px solid #fff}
+
+.hud2{position:sticky;top:60px;z-index:50;background:#14213d;color:#fff;border-radius:12px;padding:8px 14px;margin:12px 0;font:700 .8rem monospace;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hud2 .bar{flex:1 1 160px;height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.hud2 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fbbf24,#f59e0b);transition:width .3s}
+.story{font-style:italic;color:var(--mute);border-left:4px solid var(--c);padding-left:12px;margin:8px 0 10px}
+.step ol{margin:8px 0 8px 18px;padding:0}.step li{margin:4px 0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin:12px 0}
+.shots .shot{margin:0}.shots .shot img{cursor:zoom-in;width:100%}
+.shot figcaption{font-size:.8rem;color:var(--mute);margin-top:4px}
+.shot.missing .ph{display:block}
+.clear{display:inline-block;margin-top:8px;background:#16a34a;color:#fff;border-radius:99px;padding:3px 14px;font:700 .78rem monospace}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px}
+.video{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff7ed;border:2px dashed #ea580c;border-radius:14px;padding:12px 16px;margin:16px 0;font-size:.92rem}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a href="../index.html" class="brand"><span class="brand-avatar"><img src="../premanand.jpeg" alt="Premanand S."></span><span class="name">Premanand S.</span><span class="degree-chip">Ph.D.</span></a>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+      <li><a href="../index.html#teaching">Teaching</a></li>
+      <li><a href="../interactive-learning.html" style="color:var(--signal-dark);font-weight:700;">Interactive Learning</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="wrap">
+<p class="crumb"><a href="https://anandprems.github.io/interactive-learning.html">Interactive Learning</a> / <a href="https://anandprems.github.io/courses/oodp.html">26CSC1001J OODP</a> / Setup</p>
+<div class="jb"><span>1 Overview</span><i>›</i><span>2 Bonus Stage</span><i>›</i><span>3 The Story</span><i>›</i><b>4 Setup</b><i>›</i><span>5 Syllabus</span></div>
+<div class="hero2"><span class="tg">🛠️ SETUP STAGE · 12 QUESTS</span><h1>Before the Theory: Prepare Your Hero’s Workshop</h1><p>No gamer plays without a console. No C++ programmer runs code without a compiler. Complete 12 short quests, collect XP, and finish with your first program running.</p></div>
+<h2 class="sec">🧠 Why do we need a compiler?</h2>
+<p class="lead">Your computer understands only machine code (0s and 1s). A compiler is the translator between the C++ you write and the program your computer runs.</p>
+<div class="flow" style="--c:#2563eb"><div><b>📝</b>You write <code>hello.cpp</code><br>(source code)</div><i>➜</i><div style="--c:#7c3aed"><b>⚙️</b><code>g++</code> compiler<br>checks and translates</div><i>➜</i><div style="--c:#ea580c"><b>💾</b><code>hello.exe</code><br>(machine code)</div><i>➜</i><div style="--c:#16a34a"><b>🖥️</b>Output on screen</div></div>
+<div class="note" style="--c:#2563eb">🎮 <b>Game console analogy:</b> a game disc cannot run without a console. Your C++ code cannot run without a compiler. The compiler also catches mistakes, such as a missing semicolon, before your program ever starts.</div>
+<div class="cards">
+<div class="cd" style="--c:#2563eb"><b>🧰</b><h4>MSYS2</h4><p>A toolbox for Windows. It includes <code>pacman</code>, a package manager that installs developer tools with one command.</p></div>
+<div class="cd" style="--c:#7c3aed"><b>⚙️</b><h4>GCC / g++</h4><p>The compiler itself. <code>g++</code> compiles C++ programs into executables.</p></div>
+<div class="cd" style="--c:#dc2626"><b>🐞</b><h4>GDB</h4><p>The debugger. It lets you pause a program and inspect variables to find bugs.</p></div>
+<div class="cd" style="--c:#0f766e"><b>🛣️</b><h4>PATH</h4><p>A list of folders Windows searches for commands. Adding the compiler folder lets you type <code>g++</code> anywhere.</p></div></div>
+<h2 class="sec">💻 What is VS Code and why use it?</h2>
+<p class="lead">Visual Studio Code is a free, lightweight <b>code editor</b> from Microsoft. It is where you write your code. It is an editor, not a compiler, so we pair it with MSYS2.</p>
+<div class="cards">
+<div class="cd" style="--c:#16a34a"><b>🆓</b><h4>Free and light</h4><p>Starts fast and runs well even on modest laptops.</p></div>
+<div class="cd" style="--c:#2563eb"><b>🎨</b><h4>Syntax colours</h4><p>Keywords, strings and comments appear in different colours, so code is easier to read.</p></div>
+<div class="cd" style="--c:#7c3aed"><b>💡</b><h4>IntelliSense</h4><p>Suggests completions and shows function hints as you type.</p></div>
+<div class="cd" style="--c:#dc2626"><b>🔴</b><h4>Error highlighting</h4><p>Red squiggles show mistakes while you are still typing.</p></div>
+<div class="cd" style="--c:#ea580c"><b>⌨️</b><h4>Built-in terminal</h4><p>Compile and run without leaving the editor.</p></div>
+<div class="cd" style="--c:#0f766e"><b>🧩</b><h4>Extensions</h4><p>Add support for C++, Python, Git and more. Also works on Windows, macOS and Linux.</p></div></div>
+
+<div class="video">▶ <b>Prefer watching?</b> A video walkthrough of the MSYS2 installation is here: <a href="https://www.youtube.com/watch?v=-CFrEgDC_9E">watch on YouTube</a>.</div>
+<div class="hud2" id="hud"><span id="qn">QUEST 0/12</span><div class="bar"><i id="xb"></i></div><span id="xp">⭐ XP 0</span></div>
+<div class="part" style="--c:#2563eb">🅰️ World 1: The Compiler Forge (Quests 1 to 7)</div><div class="step" style="--c:#2563eb"><span class="no">QUEST 1</span><h3>🗺️ Find the Forge</h3><p class="story">The village blacksmith whispers: “No hero can craft code without a forge. Find the blueprint at msys2.org.”</p><ol><li>Open <a href='https://www.msys2.org/'><b>msys2.org</b></a> in your browser and scroll to <b>Installation</b>.</li><li>Click the installer button <b>msys2-x86_64-YYYYMMDD.exe</b> (in the screenshot it is <code>msys2-x86_64-20250830.exe</code>). Use the <b>arm64</b> one only if your laptop has an ARM processor.</li><li>MSYS2 needs 64-bit Windows 10 or newer.</li></ol><div class="shots"><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-01.png" alt="The MSYS2 website with the Installation section and the .exe download button" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-01.png</b></div><figcaption>The MSYS2 website with the Installation section and the .exe download button</figcaption></figure></div><span class="clear">🏅 Quest cleared! +100 XP</span></div><div class="step" style="--c:#2563eb"><span class="no">QUEST 2</span><h3>🚪 Open the Forge Gates</h3><p class="story">The gates creak open. Four doors stand between you and the forge fire. Walk through each one.</p><ol><li>Double-click the downloaded <code>.exe</code> and click <b>Next</b> on the Welcome screen.</li><li><b>Installation Folder:</b> keep <code>C:\msys64</code> and click <b>Next</b>.</li><li><b>Start Menu folder:</b> keep <code>MSYS2</code> and click <b>Next</b>.</li><li>Wait while it installs (the bar reaches 100%).</li><li><b>Finished:</b> keep <b>Run MSYS2 now</b> ticked and click <b>Finish</b>.</li></ol><div class="shots"><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-02.png" alt="Installation Folder: keep C:\msys64 and click Next" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-02.png</b></div><figcaption>Installation Folder: keep C:\msys64 and click Next</figcaption></figure><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-03.png" alt="Start Menu folder: keep MSYS2 and click Next" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-03.png</b></div><figcaption>Start Menu folder: keep MSYS2 and click Next</figcaption></figure><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-04.png" alt="Installing MSYS2, wait for the bar to finish" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-04.png</b></div><figcaption>Installing MSYS2, wait for the bar to finish</figcaption></figure><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-05.png" alt="Finished: click Finish" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-05.png</b></div><figcaption>Finished: click Finish</figcaption></figure></div><div class="note" style="--c:#2563eb">💡 Keep the folder as <code>C:\msys64</code>. Quests 5 and 6 depend on this path.</div><span class="clear">🏅 Quest cleared! +100 XP</span></div><div class="step" style="--c:#2563eb"><span class="no">QUEST 3</span><h3>🔮 Summon the Terminal</h3><p class="story">A glowing rune appears: a black window where spells (commands) are cast.</p><ol><li>Press the <b>Windows key</b> and type <b>msys2</b>.</li><li>Open <b>MSYS2 MSYS</b> (the best match). A black terminal window appears.</li></ol><div class="shots"><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-06.png" alt="Start menu search for msys2 showing the MSYS2 apps" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-06.png</b></div><figcaption>Start menu search for msys2 showing the MSYS2 apps</figcaption></figure></div><div class="note" style="--c:#2563eb">ℹ️ The Start menu lists several MSYS2 apps (MSYS, UCRT64, CLANG64, MINGW64). The video uses <b>MSYS2 MSYS</b> for the next command, and that works.</div><span class="clear">🏅 Quest cleared! +100 XP</span></div><div class="step" style="--c:#2563eb"><span class="no">QUEST 4</span><h3>⚔️ Forge Your Weapon</h3><p class="story">Time to craft the legendary sword: the <b>g++</b> compiler. One spell does it.</p><ol><li>In the black window, type or paste the command below and press <kbd>Enter</kbd>.</li><li>You will see a list of <b>17 packages</b> (about 70 MiB to download). When it asks <b>Proceed with installation? [Y/n]</b>, type <kbd>Y</kbd> and press <kbd>Enter</kbd>.</li><li>Wait while the bars reach 100% and files are installed. Continue only when the prompt returns.</li></ol><div class="term" style="--c:#2563eb"><div class="tb"><i></i><i></i><i></i><span>MSYS2 terminal</span><button onclick="cp(this)">Copy</button></div><pre data-raw="pacman -S mingw-w64-ucrt-x86_64-gcc">pacman -S mingw-w64-ucrt-x86_64-gcc
+</pre></div><div class="shots"><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-07.png" alt="The pacman command typed in the MSYS2 terminal" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-07.png</b></div><figcaption>The pacman command typed in the MSYS2 terminal</figcaption></figure><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-08.png" alt="Package list and the Proceed with installation? [Y/n] prompt" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-08.png</b></div><figcaption>Package list and the Proceed with installation? [Y/n] prompt</figcaption></figure><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-09.png" alt="Packages downloading; wait for 100%" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-09.png</b></div><figcaption>Packages downloading; wait for 100%</figcaption></figure></div><div class="note" style="--c:#2563eb">📦 This package contains both <code>gcc</code> and <code>g++</code>. Later, if you want to debug programs, you can add <code>pacman -S mingw-w64-ucrt-x86_64-gdb</code>.</div><span class="clear">🏅 Quest cleared! +100 XP</span></div><div class="step" style="--c:#2563eb"><span class="no">QUEST 5</span><h3>🔍 Find the Treasure Path</h3><p class="story">Every treasure has an address. Yours is hidden inside the forge, in a folder called <b>bin</b>.</p><ol><li>Open <b>File Explorer</b> → <b>This PC</b> → <b>Local Disk (C:)</b> → <b>msys64</b> → <b>ucrt64</b>, then open the <b>bin</b> folder.</li><li>Click the address bar so the path turns blue. It reads <code>C:\msys64\ucrt64\bin</code>.</li><li>Right-click the path and choose <b>Copy</b> (or press <kbd>Ctrl</kbd>+<kbd>C</kbd>). Keep it ready to paste.</li></ol><div class="term" style="--c:#2563eb"><div class="tb"><i></i><i></i><i></i><span>The path to copy</span><button onclick="cp(this)">Copy</button></div><pre data-raw="C:\msys64\ucrt64\bin">C:\msys64\ucrt64\bin
+</pre></div><div class="shots"><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-10.png" alt="Inside C:\msys64, the ucrt64 folder" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-10.png</b></div><figcaption>Inside C:\msys64, the ucrt64 folder</figcaption></figure><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-11.png" alt="The bin folder: click the address bar to select the path" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-11.png</b></div><figcaption>The bin folder: click the address bar to select the path</figcaption></figure><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-12.png" alt="Right-click the path and choose Copy" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-12.png</b></div><figcaption>Right-click the path and choose Copy</figcaption></figure></div><div class="note" style="--c:#2563eb">🧐 Notice <code>g++</code> and <code>gcc</code> in this folder. That is your compiler. Windows just does not know where to find it yet. The next quest fixes that.</div><span class="clear">🏅 Quest cleared! +100 XP</span></div><div class="step" style="--c:#2563eb"><span class="no">QUEST 6</span><h3>🧭 Draw the Map (PATH)</h3><p class="story">Your hero is lost! Windows searches only the folders on its map. Add the forge’s address to the map.</p><ol><li>Press the <b>Windows key</b>, type <b>system environment variables</b> and open <b>Edit the system environment variables</b>.</li><li>In System Properties click <b>Environment Variables…</b>.</li><li>Under <b>User variables</b> select <b>Path</b> (red arrow in the screenshot) and click <b>Edit…</b>.</li><li>Click <b>New</b>, press <kbd>Ctrl</kbd>+<kbd>V</kbd> to paste <code>C:\msys64\ucrt64\bin</code>, then click <b>OK</b> on every window.</li><li><b>If there is no Path under User variables:</b> click <b>New…</b>, set Variable name to <code>Path</code> and Variable value to <code>C:\msys64\ucrt64\bin</code>, then click OK.</li></ol><div class="shots"><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-13.png" alt="Search for “system environment variables” and open it" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-13.png</b></div><figcaption>Search for “system environment variables” and open it</figcaption></figure><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-14.png" alt="System Properties: click Environment Variables" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-14.png</b></div><figcaption>System Properties: click Environment Variables</figcaption></figure><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-15.png" alt="Select Path under User variables" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-15.png</b></div><figcaption>Select Path under User variables</figcaption></figure><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-16.png" alt="Click Edit" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-16.png</b></div><figcaption>Click Edit</figcaption></figure><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-17.png" alt="Click New, then paste the copied path" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-17.png</b></div><figcaption>Click New, then paste the copied path</figcaption></figure><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-18.png" alt="Alternative: create a new user variable named Path" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-18.png</b></div><figcaption>Alternative: create a new user variable named Path</figcaption></figure></div><div class="note" style="--c:#2563eb">⚠️ Click <b>OK</b> in all windows, otherwise the change is lost. Close any open Command Prompt so it picks up the new PATH.</div><span class="clear">🏅 Quest cleared! +150 XP</span></div><div class="step" style="--c:#2563eb"><span class="no">QUEST 7</span><h3>🛡️ Test the Sword</h3><p class="story">The final test of the forge. Swing the sword and see if it answers.</p><ol><li>Open a <b>new</b> Command Prompt (Windows key → type <b>cmd</b> → Enter).</li><li>Type the first command and press <kbd>Enter</kbd>. It should print the GCC version.</li><li>Then run the second command to test the C++ compiler.</li></ol><div class="term" style="--c:#2563eb"><div class="tb"><i></i><i></i><i></i><span>Command Prompt</span><button onclick="cp(this)">Copy</button></div><pre data-raw="gcc --version
+g++ --version">gcc --version
+g++ --version
+<span class="o">g++ (Rev8, Built by MSYS2 project) 15.2.0</span>
+</pre></div><div class="shots"><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-19.png" alt="gcc --version prints the compiler version" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-19.png</b></div><figcaption>gcc --version prints the compiler version</figcaption></figure><figure class="shot" style="--c:#2563eb"><img src="images/setup/shot-20.png" alt="g++ --version prints the C++ compiler version" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-20.png</b></div><figcaption>g++ --version prints the C++ compiler version</figcaption></figure></div><div class="note" style="--c:#2563eb">🎉 <b>The sword answers!</b> Seeing a version number means your compiler is ready. Your version number may be newer than 15.2.0, which is fine. If you see “not recognized”, check the troubleshooting section below.</div><span class="clear">🏅 Quest cleared! +200 XP</span></div>
+<div class="part" style="--c:#16a34a">🅱️ World 2: The VS Code Castle (Quests 8 to 9)</div><div class="step" style="--c:#16a34a"><span class="no">QUEST 8</span><h3>🏰 Build Your Castle</h3><p class="story">Every hero needs a castle: a comfortable place to write spells. This is <b>VS Code</b>.</p><ol><li>Go to <a href='https://code.visualstudio.com'><b>code.visualstudio.com</b></a> and download the Windows installer.</li><li>Run it and keep the defaults. Tick <b>Add to PATH</b> if offered.</li></ol><div class="shots"><figure class="shot" style="--c:#16a34a"><img src="images/setup/shot-21.png" alt="VS Code download page" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-21.png</b></div><figcaption>VS Code download page</figcaption></figure></div><span class="clear">🏅 Quest cleared! +100 XP</span></div><div class="step" style="--c:#16a34a"><span class="no">QUEST 9</span><h3>⭐ Grab a Power-Up</h3><p class="story">A glowing star floats by. Grab it to unlock colours, hints and error detection.</p><ol><li>Open VS Code and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>.</li><li>Search for <b>C/C++</b> (publisher: Microsoft) and click <b>Install</b>.</li></ol><div class="shots"><figure class="shot" style="--c:#16a34a"><img src="images/setup/shot-22.png" alt="Extensions panel with the Microsoft C/C++ extension" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-22.png</b></div><figcaption>Extensions panel with the Microsoft C/C++ extension</figcaption></figure></div><div class="note" style="--c:#16a34a">ℹ️ The extension adds colours, autocomplete and error hints. It does <b>not</b> include the compiler, which you installed in Part A.</div><span class="clear">🏅 Quest cleared! +100 XP</span></div>
+<div class="part" style="--c:#ea580c">🅲 World 3: Your First Spell (Quests 10 to 12)</div><div class="step" style="--c:#ea580c"><span class="no">QUEST 10</span><h3>📁 Open Your Workshop</h3><p class="story">Your castle needs a workshop where spells are stored.</p><ol><li>Open Command Prompt and create a folder, then open it in VS Code:</li></ol><div class="term" style="--c:#ea580c"><div class="tb"><i></i><i></i><i></i><span>Command Prompt</span><button onclick="cp(this)">Copy</button></div><pre data-raw="mkdir projects
+cd projects
+mkdir helloworld
+cd helloworld
+code .">mkdir projects
+cd projects
+mkdir helloworld
+cd helloworld
+code .
+</pre></div><div class="shots"><figure class="shot" style="--c:#ea580c"><img src="images/setup/shot-23.png" alt="VS Code opened on the helloworld folder" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-23.png</b></div><figcaption>VS Code opened on the helloworld folder</figcaption></figure></div><span class="clear">🏅 Quest cleared! +100 XP</span></div><div class="step" style="--c:#ea580c"><span class="no">QUEST 11</span><h3>✍️ Write Your First Spell</h3><p class="story">Time to write your first incantation.</p><ol><li>In VS Code click <b>New File</b>, name it <code>hello.cpp</code>, type the code and save with <kbd>Ctrl</kbd>+<kbd>S</kbd>.</li></ol><div class="term" style="--c:#ea580c"><div class="tb"><i></i><i></i><i></i><span>hello.cpp</span><button onclick="cp(this)">Copy</button></div><pre data-raw="#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; &quot;Hello, Adventure Quest!&quot; &lt;&lt; endl;
+    return 0;
+}">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; &quot;Hello, Adventure Quest!&quot; &lt;&lt; endl;
+    return 0;
+}
+</pre></div><div class="shots"><figure class="shot" style="--c:#ea580c"><img src="images/setup/shot-24.png" alt="hello.cpp open in the VS Code editor" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-24.png</b></div><figcaption>hello.cpp open in the VS Code editor</figcaption></figure></div><span class="clear">🏅 Quest cleared! +100 XP</span></div><div class="step" style="--c:#ea580c"><span class="no">QUEST 12</span><h3>👑 Boss Level: Cast the Spell</h3><p class="story">The final boss: make the compiler translate your spell and run it.</p><ol><li>Open the terminal in VS Code with <kbd>Ctrl</kbd>+<kbd>`</kbd>.</li><li>Type the first command to compile. Then type the second to run.</li></ol><div class="term" style="--c:#ea580c"><div class="tb"><i></i><i></i><i></i><span>VS Code Terminal</span><button onclick="cp(this)">Copy</button></div><pre data-raw="g++ hello.cpp -o hello
+./hello">g++ hello.cpp -o hello
+./hello
+<span class="o">Hello, Adventure Quest!</span>
+</pre></div><div class="shots"><figure class="shot" style="--c:#ea580c"><img src="images/setup/shot-25.png" alt="The terminal printing Hello, Adventure Quest!" onerror="this.parentNode.classList.add('missing')"><div class="ph">📸 Add screenshot: <b>images/setup/shot-25.png</b></div><figcaption>The terminal printing Hello, Adventure Quest!</figcaption></figure></div><div class="note" style="--c:#ea580c">🏆 <b>Boss defeated!</b> In Command Prompt (not PowerShell) type <code>hello</code> instead of <code>./hello</code>.</div><span class="clear">🏅 Quest cleared! +500 XP</span></div>
+<h2 class="sec">🛟 Stuck on a quest?</h2>
+<details class="fx"><summary>“'g++' is not recognized as an internal or external command”</summary><p>The PATH entry (Quest 6) is missing or wrong. Check it is exactly <code>C:\msys64\ucrt64\bin</code>, click OK on every window, then close all Command Prompt windows and open a new one.</p></details>
+<details class="fx"><summary>I cannot find the ucrt64 folder</summary><p>The compiler install in Quest 4 did not finish. Open an MSYS2 terminal and run <code>pacman -S mingw-w64-ucrt-x86_64-gcc</code> again. Wait until the prompt returns.</p></details>
+<details class="fx"><summary>pacman asks something I do not understand</summary><p>Type <b>Y</b> and press Enter when it asks <b>Proceed with installation? [Y/n]</b>. Pressing only Enter also accepts the default, which is Y.</p></details>
+<details class="fx"><summary>VS Code cannot find the compiler</summary><p>Restart VS Code after setting PATH. Then check <code>g++ --version</code> works in a new Command Prompt.</p></details>
+<h2 class="sec">📋 Command cheat sheet</h2>
+<table class="cs"><tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>pacman -S mingw-w64-ucrt-x86_64-gcc</code></td><td>Install the GCC / g++ compiler</td></tr>
+<tr><td><code>gcc --version</code> / <code>g++ --version</code></td><td>Check the compiler is installed</td></tr>
+<tr><td><code>g++ hello.cpp -o hello</code></td><td>Compile hello.cpp into hello.exe</td></tr>
+<tr><td><code>./hello</code> or <code>hello</code></td><td>Run your program</td></tr>
+<tr><td><code>code .</code></td><td>Open the current folder in VS Code</td></tr></table>
+<section class="done"><h2>🏁 All quests cleared! Your workshop is ready.</h2><p style="margin:0 auto;max-width:600px">Your tools are installed and your first program has run. Now let us open the syllabus and choose your first unit.</p>
+<div class="btns"><a href="https://anandprems.github.io/courses/oodp-content.html">▶ Press Start: Choose a Unit</a><a class="alt" href="https://anandprems.github.io/courses/oodp-adventure.html">← The Story</a></div></section>
+</div>
+<script>
+function cp(b){var t=b.parentNode.nextElementSibling.getAttribute("data-raw");try{navigator.clipboard.writeText(t);b.textContent="Copied!";setTimeout(function(){b.textContent="Copy"},1500)}catch(e){b.textContent="Select and copy"}}
+document.addEventListener("click",function(e){var i=e.target;if(i.matches&&i.matches(".shot img")){var z=document.createElement("div");z.className="zoom";z.innerHTML='<img src="'+i.src+'" alt="">';z.onclick=function(){z.remove()};document.body.appendChild(z)}});
+(function(){var S=[].slice.call(document.querySelectorAll(".step")),XP=S.map(function(s){return +s.querySelector(".clear").textContent.replace(/\D/g,"")});
+function u(){var d=0,x=0;S.forEach(function(s,k){if(s.getBoundingClientRect().bottom<window.innerHeight*0.6){d++;x+=XP[k]}});
+document.getElementById("qn").textContent="QUEST "+d+"/"+S.length;document.getElementById("xp").textContent="⭐ XP "+x;document.getElementById("xb").style.width=(d/S.length*100)+"%"}
+window.addEventListener("scroll",u);u()})();
+</script>
+<footer><div class="wrap">© 2026 Dr. Premanand S. · Interactive Learning · 26CSC1001J OODP</div></footer>
+</body>
+</html>
