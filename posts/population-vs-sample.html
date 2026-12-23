@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Population vs Sample — Why We Sample Instead of Studying Everyone — Premanand S.</title>
+
+<meta name="description" content="A complete, intuitive, and mathematical guide to Population vs Sample: parameters vs statistics, Bessel's correction, Central Limit Theorem, Cochran's sample size formula, interactive sampling simulator, and AI/ECG split design.">
+<meta name="author" content="Dr. Premanand S.">
+
+<!-- Open Graph / Social Sharing -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Population vs Sample — Why We Sample Instead of Studying Everyone">
+<meta property="og:description" content="From tasting a spoonful of soup to Cochran's formula and the Central Limit Theorem: master the mathematics and intuition behind statistical sampling in Data Science and AI.">
+<meta property="og:url" content="https://anandprems.github.io/posts/population-vs-sample.html">
+<meta property="og:site_name" content="Premanand S. | Waveforms & Weights">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../premanand.jpeg" type="image/jpeg">
+<meta name="theme-color" content="#1F6459">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+<!-- KaTeX for crisp Mathematical Equations -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '\\[', right: '\\]', display: true}
+    ],
+    throwOnError: false
+  });"></script>
+
+<style>
+:root {
+  --ink: #16232A;
+  --paper: #EEF2F1;
+  --paper-alt: #E3E9E7;
+  --paper-card: #FFFFFF;
+  --line: #C6D1CD;
+  --line-light: rgba(198, 209, 205, 0.5);
+  --signal: #2E8C7F;
+  --signal-dark: #1F6459;
+  --signal-light: rgba(46, 140, 127, 0.1);
+  --muted: #5B6B68;
+  --sky: #0284C7;
+  --sky-bg: #F0F9FF;
+  --emerald: #059669;
+  --emerald-bg: #ECFDF5;
+  --amber: #D97706;
+  --amber-bg: #FFFBEB;
+  --rose: #E11D48;
+  --rose-bg: #FFF1F2;
+  --purple: #7C3AED;
+  --purple-bg: #F5F3FF;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  line-height: 1.76;
+  font-size: 1.05rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Source Serif 4", "Georgia", serif;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+a {
+  color: var(--signal-dark);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+a:hover { text-decoration: underline; }
+
+code {
+  font-family: "Fira Code", monospace;
+  font-size: 0.88em;
+  background: rgba(46, 140, 127, 0.1);
+  color: var(--signal-dark);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.wrap {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header & Navigation */
+header {
+  border-bottom: 1px solid var(--line);
+  background: rgba(238, 242, 241, 0.95);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.brand:hover { text-decoration: none; }
+
+.brand-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--signal);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+.brand-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.brand .name { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+.brand .degree-chip {
+  background: var(--signal-dark);
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 12px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+nav a { color: var(--ink); padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
+nav a:hover { color: var(--signal-dark); background: rgba(46, 140, 127, 0.08); text-decoration: none; }
+
+/* Article Layout */
+.article {
+  padding-top: 44px;
+  padding-bottom: 70px;
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.meta-pill {
+  background: #E0F2FE;
+  border: 1px solid #BAE6FD;
+  padding: 3px 12px;
+  border-radius: 16px;
+  font-weight: 700;
+  color: #0369A1;
+}
+
+.article h1 {
+  font-size: 2.55rem;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.article-subtitle {
+  color: var(--muted);
+  font-size: 1.18rem;
+  font-style: italic;
+  font-family: "Source Serif 4", Georgia, serif;
+  margin: 0 0 32px;
+  line-height: 1.55;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+}
+
+.article h2 {
+  font-size: 1.65rem;
+  margin: 48px 0 16px;
+  color: var(--signal-dark);
+  border-bottom: 2px solid var(--signal-light);
+  padding-bottom: 8px;
+}
+
+.article h3 {
+  font-size: 1.24rem;
+  margin: 28px 0 12px;
+  color: var(--ink);
+}
+
+.article p { margin: 0 0 18px; }
+.article ul, .article ol { padding-left: 24px; margin: 0 0 22px; }
+.article li { margin-bottom: 8px; }
+
+/* Highlights */
+.highlight {
+  background: var(--paper-alt);
+  border-left: 4px solid var(--signal);
+  padding: 18px 22px;
+  margin: 24px 0;
+  border-radius: 0 10px 10px 0;
+}
+.highlight p:last-child { margin-bottom: 0; }
+
+/* Visual Cards */
+.visual-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  margin: 26px 0 32px;
+  box-shadow: 0 8px 24px rgba(22, 35, 42, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.visual-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+
+.visual-card-title .heading {
+  font-family: "Inter", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--signal-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.visual-card-title .badge {
+  font-size: 0.72rem;
+  background: var(--signal-light);
+  color: var(--signal-dark);
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* Bridge Grid */
+.bridge-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (max-width: 660px) {
+  .bridge-grid { grid-template-columns: 1fr; text-align: center; }
+  .bridge-arrow { transform: rotate(90deg); margin: 4px auto; }
+}
+
+.bridge-node {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+}
+.bridge-node h4 { margin: 0 0 6px; font-family: "Inter", sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--signal-dark); }
+.bridge-node p { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+.bridge-arrow { font-size: 1.7rem; color: var(--signal); font-weight: bold; }
+
+/* Analogies Grid */
+.analogy-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 720px) { .analogy-trio { grid-template-columns: 1fr; } }
+
+.analogy-box {
+  border-radius: 12px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.analogy-box.soup { background: #FFFBEB; border-color: #FDE68A; }
+.analogy-box.blood { background: #FFF1F2; border-color: #FECDD3; }
+.analogy-box.crash { background: #F0F9FF; border-color: #BAE6FD; }
+
+.analogy-icon { font-size: 2rem; margin-bottom: 6px; }
+.analogy-box h4 { margin: 0 0 6px; font-family: "Inter", sans-serif; font-size: 0.98rem; font-weight: 700; }
+.analogy-box.soup h4 { color: #B45309; }
+.analogy-box.blood h4 { color: #BE123C; }
+.analogy-box.crash h4 { color: #0369A1; }
+.analogy-box p { font-size: 0.83rem; line-height: 1.5; margin: 0 0 10px; color: var(--ink); }
+.analogy-lesson { font-size: 0.72rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; background: rgba(255,255,255,0.85); display: inline-block; align-self: flex-start; border: 1px solid rgba(0,0,0,0.08); }
+
+/* Math Derivation Card */
+.math-card {
+  background: #0F172A;
+  color: #E2E8F0;
+  border: 1px solid #1E293B;
+  border-radius: 14px;
+  padding: 24px;
+  margin: 24px 0 30px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+}
+
+.math-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid #1E293B;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+.math-card-head span.title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #38BDF8;
+}
+
+.math-card-head span.tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.16);
+  color: #7DD3FC;
+  padding: 2px 10px;
+  border-radius: 12px;
+}
+
+.math-box-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 660px) { .math-box-split { grid-template-columns: 1fr; } }
+
+.math-pane {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.math-pane h5 {
+  margin: 0 0 8px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.88rem;
+}
+.math-pane.param h5 { color: #60A5FA; }
+.math-pane.stat h5 { color: #34D399; }
+
+.math-pane p {
+  font-size: 0.82rem;
+  color: #CBD5E1;
+  margin: 8px 0 0;
+  line-height: 1.48;
+}
+
+.formula-banner {
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.math-note {
+  font-size: 0.83rem;
+  color: #CBD5E1;
+  background: rgba(251, 191, 36, 0.08);
+  border-left: 3px solid #FBBF24;
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 12px;
+}
+
+/* Worked Example Box */
+.worked-box {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-left: 5px solid var(--sky);
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin: 22px 0;
+}
+
+.worked-box h4 {
+  margin: 0 0 8px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.96rem;
+  color: #0369A1;
+}
+
+.worked-box p {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+}
+.worked-box p:last-child { margin-bottom: 0; }
+
+/* Interactive Sampling Simulator */
+.sim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.sim-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sim-btn {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sim-btn:hover { border-color: var(--signal); color: var(--signal-dark); }
+.sim-btn.active { background: var(--signal-dark); border-color: var(--signal-dark); color: #ffffff; }
+.sim-btn.bias.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+.sim-btn.draw { background: var(--sky); border-color: var(--sky); color: #ffffff; }
+.sim-btn.draw:hover { background: #0369A1; }
+
+.sim-canvas-wrap {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+#popCanvas {
+  width: 100%;
+  height: 220px;
+  display: block;
+}
+
+.sim-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 660px) { .sim-metrics-grid { grid-template-columns: 1fr 1fr; } }
+
+.sim-stat {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.sim-stat .lbl { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; display: block; }
+.sim-stat .val { font-family: "Fira Code", monospace; font-size: 1.08rem; font-weight: 700; color: var(--ink); }
+.sim-stat.truth .val { color: var(--sky); }
+.sim-stat.good .val { color: var(--emerald); }
+.sim-stat.bad .val { color: var(--rose); }
+
+/* Sampling Methods 4-Grid */
+.methods-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 12px;
+}
+@media (max-width: 660px) { .methods-grid { grid-template-columns: 1fr; } }
+
+.method-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  background: #ffffff;
+}
+.method-card.m1 { border-left: 4px solid #0284C7; background: #F0F9FF; }
+.method-card.m2 { border-left: 4px solid #059669; background: #ECFDF5; }
+.method-card.m3 { border-left: 4px solid #7C3AED; background: #F5F3FF; }
+.method-card.m4 { border-left: 4px solid #D97706; background: #FFFBEB; }
+
+.method-card h5 { margin: 0 0 6px; font-family: "Inter", sans-serif; font-size: 0.96rem; color: var(--ink); }
+.method-card p { margin: 0 0 8px; font-size: 0.84rem; line-height: 1.48; color: #2D3B38; }
+.method-card .ex-tag { font-size: 0.74rem; font-weight: 600; color: var(--muted); background: rgba(255,255,255,0.85); padding: 3px 8px; border-radius: 5px; display: inline-block; }
+
+/* Tables */
+.table-responsive {
+  overflow-x: auto;
+  margin: 22px 0;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: #ffffff;
+}
+
+.data-table th, .data-table td {
+  border: 1px solid var(--line);
+  padding: 11px 13px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table th {
+  background: var(--signal-dark);
+  color: #ffffff;
+  font-weight: 600;
+}
+.data-table tbody tr:nth-child(even) { background: rgba(238, 242, 241, 0.45); }
+.data-table tbody tr:hover { background: rgba(46, 140, 127, 0.06); }
+
+/* Case Study Card (Biomedical AI + Literary Digest) */
+.spotlight-dark {
+  background: #0B1317;
+  border: 1px solid #1E2D38;
+  border-radius: 14px;
+  padding: 22px;
+  color: #E6EDF3;
+  margin: 24px 0;
+}
+
+.spotlight-dark h4 {
+  margin: 0 0 10px;
+  color: #38BDF8;
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+}
+
+.spotlight-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 12px;
+}
+@media (max-width: 640px) { .spotlight-split { grid-template-columns: 1fr; } }
+
+.sp-col {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 14px;
+}
+.sp-col.bad h5 { color: #FB7185; margin: 0 0 6px; font-family: "Inter", sans-serif; font-size: 0.9rem; }
+.sp-col.good h5 { color: #34D399; margin: 0 0 6px; font-family: "Inter", sans-serif; font-size: 0.9rem; }
+.sp-col p { margin: 0; font-size: 0.82rem; color: #CBD5E1; line-height: 1.5; }
+
+/* Centerpiece Banner */
+.centerpiece-banner {
+  background: linear-gradient(135deg, rgba(46, 140, 127, 0.12), rgba(31, 100, 89, 0.22));
+  border: 2px solid var(--signal);
+  border-radius: 14px;
+  padding: 24px;
+  margin: 32px 0;
+  text-align: center;
+}
+.centerpiece-banner h3 { font-size: 1.38rem; color: var(--signal-dark); margin: 0 0 10px; }
+.centerpiece-quote {
+  font-family: "Source Serif 4", serif;
+  font-style: italic;
+  font-size: 1.14rem;
+  color: var(--ink);
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+
+/* Interactive Challenge Box */
+.challenge-box {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.07), rgba(46, 140, 127, 0.14));
+  border: 2px solid var(--signal);
+  border-radius: 14px;
+  padding: 24px;
+  margin: 34px 0;
+}
+
+.challenge-box h3 {
+  margin-top: 0;
+  color: var(--signal-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quiz-item {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.quiz-item p.q-stem { margin: 0 0 10px; font-weight: 600; font-size: 0.95rem; }
+
+.quiz-opts { display: grid; gap: 8px; }
+.q-opt {
+  text-align: left;
+  font: inherit;
+  font-size: 0.88rem;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.q-opt:hover { border-color: var(--signal); }
+.q-opt.ok { background: #DCFCE7; border-color: #16A34A; color: #14532D; font-weight: 600; }
+.q-opt.no { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; }
+.q-exp { display: none; margin-top: 10px; font-size: 0.85rem; color: #2D3B38; background: #F8FAFC; border-left: 3px solid var(--signal); padding: 8px 12px; border-radius: 0 6px 6px 0; }
+.q-exp.show { display: block; }
+
+/* Problem Statement Master Cards */
+.blueprint-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 16px 0 24px;
+}
+@media (max-width: 720px) { .blueprint-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 460px) { .blueprint-steps { grid-template-columns: 1fr; } }
+
+.bp-step {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--signal);
+  border-radius: 10px;
+  padding: 14px 12px;
+  box-shadow: 0 3px 10px rgba(22,35,42,0.04);
+}
+.bp-step .bp-num {
+  font-family: "Fira Code", monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--signal-dark);
+  padding: 2px 7px;
+  border-radius: 5px;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+.bp-step h5 { margin: 0 0 4px; font-family: "Inter", sans-serif; font-size: 0.88rem; color: var(--ink); }
+.bp-step p { margin: 0; font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+
+.problem-stack { display: flex; flex-direction: column; gap: 18px; margin: 20px 0 30px; }
+
+.prob-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--signal);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 16px rgba(22,35,42,0.04);
+}
+.prob-card.p1 { border-left-color: #0284C7; }
+.prob-card.p2 { border-left-color: #059669; }
+.prob-card.p3 { border-left-color: #7C3AED; }
+.prob-card.p4 { border-left-color: #E11D48; }
+.prob-card.p5 { border-left-color: #D97706; }
+
+.prob-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.prob-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+.p1 .prob-tag { background: #E0F2FE; color: #0369A1; }
+.p2 .prob-tag { background: #D1FAE5; color: #047857; }
+.p3 .prob-tag { background: #EDE9FE; color: #6D28D9; }
+.p4 .prob-tag { background: #FFE4E6; color: #BE123C; }
+.p5 .prob-tag { background: #FEF3C7; color: #B45309; }
+
+.prob-card h4 { margin: 0 0 8px; font-family: "Inter", sans-serif; font-size: 1.04rem; color: var(--ink); }
+.prob-statement {
+  background: var(--paper);
+  border: 1px solid var(--line-light);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+.prob-solution summary {
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--signal-dark);
+  padding: 4px 0;
+}
+.prob-solution-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  font-size: 0.88rem;
+  color: #2D3B38;
+  overflow-x: auto;
+}
+.prob-solution-body p { margin: 0 0 8px; }
+.prob-solution-body p:last-child { margin-bottom: 0; }
+
+/* Article Footer & Author Card */
+.article-footer { border-top: 1px solid var(--line); margin-top: 50px; padding-top: 32px; }
+.author-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+.author-avatar { width: 70px; height: 70px; border-radius: 50%; overflow: hidden; border: 2px solid var(--signal); flex-shrink: 0; }
+.author-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.author-info h4 { margin: 0 0 4px; font-size: 1.1rem; }
+.author-info p { margin: 0 0 8px; font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+.author-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; font-weight: 600; }
+
+.post-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 24px 0 40px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 30px 0 44px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  nav.wrap { flex-direction: column; gap: 10px; }
+  nav ul { justify-content: center; gap: 10px; font-size: 0.82rem; }
+  .article h1 { font-size: 1.95rem; }
+  .author-card { flex-direction: column; text-align: center; }
+  .author-links { justify-content: center; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="../index.html" class="brand">
+      <span class="brand-avatar"><img src="../premanand.jpeg" alt="Premanand S."></span>
+      <span class="name">Premanand S.</span>
+      <span class="degree-chip">Ph.D.</span>
+    </a>
+    <ul>
+      <li><a href="../index.html#research">Research</a></li>
+      <li><a href="../index.html#teaching">Teaching</a></li>
+      <li><a href="../interactive-learning.html">Interactive Learning</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../blog.html" style="color:var(--signal-dark);font-weight:700;">Blog</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap article">
+
+  <div class="article-meta">
+    <span class="meta-pill">Phase 2 · Chapter 1 · Understanding &amp; Preparing Data</span>
+    <span>22 December 2026</span>
+    <span>·</span>
+    <span>10 min read</span>
+  </div>
+
+  <h1>Population vs Sample — Why We Sample Instead of Studying Everyone</h1>
+
+  <p class="article-subtitle">
+    In Phase 1, we mastered how data is shaped, where it originates, and how we extract it. Now we enter Phase 2 with a foundational reality check: before cleaning a single column or training an AI model, you can almost never measure every entity in the universe. How can a tiny handful of data points speak honestly for millions?
+  </p>
+
+  <!-- BRIDGE -->
+  <h2>The Bridge: From Data Extraction to Statistical Scope</h2>
+
+  <div class="visual-card">
+    <div class="visual-card-title">
+      <span class="heading">🌉 Stepping Into Phase 2</span>
+      <span class="badge">Phase 1 &rarr; Phase 2</span>
+    </div>
+
+    <div class="bridge-grid">
+      <div class="bridge-node">
+        <h4>Phase 1: What Data Is &amp; How We Get It</h4>
+        <p>
+          Scales (Nominal–Ratio), Schemas (SQL / ECG / JSON), Provenance (<a href="primary-vs-secondary-data.html">Primary vs Secondary</a>), and Engines (<a href="data-collection-methods.html">Surveys, Sensors, Logs, APIs</a>).
+        </p>
+      </div>
+      <div class="bridge-arrow">&rarr;</div>
+      <div class="bridge-node" style="border-color:var(--sky);background:#F0F9FF;">
+        <h4 style="color:#0369A1;">Phase 2, Ch. 1: Who Do We Measure?</h4>
+        <p>
+          Do we measure <strong>100% of everyone</strong> (a Census of the Population), or a <strong>smart subset</strong> (a Sample) to infer the truth mathematically?
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <p>
+    Suppose you are asked: <em>&ldquo;What is the average resting heart rate of all engineering students in India?&rdquo;</em> or <em>&ldquo;What percentage of lithium-ion batteries from our factory fail thermal stress tests?&rdquo;</em>
+  </p>
+  <p>
+    You immediately run into a physical wall. Measuring every single student across thousands of colleges takes years and vast budgets; stress-testing every battery to failure leaves zero batteries left to sell!
+  </p>
+  <p>
+    Instead, data science rests on one of the most powerful ideas in mathematics: <strong>Statistical Sampling</strong>.
+  </p>
+
+  <!-- ANALOGIES -->
+  <h2>1. Three Everyday Analogies That Make Sampling Click</h2>
+
+  <p>
+    Before diving into Greek letters and sigma notation, hold onto these three everyday mental models. Together, they explain <strong>why</strong> sampling works, <strong>when</strong> it fails, and <strong>why</strong> it is unavoidable:
+  </p>
+
+  <div class="analogy-trio">
+    <div class="analogy-box soup">
+      <div>
+        <div class="analogy-icon">🍲</div>
+        <h4>The Pot of Sambar / Soup</h4>
+        <p>
+          A chef cooking a 10-liter pot does not drink all 10 liters to check the salt. She <strong>stirs the pot well</strong> and tastes <strong>one spoonful</strong>. If she skips stirring and only sips the watery surface, her conclusion is wrong—that is <em>sampling bias</em>.
+        </p>
+      </div>
+      <span class="analogy-lesson">Lesson: Stir = Randomize</span>
+    </div>
+
+    <div class="analogy-box blood">
+      <div>
+        <div class="analogy-icon">🩸</div>
+        <h4>The Single Vial of Blood</h4>
+        <p>
+          A physician does not drain all 5 liters of a patient’s blood to measure glucose or hemoglobin. Because blood circulates uniformly, a <strong>5 mL sample</strong> mirrors the entire bloodstream with clinical precision.
+        </p>
+      </div>
+      <span class="analogy-lesson">Lesson: Uniform Mixing Matters</span>
+    </div>
+
+    <div class="analogy-box crash">
+      <div>
+        <div class="analogy-icon">💥</div>
+        <h4>Destructive Crash Testing</h4>
+        <p>
+          How does an automaker prove airbags deploy in 30 milliseconds? By crashing a small batch of cars into concrete walls. A 100% population census would destroy every car on the assembly line!
+        </p>
+      </div>
+      <span class="analogy-lesson">Lesson: Census Can Destroy Value</span>
+    </div>
+  </div>
+
+  <!-- DEFINITIONS & MATH -->
+  <h2>2. Population vs. Sample — Parameters vs. Statistics</h2>
+
+  <p>
+    In statistics and machine learning, we strictly separate the <strong>complete universe we care about</strong> from the <strong>subset we actually observe</strong>—and we even use different alphabets for them!
+  </p>
+
+  <div class="highlight">
+    <ul style="margin:0;padding-left:18px;">
+      <li><strong>Population ($N$):</strong> The <em>entire</em> group of individuals, objects, signals, or events about which you want to draw a conclusion. Measuring the entire population is called a <strong>Census</strong>. Numerical summaries of a population are called <strong>Parameters</strong> (typically written as <em>Greek letters</em>: $\mu, \sigma, P$).</li>
+      <li><strong>Sample ($n$):</strong> A <em>representative subset</em> drawn from the population ($n \ll N$) that we actually collect and analyze. Numerical summaries computed from a sample are called <strong>Statistics</strong> (typically written as <em>Latin letters</em>: $\bar{x}, s, \hat{p}$).</li>
+    </ul>
+  </div>
+
+  <div class="math-card">
+    <div class="math-card-head">
+      <span class="title">📐 The Mathematical Vocabulary: Parameters vs. Statistics</span>
+      <span class="tag">Greek (Truth) vs. Latin (Estimate)</span>
+    </div>
+
+    <div class="math-box-split">
+      <div class="math-pane param">
+        <h5>Population Parameters (True, Usually Unknown)</h5>
+        $$\text{Size} = N \qquad \text{Mean: } \mu = \frac{1}{N}\sum_{i=1}^{N} X_i$$
+        $$\text{Variance: } \sigma^2 = \frac{1}{N}\sum_{i=1}^{N} (X_i - \mu)^2$$
+        $$\text{Proportion: } P = \frac{K}{N}$$
+        <p>Fixed constants describing reality. For large or streaming populations, $\mu$ and $\sigma^2$ cannot be observed directly.</p>
+      </div>
+
+      <div class="math-pane stat">
+        <h5>Sample Statistics (Observed Estimators)</h5>
+        $$\text{Size} = n \qquad \text{Mean: } \bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$$
+        $$\text{Variance: } s^2 = \frac{1}{n - 1}\sum_{i=1}^{n} (x_i - \bar{x})^2$$
+        $$\text{Proportion: } \hat{p} = \frac{k}{n}$$
+        <p>Random variables that vary from sample to sample, engineered to estimate the hidden population parameters.</p>
+      </div>
+    </div>
+
+    <div class="math-note">
+      <strong>Why divide sample variance $s^2$ by $(n - 1)$ instead of $n$? (Bessel’s Correction)</strong><br>
+      The sample mean $\bar{x}$ is calculated from the sample itself, so it naturally hugs those $n$ points slightly closer than the true population mean $\mu$. Dividing by $n$ systematically <em>underestimates</em> $\sigma^2$ by a factor of $\frac{n - 1}{n}$. Using $(n - 1)$ degrees of freedom makes $s^2$ an <strong>unbiased estimator</strong>:
+      $$\mathbb{E}[s^2] = \sigma^2$$
+    </div>
+  </div>
+
+  <!-- WHY WE SAMPLE -->
+  <h2>3. Five Reasons Data Scientists Sample Instead of Taking a Census</h2>
+
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Constraint</th>
+          <th>Why a 100% Census Breaks Down</th>
+          <th>How Smart Sampling Solves It</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Cost &amp; Resources</strong></td>
+          <td>Surveying all 1.4 billion citizens costs billions of rupees and years of coordination (e.g., national decennial censuses happen only once every 10 years).</td>
+          <td>A well-designed sample of $n \approx 1{,}500$ households delivers reliable national metrics in days at a tiny fraction of the cost.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Time &amp; Freshness</strong></td>
+          <td>By the time you interview every customer in a country, consumer preferences, inflation, or viral outbreaks have already shifted.</td>
+          <td>Real-time sampling captures current ground truth fast enough to act on it immediately.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Destructive Testing</strong></td>
+          <td>Quality checks on airbags, medical blood vials, rocket bolts, or surgical sutures destroy the item tested.</td>
+          <td>Acceptance sampling inspects a statistical lot size $n$, preserving $99\%+$ of production inventory.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Infinite / Streaming Reality</strong></td>
+          <td>How many heartbeats will a cardiac patient produce in the future? How many search queries will hit a server? The population is effectively $N \to \infty$.</td>
+          <td>Recording 30-minute Holter ECG segments ($n$ beats) lets clinicians estimate lifetime arrhythmia risk.</td>
+        </tr>
+        <tr>
+          <td><strong>5. Paradox of Higher Accuracy</strong></td>
+          <td>Hiring 50,000 untrained enumerators for a massive census introduces huge <em>measurement and recording errors</em>.</td>
+          <td>Focusing the budget on 50 expert technicians calibrating a smaller sample often beats a sloppy census!</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- THE ENGINE OF INFERENCE -->
+  <h2>4. The Mathematics That Makes Sampling Work</h2>
+
+  <p>
+    How can $n = 1{,}000$ observations accurately represent $N = 10{,}000{,}000$ individuals? Two twin mathematical theorems form the backbone of all inferential statistics and machine learning:
+  </p>
+
+  <h3>A. Law of Large Numbers (LLN): Why Bigger Unbiased Samples Converge</h3>
+  <p>
+    As the size $n$ of an independent random sample grows, the sample mean $\bar{x}_n$ locks onto the true population mean $\mu$:
+  </p>
+  <div class="formula-banner" style="background:#ffffff;border:1px solid var(--line);color:var(--ink);">
+    $$\lim_{n \to \infty} \mathbb{P}\!\left(\,|\bar{x}_n - \mu| < \varepsilon\,\right) = 1 \qquad \forall\,\varepsilon > 0$$
+  </div>
+
+  <h3>B. Central Limit Theorem (CLT) &amp; The $\sqrt{n}$ Standard Error Law</h3>
+  <p>
+    Even if the underlying population is wildly skewed (such as hospital billing amounts or social media likes), if you draw random samples of size $n$ (typically $n \ge 30$), the distribution of sample means $\bar{X}$ converges to a <strong>Normal Distribution</strong> centered on $\mu$:
+  </p>
+  <div class="formula-banner" style="background:#ffffff;border:1px solid var(--line);color:var(--ink);">
+    $$\bar{X} \;\xrightarrow{\;d\;}\; \mathcal{N}\!\left(\mu,\; \frac{\sigma^2}{n}\right) \qquad \Longrightarrow \qquad \text{Standard Error: } \text{SE}(\bar{x}) = \frac{\sigma}{\sqrt{n}} \approx \frac{s}{\sqrt{n}}$$
+  </div>
+
+  <div class="highlight">
+    <p>
+      <strong>The Crucial $\sqrt{n}$ Trade-off:</strong> Notice that $n$ sits inside a <em>square root</em> in the denominator! To cut your sampling uncertainty ($\text{SE}$) in <strong>half</strong>, doubling $n$ is not enough—you must <strong>quadruple ($4\times$)</strong> your sample size! That diminishing return explains why data scientists balance precision against collection cost.
+    </p>
+  </div>
+
+  <h3>C. Confidence Intervals &amp; How Big Should $n$ Be? (Cochran’s Formula)</h3>
+  <p>
+    Instead of reporting a single brittle number $\bar{x}$, we wrap it in a <strong>Confidence Interval (CI)</strong> using the critical $z$-score ($z = 1.96$ for $95\%$ confidence):
+  </p>
+  <div class="formula-banner" style="background:#ffffff;border:1px solid var(--line);color:var(--ink);">
+    $$\text{CI}_{1-\alpha} = \bar{x} \pm z_{\alpha/2} \cdot \frac{s}{\sqrt{n}} \qquad \text{and for proportions:} \qquad \hat{p} \pm z_{\alpha/2} \sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}$$
+  </div>
+  <p>
+    And before launching any survey or clinical acquisition, how many subjects $n_0$ do you need to achieve a target Margin of Error $E$? <strong>Cochran’s Sample Size Formula</strong> gives the exact blueprint (plus the Finite Population Correction when $N$ is small):
+  </p>
+  <div class="formula-banner" style="background:#ffffff;border:1px solid var(--line);color:var(--ink);">
+    $$n_0 = \frac{Z^2 \cdot p(1 - p)}{E^2} \qquad \text{Finite Population Correction: } \quad n = \frac{n_0}{1 + \frac{n_0 - 1}{N}}$$
+  </div>
+
+  <div class="worked-box">
+    <h4>🧮 Worked Example: Why National Polls Only Need ~1,068 People</h4>
+    <p>
+      Suppose you want $95\%$ confidence ($Z = 1.96$), a tight margin of error $E = \pm 3\%$ ($0.03$), and no prior guess about the proportion (worst-case variability occurs at $p = 0.5$, maximizing $p(1-p) = 0.25$):
+    </p>
+    <p>
+      $$n_0 = \frac{(1.96)^2 \times 0.5 \times 0.5}{(0.03)^2} = \frac{3.8416 \times 0.25}{0.0009} = \frac{0.9604}{0.0009} \approx \mathbf{1{,}068\text{ individuals}}$$
+    </p>
+    <p>
+      Notice what is <strong>missing</strong> from $n_0$: the population size $N$! Even after Finite Population Correction, whether your city has $N = 50{,}000$ residents ($n \approx 1{,}046$) or $N = 50{,}000{,}000$ ($n \approx 1{,}068$), the required sample size barely changes—<em>as long as the sample is unbiased and randomly stirred!</em>
+    </p>
+  </div>
+
+  <!-- INTERACTIVE SAMPLING SIMULATOR -->
+  <h2>5. Interactive Lab: Stir the Pot vs. Skim the Top</h2>
+
+  <p>
+    Experience the Law of Large Numbers and Selection Bias live. Below is a simulated population of $N = 200$ student marks (blue dots, true population mean $\mu$ shown by the dashed sky-blue line). Try changing the sample size $n$ and switching between <strong>Unbiased Random Sampling</strong> (stirring the soup) and <strong>Biased Sampling</strong> (only surveying front-row high scorers):
+  </p>
+
+  <div class="visual-card">
+    <div class="visual-card-title">
+      <span class="heading">🧪 Live Sampling Simulator ($N = 200$ Population)</span>
+      <span class="badge">Interactive Experiment</span>
+    </div>
+
+    <div class="sim-controls">
+      <div class="sim-btn-group" id="sizeBtns">
+        <button type="button" class="sim-btn" data-n="5">n = 5</button>
+        <button type="button" class="sim-btn active" data-n="15">n = 15</button>
+        <button type="button" class="sim-btn" data-n="30">n = 30</button>
+        <button type="button" class="sim-btn" data-n="80">n = 80</button>
+      </div>
+
+      <div class="sim-btn-group" id="modeBtns">
+        <button type="button" class="sim-btn active" data-mode="random">🎲 Unbiased Random (Stirred)</button>
+        <button type="button" class="sim-btn bias" data-mode="biased">⚠️ Biased Top-Skim</button>
+      </div>
+
+      <button type="button" class="sim-btn draw" onclick="drawSample()">🔄 Draw New Sample</button>
+    </div>
+
+    <div class="sim-canvas-wrap">
+      <canvas id="popCanvas" width="760" height="220"></canvas>
+    </div>
+
+    <div class="sim-metrics-grid">
+      <div class="sim-stat truth">
+        <span class="lbl">True Pop. Mean ($\mu$)</span>
+        <span class="val" id="simMu">--</span>
+      </div>
+      <div class="sim-stat">
+        <span class="lbl">Sample Mean ($\bar{x}$)</span>
+        <span class="val" id="simXbar">--</span>
+      </div>
+      <div class="sim-stat">
+        <span class="lbl">Std. Error ($\text{SE}$)</span>
+        <span class="val" id="simSE">--</span>
+      </div>
+      <div class="sim-stat" id="simErrCard">
+        <span class="lbl">Error $|\bar{x} - \mu|$</span>
+        <span class="val" id="simErr">--</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAMPLING TAXONOMY -->
+  <h2>6. How Do We Sample? Probability vs. Non-Probability Methods</h2>
+
+  <p>
+    Not all samples deserve equal trust. Statisticians divide sampling designs into <strong>Probability Sampling</strong> (every population member has a known, non-zero chance $\pi_i > 0$ of selection) and <strong>Non-Probability Sampling</strong> (convenience-driven, without mathematically quantifiable bias):
+  </p>
+
+  <div class="methods-grid">
+    <div class="method-card m1">
+      <h5>1. Simple Random Sampling (SRS)</h5>
+      <p>Every individual has an identical selection probability $\pi_i = \frac{n}{N}$—like drawing names blindly from a thoroughly shaken hat.</p>
+      <span class="ex-tag">Best for: Homogeneous populations with a full list</span>
+    </div>
+
+    <div class="method-card m2">
+      <h5>2. Stratified Random Sampling</h5>
+      <p>Split the population into non-overlapping subgroups (<em>strata</em>, e.g., CSE/ECE/IT or Normal/Arrhythmia), then randomly sample proportionally from each stratum.</p>
+      <span class="ex-tag">Formula: $n_h = n \cdot \frac{N_h}{N}$ &middot; Essential for imbalanced AI!</span>
+    </div>
+
+    <div class="method-card m3">
+      <h5>3. Systematic Sampling</h5>
+      <p>Pick a random starting index $r \in [1, k]$, then select every $k$-th item on an ordered list or production line where $k = \lfloor N / n \rfloor$.</p>
+      <span class="ex-tag">Caution: Watch out for hidden periodic cycles!</span>
+    </div>
+
+    <div class="method-card m4">
+      <h5>4. Cluster Sampling</h5>
+      <p>Divide a dispersed population into geographic groups (<em>clusters</em>, e.g., specific clinics or classrooms), randomly pick a few clusters, and measure everyone inside them.</p>
+      <span class="ex-tag">Best for: Lowering travel/logistics cost across cities</span>
+    </div>
+  </div>
+
+  <!-- SAMPLING ERROR VS BIAS -->
+  <h2>7. Sampling Error vs. Sampling Bias (The Fatal Confusion)</h2>
+
+  <p>
+    Every sample differs slightly from the population—that natural random fluctuation is unavoidable. What destroys models is <strong>Bias</strong>, which systematically pushes $\bar{x}$ in the wrong direction no matter how big $n$ becomes:
+  </p>
+  <div class="formula-banner" style="background:#ffffff;border:1px solid var(--line);color:var(--ink);">
+    $$\text{Mean Squared Error}(\hat{\theta}) \;=\; \underbrace{\text{Var}(\hat{\theta})}_{\text{Random Sampling Error}} \;+\; \underbrace{\bigl[\text{Bias}(\hat{\theta})\bigr]^2}_{\text{Systematic Skew}}$$
+  </div>
+
+  <div class="spotlight-dark">
+    <h4>📉 Famous Case Study: When 2,400,000 Biased Samples Lost to 50,000 Good Ones</h4>
+    <p style="margin:0 0 10px;font-size:0.9rem;color:#CBD5E1;">
+      In the 1936 U.S. Presidential Election, two polls predicted opposite winners:
+    </p>
+    <div class="spotlight-split">
+      <div class="sp-col bad">
+        <h5>❌ Literary Digest ($n = 2{,}400{,}000$)</h5>
+        <p>
+          Sent questionnaires using telephone directories and automobile registrations—at the height of the Great Depression, when only wealthy citizens owned phones and cars! Despite <strong>2.4 million responses</strong>, selection bias made their forecast catastrophically wrong.
+        </p>
+      </div>
+      <div class="sp-col good">
+        <h5>✅ George Gallup ($n = 50{,}000$)</h5>
+        <p>
+          Used <strong>quota/stratified sampling</strong> across income brackets, regions, and demographics. With nearly <strong>50&times; fewer responses</strong>, Gallup accurately predicted Roosevelt’s landslide victory. <em>Unbiased quality beats brute-force quantity.</em>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI & ML SPOTLIGHT -->
+  <h2>8. The AI &amp; Biomedical Reality Check: Every ML Split Is a Sample!</h2>
+
+  <p>
+    In Artificial Intelligence and Deep Learning, Population vs. Sample is not an abstract textbook chapter—it governs how every model is trained and evaluated:
+  </p>
+
+  <ul>
+    <li>
+      <strong>Train / Validation / Test Splits Are Samples:</strong> Your dataset itself is a sample of all real-world future inputs, and your test set ($n_{\text{test}}$) is a sample used to estimate your model’s true generalization accuracy ($A_{\text{true}}$).
+    </li>
+    <li>
+      <strong>Stratified Splitting for Rare Events:</strong> In cardiac arrhythmia classification, normal sinus beats make up ~$85\%+$ of recordings while dangerous ectopic beats may be only $2\%$. A naive random split can accidentally starve the test sample of rare classes—<strong>Stratified Sampling</strong> guarantees identical class ratios across Train and Test.
+    </li>
+    <li>
+      <strong>The Independence Trap (Patient-Level vs. Beat-Level Sampling):</strong> When sampling ECG beats from the 48 MIT-BIH subjects, if you randomly scatter heartbeats from the <em>same patient</em> into both Training and Testing sets, your model memorizes patient-specific QRS morphology rather than disease pathology! Proper clinical sampling splits <strong>by patient ($N_{\text{patients}}$)</strong>, never leaking the same individual across samples.
+    </li>
+  </ul>
+
+  <!-- MASTER GUIDE FOR PROBLEM STATEMENTS -->
+  <h2>9. Cracking Any Problem Statement: 4-Step Blueprint &amp; 5 Solved Archetypes</h2>
+
+  <p>
+    Whether you face a university statistics exam, a clinical trial proposal, a Kaggle competition, or a Data Science interview, virtually every <strong>Population vs. Sample</strong> problem statement falls into one of five archetypes. Follow this four-step diagnostic blueprint before calculating anything:
+  </p>
+
+  <div class="blueprint-steps">
+    <div class="bp-step">
+      <span class="bp-num">STEP 1</span>
+      <h5>Spot $N$ vs. $n$</h5>
+      <p>Clearly separate the target universe ($N$) from the observed subset ($n$) and label Parameters vs. Statistics.</p>
+    </div>
+    <div class="bp-step">
+      <span class="bp-num">STEP 2</span>
+      <h5>Audit the Frame</h5>
+      <p>Does every member of $N$ have a fair chance of selection, or is there survivorship, convenience, or leakage bias?</p>
+    </div>
+    <div class="bp-step">
+      <span class="bp-num">STEP 3</span>
+      <h5>Match the Formula</h5>
+      <p>Count or proportion $\rightarrow$ Cochran/CI; Finite $N$ ($n_0/N &gt; 5\%$) $\rightarrow$ FPC; Groups $\rightarrow$ Stratified $n_h$; Variance $\rightarrow$ $(n-1)$.</p>
+    </div>
+    <div class="bp-step">
+      <span class="bp-num">STEP 4</span>
+      <h5>Bound Uncertainty</h5>
+      <p>Never quote a bare sample mean $\bar{x}$ or $\hat{p}$ without reporting Standard Error ($\text{SE}$) or Confidence Interval.</p>
+    </div>
+  </div>
+
+  <div class="problem-stack">
+
+    <!-- Archetype 1 -->
+    <div class="prob-card p1">
+      <div class="prob-head">
+        <span class="prob-tag">Archetype 1 · Conceptual Identification &amp; Proportion CI</span>
+      </div>
+      <h4>Campus Sleep-Deprivation Audit</h4>
+      <div class="prob-statement">
+        <strong>Problem Statement:</strong> A university with $8{,}400$ engineering students wants to know what percentage of students sleep under 6 hours during exam week. The Dean’s office randomly selects $420$ students across all departments and finds that $260$ of them sleep under 6 hours ($61.9\%$). Identify the population, sample, parameter, statistic, and construct the $95\%$ confidence interval.
+      </div>
+      <details class="prob-solution" open>
+        <summary>View Step-by-Step Solution</summary>
+        <div class="prob-solution-body">
+          <p><strong>1. Population ($N$):</strong> All $8{,}400$ engineering students at the university.</p>
+          <p><strong>2. Sample ($n$):</strong> The $420$ randomly surveyed students ($n / N = 5\%$).</p>
+          <p><strong>3. Target Parameter ($P$):</strong> The unknown true proportion of all $8{,}400$ students sleeping under 6 hours.</p>
+          <p><strong>4. Sample Statistic ($\hat{p}$):</strong> $\hat{p} = \frac{260}{420} \approx 0.619$ ($61.9\%$).</p>
+          <p><strong>5. $95\%$ Confidence Interval ($Z = 1.96$):</strong>
+            $$\text{SE}(\hat{p}) = \sqrt{\frac{0.619 \times (1 - 0.619)}{420}} \approx 0.0237 \quad \Longrightarrow \quad \text{CI}_{95\%} = 0.619 \pm 1.96(0.0237) = \mathbf{[57.3\%,\; 66.5\%]}$$
+          </p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Archetype 2 -->
+    <div class="prob-card p2">
+      <div class="prob-head">
+        <span class="prob-tag">Archetype 2 · Sample Size &amp; Finite Population Correction</span>
+      </div>
+      <h4>EV Battery Quality Control Lot Sizing</h4>
+      <div class="prob-statement">
+        <strong>Problem Statement:</strong> An electric vehicle battery plant manufactures a monthly batch of $N = 4{,}000$ battery packs. Quality engineers want to estimate the defect rate within a margin of error $E = \pm 2.5\%$ ($0.025$) at $95\%$ confidence ($Z = 1.96$). Based on past audits, the historical defect rate is roughly $p = 0.10$. How many packs should be pulled for testing?
+      </div>
+      <details class="prob-solution">
+        <summary>View Step-by-Step Solution (Cochran + FPC Rule)</summary>
+        <div class="prob-solution-body">
+          <p><strong>1. Infinite-Population Cochran Estimate ($n_0$):</strong>
+            $$n_0 = \frac{Z^2 \cdot p(1 - p)}{E^2} = \frac{(1.96)^2 \times 0.10 \times 0.90}{(0.025)^2} = \frac{0.345744}{0.000625} \approx 553.2 \rightarrow 554$$
+          </p>
+          <p><strong>2. Check the $5\%$ Rule for Finite Population Correction (FPC):</strong> Since $\frac{554}{4{,}000} = 13.85\% &gt; 5\%$, applying FPC avoids over-testing:</p>
+          <p><strong>3. Corrected Sample Size ($n$):</strong>
+            $$n = \frac{n_0}{1 + \frac{n_0 - 1}{N}} = \frac{554}{1 + \frac{553}{4{,}000}} = \frac{554}{1.13825} \approx \mathbf{487\text{ battery packs}}$$
+          </p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Archetype 3 -->
+    <div class="prob-card p3">
+      <div class="prob-head">
+        <span class="prob-tag">Archetype 3 · Stratified Allocation for Imbalanced AI Datasets</span>
+      </div>
+      <h4>Clinical ECG Validation Cohort Design</h4>
+      <div class="prob-statement">
+        <strong>Problem Statement:</strong> A hospital archive holds $N = 10{,}000$ patient ECG records across three classes: $7{,}000$ Normal Sinus, $2{,}000$ Atrial Fibrillation (AFib), and $1{,}000$ Ventricular Tachycardia (VT). You need a cardiologist-annotated validation sample of $n = 500$ records using proportional stratified sampling. How many patients do you draw per class?
+      </div>
+      <details class="prob-solution">
+        <summary>View Step-by-Step Solution</summary>
+        <div class="prob-solution-body">
+          <p><strong>Formula ($n_h = n \cdot \frac{N_h}{N}$):</strong> Sampling fraction is $f = \frac{500}{10{,}000} = 5\%$ from each stratum:</p>
+          <p>&bull; <strong>Normal Sinus:</strong> $500 \times \frac{7{,}000}{10{,}000} = \mathbf{350\text{ records}}$ &nbsp;|&nbsp; &bull; <strong>AFib:</strong> $500 \times \frac{2{,}000}{10{,}000} = \mathbf{100\text{ records}}$ &nbsp;|&nbsp; &bull; <strong>VT:</strong> $500 \times \frac{1{,}000}{10{,}000} = \mathbf{50\text{ records}}$</p>
+          <p><strong>Pro Tip:</strong> If VT signals have much higher variance or clinical severity, switch from proportional allocation to <em>Equal</em> or <em>Neyman allocation</em> ($n_h \propto N_h \sigma_h$) so the rare arrhythmia has enough power for sensitivity metrics.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Archetype 4 -->
+    <div class="prob-card p4">
+      <div class="prob-head">
+        <span class="prob-tag">Archetype 4 · Diagnosing Sampling Bias &amp; Data Leakage</span>
+      </div>
+      <h4>Two Viral Analytics Blunders</h4>
+      <div class="prob-statement">
+        <strong>Problem Statement:</strong> (A) An EdTech app claims $96\%$ student satisfaction based on $n = 12{,}000$ voluntary pop-up ratings shown <em>only after</em> a student scores $100\%$ on a quiz. (B) An ECG classifier splits $80{,}000$ individual heartbeats randomly from $30$ patients into $80\%$ Train and $20\%$ Test, reporting $99.3\%$ accuracy. What is broken in each?
+      </div>
+      <details class="prob-solution">
+        <summary>View Step-by-Step Diagnosis</summary>
+        <div class="prob-solution-body">
+          <p><strong>Diagnosis A (Survivorship &amp; Self-Selection Bias):</strong> Frustrated students who failed or quit never even reach the popup! Despite $n = 12{,}000$, the sampling frame excludes unhappy learners—making $\hat{p} = 0.96$ severely biased upward.</p>
+          <p><strong>Diagnosis B (Cluster / Patient Leakage):</strong> Adjacent heartbeats from the same patient share near-identical QRS shapes. The true independent unit in the population is the <strong>Patient</strong> ($N = 30$), not the isolated beat. Splitting beats randomly lets the test sample peek at the same 30 people seen during training.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Archetype 5 -->
+    <div class="prob-card p5">
+      <div class="prob-head">
+        <span class="prob-tag">Archetype 5 · Sample Variance, Bessel’s Correction &amp; Standard Error</span>
+      </div>
+      <h4>Surgical Suture Breaking Tension Test</h4>
+      <div class="prob-statement">
+        <strong>Problem Statement:</strong> A biomedical engineer tests $n = 5$ randomly chosen sutures from a production batch and records breaking tensions (in Newtons): $\{48,\; 50,\; 52,\; 49,\; 51\}$. Compute the sample mean $\bar{x}$, unbiased sample variance $s^2$, sample standard deviation $s$, and Standard Error of the Mean $\text{SE}(\bar{x})$.
+      </div>
+      <details class="prob-solution">
+        <summary>View Step-by-Step Calculation</summary>
+        <div class="prob-solution-body">
+          <p><strong>1. Sample Mean:</strong> $\bar{x} = \frac{48 + 50 + 52 + 49 + 51}{5} = \frac{250}{5} = \mathbf{50\text{ N}}$</p>
+          <p><strong>2. Squared Deviations:</strong> $(48-50)^2 + (50-50)^2 + (52-50)^2 + (49-50)^2 + (51-50)^2 = 4 + 0 + 4 + 1 + 1 = 10$</p>
+          <p><strong>3. Unbiased Sample Variance (Bessel’s $n - 1 = 4$):</strong> $s^2 = \frac{10}{5 - 1} = \mathbf{2.5\text{ N}^2} \;\Longrightarrow\; s = \sqrt{2.5} \approx \mathbf{1.58\text{ N}}$</p>
+          <p><strong>4. Standard Error of the Mean:</strong> $\text{SE}(\bar{x}) = \frac{s}{\sqrt{n}} = \frac{1.581}{\sqrt{5}} \approx \mathbf{0.71\text{ N}}$ &nbsp;(Meaning our batch mean estimate is $50 \pm 0.71\text{ N}$).</p>
+        </div>
+      </details>
+    </div>
+
+  </div>
+
+  <!-- CENTERPIECE QUOTE -->
+  <div class="centerpiece-banner">
+    <h3>The Golden Rule of Statistical Sampling</h3>
+    <div class="centerpiece-quote">
+      &ldquo;A small, honest, well-stirred sample tells the truth about millions. A massive, unrepresentative sample only whispers its own biases louder.&rdquo;
+    </div>
+  </div>
+
+  <!-- INTERACTIVE CHALLENGE -->
+  <div class="challenge-box">
+    <h3><span>🎯</span> Quick Concept &amp; Math Check (Session-Only)</h3>
+    <p style="margin:0 0 14px;font-size:0.93rem;">Test your intuition on parameters, error scaling, and bias. Answers clear automatically when you close or refresh.</p>
+
+    <div class="quiz-item" data-ans="1">
+      <p class="q-stem">1. You want to cut your Standard Error ($\text{SE} = \sigma / \sqrt{n}$) to one-third ($\frac{1}{3}$) of its current value. How must your sample size $n$ change?</p>
+      <div class="quiz-opts">
+        <button type="button" class="q-opt" onclick="checkQuiz(this, 0)">Increase $n$ by $3\times$</button>
+        <button type="button" class="q-opt" onclick="checkQuiz(this, 1)">Increase $n$ by $9\times$</button>
+        <button type="button" class="q-opt" onclick="checkQuiz(this, 2)">Increase $n$ by $\sqrt{3}\times$</button>
+      </div>
+      <div class="q-exp">
+        <strong>Derivation:</strong> Since $\text{SE} \propto \frac{1}{\sqrt{n}}$, dividing $\text{SE}$ by $3$ requires $\sqrt{n_{\text{new}}} = 3\sqrt{n_{\text{old}}}$, which means $n_{\text{new}} = 3^2 \, n_{\text{old}} = 9\,n_{\text{old}}$.
+      </div>
+    </div>
+
+    <div class="quiz-item" data-ans="0">
+      <p class="q-stem">2. An engineer calculates sample variance from $n = 25$ ECG intervals using $n$ in the denominator instead of $(n - 1)$. What happens to the estimate?</p>
+      <div class="quiz-opts">
+        <button type="button" class="q-opt" onclick="checkQuiz(this, 0)">It systematically underestimates the true population variance $\sigma^2$</button>
+        <button type="button" class="q-opt" onclick="checkQuiz(this, 1)">It systematically overestimates $\sigma^2$</button>
+        <button type="button" class="q-opt" onclick="checkQuiz(this, 2)">It matches $\sigma^2$ without bias</button>
+      </div>
+      <div class="q-exp">
+        <strong>Why:</strong> Deviations measured from the sample mean $\bar{x}$ are smaller on average than deviations from the true $\mu$. Dividing by $(n - 1)$ (Bessel’s correction) removes this downward bias.
+      </div>
+    </div>
+
+    <div class="quiz-item" data-ans="2">
+      <p class="q-stem">3. A hospital trains a diagnostic AI using 50,000 smartphone recordings collected exclusively from marathon runners aged 20–30, and deploys it in a geriatric cardiology ward. What is the dominant failure?</p>
+      <div class="quiz-opts">
+        <button type="button" class="q-opt" onclick="checkQuiz(this, 0)">Insufficient sample size $n$</button>
+        <button type="button" class="q-opt" onclick="checkQuiz(this, 1)">Bessel’s correction error</button>
+        <button type="button" class="q-opt" onclick="checkQuiz(this, 2)">Severe selection / sampling bias (sample does not match target population)</button>
+      </div>
+      <div class="q-exp">
+        <strong>Why:</strong> Even $n = 50{,}000$ cannot rescue an unrepresentative sample! The training sample comes from a fundamentally different distribution than the target clinical population.
+      </div>
+    </div>
+  </div>
+
+  <h2>Conclusion</h2>
+  <p>
+    Understanding <strong>Population vs. Sample</strong> transforms how you read every statistic, every research paper, and every machine learning leaderboard.
+  </p>
+  <p>
+    When someone quotes an average, an accuracy score, or a survey percentage, always ask three diagnostic questions: <em>What is the true target population $N$? How was the sample $n$ stirred? And how big is its margin of error $\frac{s}{\sqrt{n}}$?</em>
+  </p>
+  <p>
+    In the next chapter of Phase 2, we zoom inside each sampled row to examine the columns themselves: <strong>Variables in Data — Dependent vs. Independent</strong>.
+  </p>
+
+  <!-- Author Card -->
+  <div class="article-footer">
+    <div class="author-card">
+      <div class="author-avatar">
+        <img src="../premanand.jpeg" alt="Dr. Premanand S.">
+      </div>
+      <div class="author-info">
+        <h4>Premanand S., Ph.D.</h4>
+        <p>Assistant Professor, Dept. of Computational Intelligence at SRMIST &amp; Biomedical AI Researcher (Ph.D., VIT Chennai). Working on deep learning, transformers, and feature representations for ECG signal classification.</p>
+        <div class="author-links">
+          <a href="../index.html">Portfolio &rarr;</a>
+          <a href="../understanding-preparing-data.html">Phase 2 Wheel &rarr;</a>
+          <a href="https://scholar.google.com/citations?hl=en&user=cdeg524AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar &rarr;</a>
+          <a href="https://www.youtube.com/@ByteClassroom-YT" target="_blank" rel="noopener noreferrer">YouTube Channel &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-nav">
+      <a href="data-collection-methods.html">&larr; Previous (Phase 1 Ch. 11): Data Collection Methods</a>
+      <a href="../understanding-preparing-data.html">Phase 2 Curriculum Wheel &rarr;</a>
+    </div>
+
+    <!-- Giscus Comments Integration -->
+    <div style="margin-top:32px;">
+      <script src="https://giscus.app/client.js"
+            data-repo="anandprems/anandprems.github.io"
+            data-repo-id="R_kgDOUdhfsw"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOUdhfs84DF0EL"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="light"
+            data-lang="en"
+            crossorigin="anonymous"
+            async>
+      </script>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    &copy; 2026 Dr. Premanand S. &middot; Waveforms &amp; Weights
+  </div>
+</footer>
+
+<script>
+  // Interactive Sampling Simulator
+  const POP_N = 200;
+  const population = [];
+  // Deterministic yet natural-looking population of 200 student marks (mean ~65, spread across 32..98)
+  for (let i = 0; i < POP_N; i++) {
+    const pseudo = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+    const u1 = pseudo - Math.floor(pseudo);
+    const pseudo2 = Math.sin((i + 17) * 93.9898 + 19.13) * 23421.631;
+    const u2 = pseudo2 - Math.floor(pseudo2);
+    // Approximate normal centered at 65, clamped 30..98
+    const z = Math.sqrt(-2 * Math.log(Math.max(u1, 0.001))) * Math.cos(2 * Math.PI * u2);
+    const val = Math.max(30, Math.min(98, 65 + z * 14));
+    population.push({
+      id: i,
+      val: val,
+      x: 24 + ((i % 20) / 19) * 712 + (u1 - 0.5) * 14,
+      y: 26 + (Math.floor(i / 20) / 9) * 145 + (u2 - 0.5) * 8
+    });
+  }
+
+  const trueMu = population.reduce((acc, p) => acc + p.val, 0) / POP_N;
+  let sampleN = 15;
+  let sampleMode = 'random';
+  let sampledIds = new Set();
+
+  document.querySelectorAll('#sizeBtns .sim-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#sizeBtns .sim-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      sampleN = parseInt(btn.getAttribute('data-n'), 10);
+      drawSample();
+    });
+  });
+
+  document.querySelectorAll('#modeBtns .sim-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#modeBtns .sim-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      sampleMode = btn.getAttribute('data-mode');
+      drawSample();
+    });
+  });
+
+  function drawSample() {
+    sampledIds.clear();
+    let pool = population.slice();
+
+    if (sampleMode === 'biased') {
+      // Top-skim bias: heavily over-samples top scorers (> 72)
+      pool.sort((a, b) => b.val - a.val);
+      const topPool = pool.slice(0, Math.max(sampleN + 12, 90));
+      for (let i = topPool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [topPool[i], topPool[j]] = [topPool[j], topPool[i]];
+      }
+      topPool.slice(0, sampleN).forEach(p => sampledIds.add(p.id));
+    } else {
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      pool.slice(0, sampleN).forEach(p => sampledIds.add(p.id));
+    }
+
+    const picked = population.filter(p => sampledIds.has(p.id));
+    const xbar = picked.reduce((acc, p) => acc + p.val, 0) / picked.length;
+    const variance = picked.reduce((acc, p) => acc + Math.pow(p.val - xbar, 2), 0) / Math.max(1, picked.length - 1);
+    const s = Math.sqrt(variance);
+    const se = s / Math.sqrt(picked.length);
+    const err = Math.abs(xbar - trueMu);
+
+    document.getElementById('simMu').textContent = trueMu.toFixed(1);
+    document.getElementById('simXbar').textContent = xbar.toFixed(1);
+    document.getElementById('simSE').textContent = se.toFixed(2);
+    document.getElementById('simErr').textContent = err.toFixed(1);
+
+    const errCard = document.getElementById('simErrCard');
+    errCard.classList.remove('good', 'bad');
+    errCard.classList.add(err <= 4.5 ? 'good' : 'bad');
+
+    renderCanvas(picked, xbar);
+  }
+
+  function renderCanvas(picked, xbar) {
+    const canvas = document.getElementById('popCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    // Subtle background label
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '600 11px Inter, sans-serif';
+    ctx.fillText('Population (N = 200 dots) · Highlighted = Sampled (n = ' + sampleN + ')', 16, 16);
+
+    // Draw all population dots
+    population.forEach(p => {
+      const isSampled = sampledIds.has(p.id);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y + 8, isSampled ? 6.5 : 4, 0, Math.PI * 2);
+      if (isSampled) {
+        ctx.fillStyle = sampleMode === 'biased' ? '#E11D48' : '#059669';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = 'rgba(100, 116, 139, 0.28)';
+        ctx.fill();
+      }
+    });
+
+    // Bottom mean comparison scale bar (30..100)
+    const barY = 198;
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(40, barY);
+    ctx.lineTo(W - 40, barY);
+    ctx.stroke();
+
+    const toX = v => 40 + ((v - 30) / 70) * (W - 80);
+    const muX = toX(trueMu);
+    const xbX = toX(xbar);
+
+    // True mu marker
+    ctx.fillStyle = '#0284C7';
+    ctx.beginPath();
+    ctx.arc(muX, barY, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.font = '700 11px Inter, sans-serif';
+    ctx.fillText('μ = ' + trueMu.toFixed(1), muX - 22, barY - 10);
+
+    // Sample xbar marker
+    ctx.fillStyle = sampleMode === 'biased' ? '#E11D48' : '#059669';
+    ctx.beginPath();
+    ctx.arc(xbX, barY, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillText('x̄ = ' + xbar.toFixed(1), xbX - 22, barY + 18);
+  }
+
+  drawSample();
+
+  // Session-only inline self-check
+  function checkQuiz(btn, chosen) {
+    const item = btn.closest('.quiz-item');
+    const ans = parseInt(item.getAttribute('data-ans'), 10);
+    const buttons = item.querySelectorAll('.q-opt');
+    buttons.forEach((b, idx) => {
+      b.classList.remove('ok', 'no');
+      if (idx === ans) b.classList.add('ok');
+      else if (idx === chosen) b.classList.add('no');
+    });
+    item.querySelector('.q-exp').classList.add('show');
+  }
+</script>
+
+</body>
+</html>
