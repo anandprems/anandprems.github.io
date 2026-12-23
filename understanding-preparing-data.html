@@ -447,6 +447,30 @@ nav a:hover { color: var(--signal-dark); background: rgba(46, 140, 127, 0.08); t
   gap: 6px;
 }
 
+.drawer-action-btn {
+  background: var(--signal);
+  color: #ffffff;
+  border: 1px solid var(--signal);
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(46, 140, 127, 0.22);
+  transition: all 0.2s ease;
+}
+
+.drawer-action-btn:hover {
+  background: var(--signal-dark);
+  border-color: var(--signal-dark);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
 /* ========================================================
    CHAPTER GRID DIRECTORY
    ======================================================== */
@@ -532,6 +556,27 @@ nav a:hover { color: var(--signal-dark); background: rgba(46, 140, 127, 0.08); t
   border-radius: 5px;
   margin-left: 6px;
   vertical-align: middle;
+}
+
+.live-badge-inline {
+  display: inline-block;
+  font-family: "Inter", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #065F46;
+  background: #D1FAE5;
+  border: 1px solid #6EE7B7;
+  padding: 2px 8px;
+  border-radius: 5px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.chapter-card-mini.is-live {
+  border-style: solid;
+  border-color: rgba(46, 140, 127, 0.38);
 }
 
 .mini-info p {
@@ -643,9 +688,9 @@ footer {
     <div class="interactive-wheel-card">
       <div class="wheel-header-bar">
         <span class="instruction">
-          <span>🔄</span> Interactive Phase 2 Wheel — Click any segment to preview:
+          <span>🔄</span> Interactive Phase 2 Wheel — Click any segment to read or preview:
         </span>
-        <span class="counter">7 Planned Chapters · Coming Soon</span>
+        <span class="counter">1 of 7 Published · 6 Coming Soon</span>
       </div>
 
       <div class="orbit-stage">
@@ -654,17 +699,16 @@ footer {
         <!-- Center Hub -->
         <div class="orbit-center-hub" id="orbitHub">
           <span class="hub-phase">Phase 2</span>
-          <div class="hub-title">Understanding &amp; Preparing Data</div>
-          <div class="hub-subtitle">Hover or click any surrounding circle to inspect that upcoming chapter</div>
-          <span class="hub-action">7 Planned Segments · Coming Soon</span>
+          <div class="hub-title">Chapter 1</div>
+          <div class="hub-subtitle">Population vs Sample — Why We Sample Instead of Studying Everyone</div>
+          <span class="hub-action">1 Live · 6 Coming Soon</span>
         </div>
 
         <!-- 1. Population vs Sample -->
-        <a href="#chapter-1" class="orbit-node pos-7-1 is-selected" data-ch="1" data-title="Population vs Sample — Why We Sample Instead of Studying Everyone" data-desc="Why studying an entire population is rarely feasible, how representative sampling works, and how sampling bias distorts machine learning conclusions.">
+        <a href="posts/population-vs-sample.html" class="orbit-node pos-7-1 is-selected" data-ch="1" data-live="true" data-href="posts/population-vs-sample.html" data-title="Population vs Sample — Why We Sample Instead of Studying Everyone" data-desc="Parameters vs. statistics, LLN, Central Limit Theorem, Cochran's sample size math, interactive bias simulator, and 5 solved problem-statement archetypes.">
           <div class="node-bubble theme-p2-1">
             <span class="node-num">1</span>
             <span class="node-icon">👥</span>
-            <span class="soon-dot">Soon</span>
           </div>
           <span class="node-label">Population vs Sample</span>
         </a>
@@ -734,9 +778,10 @@ footer {
       <div class="active-drawer" id="liveDrawer">
         <div class="drawer-text">
           <h3 id="drawerTitle">1. Population vs Sample — Why We Sample Instead of Studying Everyone</h3>
-          <p id="drawerDesc">Why studying an entire population is rarely feasible, how representative sampling works, and how sampling bias distorts machine learning conclusions.</p>
+          <p id="drawerDesc">Parameters vs. statistics, LLN, Central Limit Theorem, Cochran's sample size math, interactive bias simulator, and 5 solved problem-statement archetypes.</p>
         </div>
-        <span class="drawer-status-pill" id="drawerStatus">⏳ Coming Soon</span>
+        <a href="posts/population-vs-sample.html" class="drawer-action-btn" id="drawerStatusLink">Read Chapter 1 &rarr;</a>
+        <span class="drawer-status-pill" id="drawerStatus" style="display:none;">⏳ Coming Soon</span>
       </div>
     </div>
   </div>
@@ -744,16 +789,16 @@ footer {
   <!-- COMPLETE CHAPTER DIRECTORY -->
   <div class="list-section-heading">
     <h2>Phase 2 Curriculum Roadmap</h2>
-    <span style="font-size:0.85rem;color:var(--muted);font-weight:600;">7 Chapters · In Preparation</span>
+    <span style="font-size:0.85rem;color:var(--muted);font-weight:600;">1 Published · 6 Coming Soon</span>
   </div>
 
   <div class="chapter-grid">
     <!-- 1 -->
-    <a href="#chapter-1" class="chapter-card-mini" id="chapter-1" data-ch="1">
+    <a href="posts/population-vs-sample.html" class="chapter-card-mini is-live" id="chapter-1" data-ch="1">
       <div class="mini-badge theme-p2-1">1</div>
       <div class="mini-info">
-        <h4>Population vs Sample — Why We Sample Instead of Studying Everyone <span class="soon-badge-inline">Coming Soon</span></h4>
-        <p>Why measuring every member of a population is impractical, and how smart sampling unlocks reliable statistical inference.</p>
+        <h4>Population vs Sample — Why We Sample Instead of Studying Everyone <span class="live-badge-inline">Published</span></h4>
+        <p>Analogies, LLN &amp; CLT mathematics, Cochran's formula, interactive sampling simulator, ML patient-leakage traps, and 5 solved problem statements.</p>
       </div>
     </a>
 
@@ -832,6 +877,8 @@ footer {
   const drawer = document.getElementById('liveDrawer');
   const drawerTitle = document.getElementById('drawerTitle');
   const drawerDesc = document.getElementById('drawerDesc');
+  const drawerStatus = document.getElementById('drawerStatus');
+  const drawerStatusLink = document.getElementById('drawerStatusLink');
   const hubSubtitle = document.querySelector('.hub-subtitle');
   const hubTitle = document.querySelector('.hub-title');
 
@@ -848,11 +895,23 @@ footer {
 
     const title = targetNode.getAttribute('data-title');
     const desc = targetNode.getAttribute('data-desc');
+    const isLive = targetNode.getAttribute('data-live') === 'true';
+    const href = targetNode.getAttribute('data-href');
 
     drawerTitle.textContent = `${ch}. ${title}`;
     drawerDesc.textContent = desc;
     hubTitle.textContent = `Chapter ${ch}`;
-    hubSubtitle.textContent = `${title} (Coming Soon)`;
+    hubSubtitle.textContent = isLive ? title : `${title} (Coming Soon)`;
+
+    if (isLive && href) {
+      drawerStatusLink.href = href;
+      drawerStatusLink.innerHTML = `Read Chapter ${ch} &rarr;`;
+      drawerStatusLink.style.display = 'inline-flex';
+      drawerStatus.style.display = 'none';
+    } else {
+      drawerStatusLink.style.display = 'none';
+      drawerStatus.style.display = 'inline-flex';
+    }
 
     drawer.classList.remove('pulse');
     void drawer.offsetWidth;
