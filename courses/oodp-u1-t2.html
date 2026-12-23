@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1 Topic 2: Characteristics of UML (Bloom's L1–L6) — OODP — Dr. Premanand S.</title>
+<meta name="description" content="Unit 1 Topic 2: Characteristics of UML structured across all 6 levels of Revised Bloom's Taxonomy (Remember, Understand, Apply, Analyze, Evaluate, Create) for 26CSC1001J OODP.">
+<meta name="author" content="Dr. Premanand S.">
+<link rel="icon" href="../premanand.jpeg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F1;--paper:#EEF2F1;--card:#ffffff;--ink:#141f24;--mute:#5B6B68;--muted:#5B6B68;--line:#C6D1CD;
+  --brand:#1F6459;--signal:#2E8C7F;--signal-dark:#1F6459;--code:#0b1512;--codeink:#d7f5ee;
+  /* Bloom Level Colors */
+  --b1:#2563EB;--b1-bg:#EFF6FF;--b1-bd:#BFDBFE; /* L1 Remember */
+  --b2:#059669;--b2-bg:#ECFDF5;--b2-bd:#A7F3D0; /* L2 Understand */
+  --b3:#D97706;--b3-bg:#FFFBEB;--b3-bd:#FDE68A; /* L3 Apply */
+  --b4:#EA580C;--b4-bg:#FFF7ED;--b4-bd:#FED7AA; /* L4 Analyze */
+  --b5:#7C3AED;--b5-bg:#F5F3FF;--b5-bd:#DDD6FE; /* L5 Evaluate */
+  --b6:#BE185D;--b6-bg:#FDF2F8;--b6-bd:#FBCFE8; /* L6 Create */
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.7}
+h1,h2,h3,h4{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.28}
+a{color:var(--signal-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:940px;margin:0 auto;padding:0 24px}
+
+/* Site Header */
+header{position:sticky;top:0;z-index:100;background:rgba(238,242,241,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);flex-shrink:0}
+.brand:hover{text-decoration:none}
+.brand-avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid var(--signal);display:block;flex-shrink:0}
+.brand-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.brand .name{font-family:"Source Serif 4",serif;font-weight:700;font-size:1.05rem}
+.degree-chip{font-size:.68rem;font-weight:700;color:#fff;background:var(--signal-dark);padding:2px 7px;border-radius:12px;letter-spacing:.03em}
+nav ul{list-style:none;display:flex;align-items:center;gap:14px;margin:0;padding:0;font-size:.88rem;font-weight:500;flex-wrap:wrap}
+nav ul a{color:var(--ink);padding:4px 8px;border-radius:4px;white-space:nowrap}
+nav ul a:hover{color:var(--signal-dark);background:rgba(46,140,127,.08);text-decoration:none}
+footer{border-top:1px solid var(--line);padding:36px 0 50px;text-align:center;color:var(--muted);font-size:.85rem;margin-top:34px}
+@media(max-width:640px){nav.wrap{flex-direction:column;gap:10px}nav ul{justify-content:center;gap:10px;font-size:.82rem}}
+
+/* Breadcrumb & Journey Bar */
+.crumb{font-size:.85rem;color:var(--mute);margin:16px 0 0}.crumb a{color:inherit}
+.jb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-size:.78rem;font-weight:700}
+.jb span,.jb b{padding:5px 12px;border-radius:99px;border:1.5px solid var(--line);color:var(--mute)}
+.jb b{background:#f59e0b;border-color:#f59e0b;color:#1b1464}
+.jb i{font-style:normal;color:var(--mute)}
+
+/* Hero */
+.hero3{border-radius:22px;margin:14px 0 22px;padding:30px 28px;color:#fff;background:linear-gradient(135deg,#0F172A 0%,#0f766e 48%,#2563eb 100%);box-shadow:0 14px 36px rgba(15,118,110,.2)}
+.hero3 h1{color:#fff;font-size:clamp(1.75rem,4.8vw,2.55rem);margin:10px 0}.hero3 p{max-width:740px;margin:6px 0;color:#E2E8F0}
+.tg{display:inline-block;background:#f59e0b;color:#1b1464;font:800 .74rem "Fira Code",monospace;letter-spacing:.08em;padding:4px 11px;border-radius:8px}
+.bloom-strip{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.bloom-jump{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-size:.78rem;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);transition:.18s}
+.bloom-jump:hover{background:#fff;color:#0F172A;text-decoration:none;transform:translateY(-1px)}
+
+/* Bloom Ladder */
+.bloom-ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0 28px}
+@media(max-width:860px){.bloom-ladder{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.bloom-ladder{grid-template-columns:repeat(2,1fr)}}
+.bl-card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--bc);border-radius:12px;padding:12px 11px;display:block;color:inherit;transition:.2s}
+.bl-card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.07);text-decoration:none}
+.bl-lvl{font-family:"Fira Code",monospace;font-size:.7rem;font-weight:800;color:var(--bc);display:block;margin-bottom:2px}
+.bl-card strong{font-size:.9rem;display:block;color:var(--ink)}
+.bl-card small{font-size:.74rem;color:var(--mute);line-height:1.35;display:block;margin-top:4px}
+
+/* Bloom Band Headers */
+.bloom-band{margin:38px 0 14px;padding:14px 18px;border-radius:14px;background:var(--bbg);border:1px solid var(--bbd);border-left:8px solid var(--bc);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;scroll-margin-top:78px}
+.bloom-band-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bloom-badge{background:var(--bc);color:#fff;font:800 .74rem "Fira Code",monospace;padding:5px 12px;border-radius:99px;letter-spacing:.04em;white-space:nowrap}
+.bloom-band h2{margin:0;font-size:1.38rem;color:var(--ink)}
+.bloom-verbs{font-size:.76rem;font-weight:700;color:var(--bc);background:#fff;border:1px solid var(--bbd);padding:4px 10px;border-radius:8px}
+p.lead{color:var(--mute);margin:0 0 14px}
+
+/* Shared Learning Cards */
+.w4{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px;margin-bottom:18px}
+.w{background:var(--card);border:1px solid var(--line);border-top:7px solid var(--c);border-radius:16px;padding:16px}
+.w .L{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--c);color:#fff;font:800 1.15rem "Source Serif 4",serif}
+.w h3{margin:8px 0 4px;color:var(--c);font-size:1.1rem}.w ul{margin:6px 0 0;padding-left:18px;font-size:.9rem}.w li{margin:4px 0}
+
+.step{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:16px;padding:18px 20px;margin:16px 0}
+.step .no{display:inline-block;background:var(--c);color:#fff;font:700 .74rem "Fira Code",monospace;padding:3px 10px;border-radius:8px}
+.step h3{margin:7px 0 6px;font-size:1.18rem}.step p{margin:6px 0;font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+.cd{background:#FAFBFB;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:13px}
+.cd b.icon{font-size:1.35rem;display:block;margin-bottom:2px}.cd h4{margin:2px 0 5px;color:var(--c);font-size:1rem}.cd p{margin:4px 0;font-size:.86rem;color:var(--mute)}
+.cd code{font-family:"Fira Code",monospace;font-size:.8rem;background:#E2E8F0;padding:1px 5px;border-radius:4px;color:#0F172A}
+
+.ana{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:.9rem;margin:10px 0 16px}
+.ana td{padding:10px 14px;background:var(--card);border:1px solid var(--line)}
+.ana td:first-child{border-radius:12px 0 0 12px;border-right:0;font-weight:600}.ana td:last-child{border-radius:0 12px 12px 0;border-left:0}
+.ana td.ar{width:38px;text-align:center;border-left:0;border-right:0;color:var(--mute)}
+.ana th{padding:7px 14px;text-align:left;color:#fff;background:#1F6459;font-size:.8rem}
+
+.note{border-radius:14px;padding:13px 16px;margin:14px 0;background:color-mix(in srgb,var(--c) 9%,white);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);border-left:6px solid var(--c);font-size:.92rem}
+
+.mf{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0}
+.mf div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:.9rem}
+.mf b.x{color:#dc2626}.mf b.v{color:#16a34a}
+
+/* Kruchten 4+1 Visual Grid */
+.plus1-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:640px){.plus1-grid{grid-template-columns:1fr}}
+.pv-card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--vc);border-radius:10px;padding:12px 14px}
+.pv-card h4{margin:0 0 4px;font-family:"Inter",sans-serif;font-size:.93rem;color:var(--vc)}
+.pv-card p{margin:0;font-size:.83rem;color:var(--mute)}
+.pv-center{grid-column:1 / -1;background:linear-gradient(135deg,#0F172A,#1F6459);color:#fff;border-radius:12px;padding:13px 16px;text-align:center}
+.pv-center strong{color:#FCD34D;display:block;font-size:.94rem}
+.pv-center span{font-size:.82rem;color:#E2E8F0}
+
+/* L3 Polyglot Code Switcher + Extension Lab */
+.two{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:start;margin-top:12px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+.uml{width:100%;border:2px solid #1d4ed8;border-radius:8px;background:#fff;font:.8rem "Fira Code",monospace}
+.uml div{padding:7px 11px;border-bottom:2px solid #1d4ed8}.uml div:last-child{border-bottom:0}
+.uml .t{text-align:center;font-weight:800;background:#dbeafe}
+.uml .st-lbl{display:block;font-size:.72rem;color:#1d4ed8;font-weight:600}
+
+.lang-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.lang-btn{border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 .78rem "Inter",sans-serif;padding:5px 12px;border-radius:8px;cursor:pointer}
+.lang-btn.active{background:#0b1512;color:#34D399;border-color:#0b1512}
+.term{background:#0b1512;border-radius:12px;overflow:hidden;border:1px solid #1d2b27}
+.term .tb{display:flex;align-items:center;gap:6px;padding:7px 12px;background:#1d2b27;color:#9bb5b0;font-size:.74rem;font-family:"Fira Code",monospace}
+.term .tb i{width:10px;height:10px;border-radius:50%;background:#f87171}.term .tb i+i{background:#fbbf24}.term .tb i+i+i{background:#34d399}
+.term .tb span{margin-left:6px}
+.term pre{margin:0;padding:13px 15px;color:#d7f5ee;font-family:"Fira Code",monospace;font-size:.82rem;overflow-x:auto;line-height:1.55}
+
+.scenario-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media(max-width:700px){.scenario-grid{grid-template-columns:1fr}}
+.sc-card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--b3);border-radius:12px;padding:14px}
+.sc-card h4{margin:0 0 6px;font-family:"Inter",sans-serif;font-size:.94rem;color:var(--ink)}
+.sc-card p{margin:0 0 8px;font-size:.85rem;color:var(--mute)}
+.sc-select{display:flex;flex-wrap:wrap;gap:6px}
+.sc-btn{font:600 .76rem "Inter",sans-serif;padding:5px 10px;border-radius:8px;border:1.5px solid var(--line);background:#F8FAFC;cursor:pointer;transition:.15s}
+.sc-btn:hover{border-color:var(--b3)}
+.sc-btn.ok{background:#DCFCE7;border-color:#16A34A;color:#14532D}
+.sc-btn.no{background:#FEE2E2;border-color:#DC2626;color:#7F1D1D}
+.sc-msg{font-size:.81rem;margin-top:8px;display:none;padding:7px 10px;border-radius:8px;background:#FFFBEB;color:#78350F;border:1px solid #FDE68A}
+.sc-msg.show{display:block}
+
+/* L4 Spectrum & Forensics */
+.spectrum-box{background:#0B1317;color:#E2E8F0;border-radius:14px;padding:20px 22px;margin:14px 0}
+.spectrum-box h4{margin:0 0 12px;color:#38BDF8;font-family:"Inter",sans-serif;font-size:1rem}
+.spec-bar{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:10px}
+@media(max-width:680px){.spec-bar{grid-template-columns:1fr}}
+.sp-node{border-radius:10px;padding:13px 14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.sp-node.sweet{border-color:#34D399;background:rgba(16,185,129,.12)}
+.sp-node strong{display:block;font-size:.88rem;margin-bottom:4px;color:#fff}
+.sp-node small{display:block;font-size:.8rem;color:#CBD5E1;line-height:1.45}
+
+.forensic-table{width:100%;border-collapse:collapse;font-size:.86rem;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:14px 0}
+.forensic-table th{background:#1F6459;color:#fff;padding:10px 12px;text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.forensic-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.forensic-table tr:nth-child(even) td{background:#F8FAFC}
+
+/* L5 Evaluate Matrix & Reveal */
+.eval-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+@media(max-width:740px){.eval-grid{grid-template-columns:1fr}}
+.eval-col{background:#fff;border:1px solid var(--line);border-top:6px solid var(--ec);border-radius:14px;padding:15px}
+.eval-col h4{margin:0 0 6px;color:var(--ec);font-family:"Inter",sans-serif;font-size:.96rem}
+.eval-col ul{margin:8px 0 0;padding-left:18px;font-size:.84rem;color:#2D3B38}
+.verdict-pill{display:inline-block;margin-top:10px;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:6px;background:color-mix(in srgb,var(--ec) 12%,white);color:var(--ec)}
+
+details.bloom-reveal{background:#fff;border:1px solid var(--line);border-left:5px solid var(--rc,#7C3AED);border-radius:12px;padding:12px 16px;margin:12px 0}
+details.bloom-reveal summary{cursor:pointer;font-weight:700;font-size:.92rem;color:var(--ink)}
+details.bloom-reveal .rev-body{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:.88rem;color:#2D3B38}
+
+/* L6 Create Studio */
+.create-studio{background:linear-gradient(135deg,#FFF1F2,#FDF2F8);border:2px solid var(--b6);border-radius:16px;padding:20px 22px;margin:14px 0}
+.create-studio h3{margin:0 0 8px;color:#9D174D;font-size:1.22rem}
+.studio-prompt{background:#fff;border:1px solid #FBCFE8;border-radius:10px;padding:14px 16px;font-size:.9rem;margin:10px 0 14px}
+.studio-tasks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(max-width:680px){.studio-tasks{grid-template-columns:1fr}}
+.st-box{background:#fff;border:1px solid #FBCFE8;border-radius:10px;padding:12px 14px}
+.st-box label{display:block;font-size:.8rem;font-weight:700;color:#9D174D;margin-bottom:6px}
+.st-box textarea{width:100%;min-height:76px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-family:"Inter",sans-serif;font-size:.84rem;resize:vertical}
+.act-btn{border:0;background:var(--b6);color:#fff;font:700 .8rem "Inter",sans-serif;padding:7px 14px;border-radius:8px;cursor:pointer;margin-bottom:10px}
+
+/* Takeaway & Bottom Nav */
+.take{background:linear-gradient(135deg,#1F6459,#2a8f7f);color:#fff;border-radius:20px;padding:24px 26px;margin:28px 0}
+.take h2{color:#fff;margin:0 0 10px}.take li{margin:6px 0}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.btns a{padding:11px 22px;border-radius:12px;font-weight:700;background:#fff;color:#1F6459}
+.btns a:hover{text-decoration:none;opacity:.92}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="../index.html" class="brand">
+      <span class="brand-avatar"><img src="../premanand.jpeg" alt="Premanand S."></span>
+      <span class="name">Premanand S.</span>
+      <span class="degree-chip">Ph.D.</span>
+    </a>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+      <li><a href="../index.html#teaching">Teaching</a></li>
+      <li><a href="../interactive-learning.html" style="color:var(--signal-dark);font-weight:700;">Interactive Learning</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="wrap">
+  <p class="crumb">
+    <a href="../interactive-learning.html">Interactive Learning</a> /
+    <a href="oodp.html">26CSC1001J OODP</a> /
+    <a href="oodp-content.html">Syllabus</a> /
+    <a href="oodp-unit1.html">Unit 1</a> /
+    Topic 2 (Bloom's L1–L6)
+  </p>
+
+  <div class="jb">
+    <span>1 Overview</span><i>›</i><span>2 Bonus Stage</span><i>›</i><span>3 The Story</span><i>›</i><span>4 Setup</span><i>›</i><b>5 Syllabus · Topic 2</b>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero3">
+    <span class="tg">🧭 UNIT 1 · TOPIC 2 OF 16 · BLOOM'S TAXONOMY L1–L6</span>
+    <h1>Characteristics of UML: Why One Blueprint Speaks Every Language</h1>
+    <p>
+      In Topic 1, we asked <em>why</em> software teams draw blueprints before coding. Now suppose our <strong>Smart Campus Shop</strong> has a C++ inventory engine, a mobile app, and a Java payment microservice built by different teams. What built-in traits let one UML language align all of them without chaos? Let’s master UML’s characteristics across all <strong>6 levels of Revised Bloom’s Taxonomy</strong>.
+    </p>
+    <div class="bloom-strip">
+      <a href="#bloom-l1" class="bloom-jump">L1 · Remember</a>
+      <a href="#bloom-l2" class="bloom-jump">L2 · Understand</a>
+      <a href="#bloom-l3" class="bloom-jump">L3 · Apply</a>
+      <a href="#bloom-l4" class="bloom-jump">L4 · Analyze</a>
+      <a href="#bloom-l5" class="bloom-jump">L5 · Evaluate</a>
+      <a href="#bloom-l6" class="bloom-jump">L6 · Create</a>
+    </div>
+  </div>
+
+  <!-- BLOOM LADDER -->
+  <div class="bloom-ladder">
+    <a href="#bloom-l1" class="bl-card" style="--bc:var(--b1)">
+      <span class="bl-lvl">LEVEL 1</span>
+      <strong>Remember</strong>
+      <small>4Ws+1H, 7 core traits, stereotypes, tagged values &amp; OCL</small>
+    </a>
+    <a href="#bloom-l2" class="bl-card" style="--bc:var(--b2)">
+      <span class="bl-lvl">LEVEL 2</span>
+      <strong>Understand</strong>
+      <small>Road signs &amp; music analogies, 4+1 views, myths vs facts</small>
+    </a>
+    <a href="#bloom-l3" class="bl-card" style="--bc:var(--b3)">
+      <span class="bl-lvl">LEVEL 3</span>
+      <strong>Apply</strong>
+      <small>1 UML &rarr; C++ / Python / Java &amp; extension playground</small>
+    </a>
+    <a href="#bloom-l4" class="bl-card" style="--bc:var(--b4)">
+      <span class="bl-lvl">LEVEL 4</span>
+      <strong>Analyze</strong>
+      <small>Semi-formal spectrum &amp; ambiguity forensics audit</small>
+    </a>
+    <a href="#bloom-l5" class="bl-card" style="--bc:var(--b5)">
+      <span class="bl-lvl">LEVEL 5</span>
+      <strong>Evaluate</strong>
+      <small>Core UML vs Stereotypes vs Full OCL critique &amp; trade-offs</small>
+    </a>
+    <a href="#bloom-l6" class="bl-card" style="--bc:var(--b6)">
+      <span class="bl-lvl">LEVEL 6</span>
+      <strong>Create</strong>
+      <small>Design a custom UML profile for Smart Campus Shuttles</small>
+    </a>
+  </div>
+
+  <!-- =========================================================
+       LEVEL 1: REMEMBER
+       ========================================================= -->
+  <div class="bloom-band" id="bloom-l1" style="--bc:var(--b1);--bbg:var(--b1-bg);--bbd:var(--b1-bd)">
+    <div class="bloom-band-left">
+      <span class="bloom-badge">BLOOM L1 · REMEMBER</span>
+      <h2>Core Characteristics, Terms &amp; The 4 W's + 1 H</h2>
+    </div>
+    <span class="bloom-verbs">Verbs: Define · List · Recall · State</span>
+  </div>
+  <p class="lead">Lock down the exact characteristics that define UML 2.x as an international engineering standard—plus the three built-in extension mechanisms.</p>
+
+  <div class="w4">
+    <div class="w" style="--c:#2563eb">
+      <span class="L">W</span>
+      <h3>What are UML's defining traits?</h3>
+      <ul>
+        <li><b>Visual &amp; Standardized:</b> Fixed symbols maintained by the <b>Object Management Group (OMG)</b>.</li>
+        <li><b>Language-Independent:</b> Works identically for C++, Java, Python, or C#.</li>
+        <li><b>Process-Independent:</b> Fits Agile sprints, Waterfall, Spiral, or DevOps.</li>
+        <li><b>Semi-Formal &amp; Extensible:</b> Intuitive graphics that can be tightened with <b>OCL</b> and extended via stereotypes.</li>
+      </ul>
+    </div>
+    <div class="w" style="--c:#16a34a">
+      <span class="L">W</span>
+      <h3>Why do these traits matter?</h3>
+      <ul>
+        <li>Multiple teams (frontend, backend, database) read one shared blueprint with <b>zero translation errors</b>.</li>
+        <li>When a college switches tech stacks later, the <b>design knowledge survives</b> the language change.</li>
+        <li>Teams can customize UML for specialized domains (IoT, banking, AI) without breaking standard tools.</li>
+      </ul>
+    </div>
+    <div class="w" style="--c:#ea580c">
+      <span class="L">W</span>
+      <h3>Who depends on each trait?</h3>
+      <ul>
+        <li><b>Polyglot Dev Teams:</b> rely on <i>language-independence</i> across microservices.</li>
+        <li><b>Project Managers:</b> rely on <i>process-independence</i> to fit Scrum sprints.</li>
+        <li><b>Domain Architects:</b> rely on <i>extensibility</i> (profiles &amp; stereotypes).</li>
+        <li><b>Safety Auditors:</b> rely on <i>OCL constraints</i> for exact verification.</li>
+      </ul>
+    </div>
+    <div class="w" style="--c:#7c3aed">
+      <span class="L">W</span>
+      <h3>When &amp; Where do extensions appear?</h3>
+      <ul>
+        <li><b>When:</b> Whenever plain UML lacks domain nuance (e.g., marking an API boundary, hardware sensor, or strict negative-value check).</li>
+        <li><b>Where:</b> Inside diagrams using guillemets <code>«stereotype»</code> and curly braces <code>{constraint}</code>.</li>
+      </ul>
+    </div>
+    <div class="w" style="--c:#dc2626">
+      <span class="L">H</span>
+      <h3>How does UML stay extensible?</h3>
+      <ul>
+        <li><b>1. Stereotypes</b> (<code>«entity»</code>): Create new kinds of model elements based on existing ones.</li>
+        <li><b>2. Tagged Values</b> (<code>{version=2.1}</code>): Attach key–value metadata to an element.</li>
+        <li><b>3. Constraints</b> (<code>{price &gt; 0}</code>): Add strict rules or conditions in English or <b>OCL</b> (Object Constraint Language).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step" style="--c:#2563eb">
+    <span class="no">L1 · SEVEN PILLARS</span>
+    <h3>The 7 Essential Characteristics of UML (Memory Checklist)</h3>
+    <div class="cards">
+      <div class="cd" style="--c:#2563eb"><b class="icon">🌐</b><h4>1. Standardized</h4><p>Governed by OMG &amp; ISO/IEC 19505; a hollow triangle means inheritance everywhere in the world.</p></div>
+      <div class="cd" style="--c:#16a34a"><b class="icon">👁️</b><h4>2. Visual Notation</h4><p>Uses boxes, lifelines, ovals, and arrows so structure pops out faster than long prose paragraphs.</p></div>
+      <div class="cd" style="--c:#ea580c"><b class="icon">🔤</b><h4>3. Language-Independent</h4><p>Free of C++ pointers or Python syntax—represents object-oriented concepts purely.</p></div>
+      <div class="cd" style="--c:#7c3aed"><b class="icon">🔄</b><h4>4. Process-Independent</h4><p>Neutral to methodology—equally usable in Agile iterations or formal Waterfall gates.</p></div>
+      <div class="cd" style="--c:#0284c7"><b class="icon">🧩</b><h4>5. Multi-View (4+1)</h4><p>Captures static data, live timelines, modules, and hardware simultaneously through different lenses.</p></div>
+      <div class="cd" style="--c:#d97706"><b class="icon">⚖️</b><h4>6. Semi-Formal</h4><p>Has formal syntax &amp; metamodel rules yet remains flexible enough for rapid team communication.</p></div>
+      <div class="cd" style="--c:#be185d"><b class="icon">🛠️</b><h4>7. Extensible</h4><p>Built-in profiles let industries adapt UML (SysML for aerospace, SoaML for web services).</p></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LEVEL 2: UNDERSTAND
+       ========================================================= -->
+  <div class="bloom-band" id="bloom-l2" style="--bc:var(--b2);--bbg:var(--b2-bg);--bbd:var(--b2-bd)">
+    <div class="bloom-band-left">
+      <span class="bloom-badge">BLOOM L2 · UNDERSTAND</span>
+      <h2>Everyday Analogies, 4+1 Views &amp; Extensibility Explained</h2>
+    </div>
+    <span class="bloom-verbs">Verbs: Explain · Compare · Interpret · Distinguish</span>
+  </div>
+  <p class="lead">Why do characteristics like <em>language independence</em> and <em>extensibility</em> feel so natural once you connect them to everyday life?</p>
+
+  <table class="ana">
+    <tr><th>Real-World Universal System 🌍</th><th></th><th>Matching UML Characteristic ⚙️</th></tr>
+    <tr><td>🛑 International Road Signs (understood without speaking local language)</td><td class="ar">➜</td><td><b>Standardized Visual Notation</b> (every engineer reads the same icons)</td></tr>
+    <tr><td>🎼 Musical Sheet Notation (played on piano, violin, or guitar)</td><td class="ar">➜</td><td><b>Language Independence</b> (one Class diagram coded in C++, Java, or Python)</td></tr>
+    <tr><td>🍲 Recipe Steps (works whether you cook in a hostel or restaurant kitchen)</td><td class="ar">➜</td><td><b>Process Independence</b> (same UML works in Agile or Waterfall)</td></tr>
+    <tr><td>🏷️ Adding a <i>“Fragile”</i> or <i>“Priority”</i> sticker on a standard courier box</td><td class="ar">➜</td><td><b>Extensibility via Stereotypes &amp; Tagged Values</b></td></tr>
+    <tr><td>🗺️ Google Maps Layers (Traffic view, Satellite view, Transit view)</td><td class="ar">➜</td><td><b>Multi-View / 4+1 Architecture</b> (different views of one Campus system)</td></tr>
+  </table>
+
+  <div class="step" style="--c:#059669">
+    <span class="no">L2 · MULTI-VIEW ARCHITECTURE</span>
+    <h3>Understanding Kruchten’s 4+1 Architectural Views in UML</h3>
+    <p>No single UML diagram shows everything—just as a building needs floor plans, electrical wiring, and elevation views. UML organizes characteristics around <b>five interlocking perspectives</b>:</p>
+    <div class="plus1-grid">
+      <div class="pv-card" style="--vc:#2563EB">
+        <h4>1. Logical View (End-User Functionality)</h4>
+        <p>What classes and states exist? Modeled via <b>Class</b> and <b>State Chart</b> diagrams (e.g., <code>Student</code>, <code>Product</code>, <code>Order</code>).</p>
+      </div>
+      <div class="pv-card" style="--vc:#EA580C">
+        <h4>2. Process View (Runtime &amp; Flow)</h4>
+        <p>How do objects talk and synchronize? Modeled via <b>Sequence</b>, <b>Communication</b>, and <b>Activity</b> diagrams.</p>
+      </div>
+      <div class="pv-card" style="--vc:#059669">
+        <h4>3. Development View (Code Modules)</h4>
+        <p>How is code organized into packages and libraries? Modeled via <b>Component</b> and <b>Package</b> diagrams.</p>
+      </div>
+      <div class="pv-card" style="--vc:#7C3AED">
+        <h4>4. Physical View (Hardware &amp; Network)</h4>
+        <p>Where do executables actually run? Modeled via <b>Deployment</b> diagrams (Campus server, MySQL DB, browser).</p>
+      </div>
+      <div class="pv-center">
+        <strong>+1. Scenarios View (The Center Hub — Use Case Diagram)</strong>
+        <span>All four technical views revolve around real user scenarios like <i>Place Campus Order</i> so every team stays anchored to user value.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" style="--c:#7c3aed">
+    <span class="no">L2 · EXTENSIBILITY DECODED</span>
+    <h3>The Three Built-In Extension Tools (Without Inventing Random Shapes)</h3>
+    <div class="cards">
+      <div class="cd" style="--c:#2563eb">
+        <h4>1. Stereotype <code>«label»</code></h4>
+        <p><b>What it does:</b> Specializes the <em>kind</em> or role of an existing box/arrow.<br><b>Campus Shop:</b> <code>«interface» PaymentAPI</code> or <code>Checkout «include» Pay</code>.</p>
+      </div>
+      <div class="cd" style="--c:#16a34a">
+        <h4>2. Tagged Value <code>{key=val}</code></h4>
+        <p><b>What it does:</b> Attaches custom metadata properties to any element.<br><b>Campus Shop:</b> <code>{owner="CSE-Team", reviewed=true}</code> on the <code>Order</code> class.</p>
+      </div>
+      <div class="cd" style="--c:#ea580c">
+        <h4>3. Constraint <code>{rule}</code></h4>
+        <p><b>What it does:</b> Enforces semantic invariants that boxes alone cannot express.<br><b>Campus Shop:</b> <code>{cartTotal &gt;= 0}</code> or OCL <code>inv: self.price &gt; 0</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:18px;">🚫 Myths vs. Facts</h3>
+  <div class="mf">
+    <div><b class="x">✗ Myth:</b> UML is tied exclusively to C++ or Java.<br><b class="v">✓ Fact:</b> UML is language-independent—the same design powers Python, TypeScript, C++, or Rust.</div>
+    <div><b class="x">✗ Myth:</b> Using UML locks your team into slow Waterfall bureaucracy.<br><b class="v">✓ Fact:</b> UML is process-independent; Agile teams sketch rapid whiteboard diagrams every sprint.</div>
+    <div><b class="x">✗ Myth:</b> If UML lacks a symbol for my web API or sensor, I should invent arbitrary clip-art.<br><b class="v">✓ Fact:</b> Use UML’s built-in <code>«stereotypes»</code> and Profiles so any UML-literate engineer still understands your chart.</div>
+  </div>
+
+  <!-- =========================================================
+       LEVEL 3: APPLY
+       ========================================================= -->
+  <div class="bloom-band" id="bloom-l3" style="--bc:var(--b3);--bbg:var(--b3-bg);--bbd:var(--b3-bd)">
+    <div class="bloom-band-left">
+      <span class="bloom-badge">BLOOM L3 · APPLY</span>
+      <h2>Apply Language Independence &amp; Extensibility Live</h2>
+    </div>
+    <span class="bloom-verbs">Verbs: Apply · Implement · Customize · Demonstrate</span>
+  </div>
+  <p class="lead">See <strong>language independence</strong> in action: click any programming language below to watch one identical UML class box translate seamlessly into three ecosystems.</p>
+
+  <div class="step" style="--c:#2563eb">
+    <span class="no">L3 · POLYGLOT DEMO</span>
+    <h3>One UML Class Box &rarr; Three Programming Languages</h3>
+    <div class="two">
+      <div>
+        <div class="uml">
+          <div class="t"><span class="st-lbl">«entity»</span>CartItem<br><span style="font-size:.68rem;font-weight:500;color:#475569">{version=1.2}</span></div>
+          <div>- itemId : int<br>- quantity : int <span style="color:#b45309">{qty &gt; 0}</span><br>- unitPrice : float</div>
+          <div>+ lineTotal() : float</div>
+        </div>
+        <p style="font-size:.82rem;color:var(--mute);margin-top:8px">
+          Notice all 3 extensions at work: <code>«entity»</code> stereotype, <code>{version=1.2}</code> tagged value, and <code>{qty &gt; 0}</code> constraint!
+        </p>
+      </div>
+      <div>
+        <div class="lang-tabs" id="langTabs">
+          <button type="button" class="lang-btn active" onclick="showLang('cpp',this)">C++ (26CSC1001J)</button>
+          <button type="button" class="lang-btn" onclick="showLang('py',this)">Python</button>
+          <button type="button" class="lang-btn" onclick="showLang('java',this)">Java</button>
+        </div>
+        <div class="term">
+          <div class="tb"><i></i><i></i><i></i><span id="langFile">CartItem.hpp</span></div>
+          <pre id="langCode"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" style="--c:var(--b3)">
+    <span class="no">L3 · EXTENSION LAB</span>
+    <h3>Apply the Right UML Extensibility Tool to Smart Campus Requirements</h3>
+    <p>Choose whether each Campus Shop modeling need calls for a <strong>Stereotype</strong>, a <strong>Tagged Value</strong>, or a <strong>Constraint</strong>:</p>
+
+    <div class="scenario-grid">
+      <div class="sc-card" data-ans="Stereotype">
+        <h4>Rule 1: Flag an External Contract</h4>
+        <p>You want developers to clearly distinguish that <code>RazorpayGateway</code> is an abstract API contract, not a concrete C++ data class.</p>
+        <div class="sc-select">
+          <button type="button" class="sc-btn" onclick="checkExt(this,'Stereotype')">«interface» Stereotype</button>
+          <button type="button" class="sc-btn" onclick="checkExt(this,'Tagged Value')">Tagged Value</button>
+          <button type="button" class="sc-btn" onclick="checkExt(this,'Constraint')">Constraint</button>
+        </div>
+        <div class="sc-msg"></div>
+      </div>
+
+      <div class="sc-card" data-ans="Constraint">
+        <h4>Rule 2: Enforce Business Invariant</h4>
+        <p>A student must never apply a promo coupon whose discount percentage exceeds <code>50%</code> of the order subtotal.</p>
+        <div class="sc-select">
+          <button type="button" class="sc-btn" onclick="checkExt(this,'Stereotype')">Stereotype</button>
+          <button type="button" class="sc-btn" onclick="checkExt(this,'Tagged Value')">Tagged Value</button>
+          <button type="button" class="sc-btn" onclick="checkExt(this,'Constraint')">{discount &lt;= 50%} Constraint</button>
+        </div>
+        <div class="sc-msg"></div>
+      </div>
+
+      <div class="sc-card" data-ans="Tagged Value">
+        <h4>Rule 3: Track Sprint Ownership Metadata</h4>
+        <p>The project lead wants every UML class diagram to record which student sub-team owns that module and its target Sprint number.</p>
+        <div class="sc-select">
+          <button type="button" class="sc-btn" onclick="checkExt(this,'Stereotype')">Stereotype</button>
+          <button type="button" class="sc-btn" onclick="checkExt(this,'Tagged Value')">{team="Beta", sprint=2}</button>
+          <button type="button" class="sc-btn" onclick="checkExt(this,'Constraint')">Constraint</button>
+        </div>
+        <div class="sc-msg"></div>
+      </div>
+
+      <div class="sc-card" data-ans="Stereotype">
+        <h4>Rule 4: Classify Persistent vs. Controller Objects</h4>
+        <p>You want to separate database-stored records like <code>Order</code> from workflow coordinators like <code>CheckoutManager</code> visually.</p>
+        <div class="sc-select">
+          <button type="button" class="sc-btn" onclick="checkExt(this,'Stereotype')">«entity» / «control»</button>
+          <button type="button" class="sc-btn" onclick="checkExt(this,'Tagged Value')">Tagged Value</button>
+          <button type="button" class="sc-btn" onclick="checkExt(this,'Constraint')">Constraint</button>
+        </div>
+        <div class="sc-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LEVEL 4: ANALYZE
+       ========================================================= -->
+  <div class="bloom-band" id="bloom-l4" style="--bc:var(--b4);--bbg:var(--b4-bg);--bbd:var(--b4-bd)">
+    <div class="bloom-band-left">
+      <span class="bloom-badge">BLOOM L4 · ANALYZE</span>
+      <h2>Analyzing Precision Spectrum &amp; Ambiguity Forensics</h2>
+    </div>
+    <span class="bloom-verbs">Verbs: Analyze · Differentiate · Inspect · Diagnose</span>
+  </div>
+  <p class="lead">Why is UML intentionally designed as a <em>semi-formal</em> language instead of pure freehand art or pure mathematical logic?</p>
+
+  <div class="spectrum-box">
+    <h4>⚖️ Formality Spectrum: Where UML Sits Between Art and Mathematics</h4>
+    <div class="spec-bar">
+      <div class="sp-node">
+        <strong>1. Informal Sketching</strong>
+        <small>Boxes &amp; scribbles on a napkin. Ultra-fast in a brainstorm, but two engineers interpret arrows completely differently.</small>
+      </div>
+      <div class="sp-node sweet">
+        <strong>2. UML Core (Semi-Formal Sweet Spot) ✨</strong>
+        <small>Strict standard symbols + visual clarity. Fast enough for humans to grasp, yet structured enough to map to OOP classes.</small>
+      </div>
+      <div class="sp-node">
+        <strong>3. Formal Precision (UML + OCL)</strong>
+        <small>Adds Object Constraint Language (e.g., <code>context Order inv: self.total &gt;= 0</code>) for zero-ambiguity validation and code generation.</small>
+      </div>
+    </div>
+  </div>
+
+  <table class="forensic-table">
+    <thead>
+      <tr>
+        <th>Ignored UML Characteristic</th>
+        <th>Real Failure in Campus Shop Development</th>
+        <th>Diagnostic Root Cause</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Standardization &amp; Extensibility</strong></td>
+        <td>Team A uses dotted arrows for "calls", while Team B draws dotted arrows for "inherits", causing C++ classes to be wired backwards.</td>
+        <td>Violating OMG syntax rules replaces universal vocabulary with local guesswork; use standard dashed dependency vs. solid hollow-triangle generalization.</td>
+      </tr>
+      <tr>
+        <td><strong>Semi-Formal + OCL Precision</strong></td>
+        <td>Visual box shows <code>quantity : int</code>, so checkout accepts <code>quantity = -3</code> and credits money to the buyer’s wallet!</td>
+        <td>Structural diagrams show <em>types</em>, not <em>value bounds</em>. Adding <code>{quantity &gt;= 1}</code> catches the bug at design time.</td>
+      </tr>
+      <tr>
+        <td><strong>Multi-View (4+1) Coverage</strong></td>
+        <td>Two users buy the last campus hoodie at the exact same millisecond—inventory drops to <code>-1</code> despite a "clean" Class diagram.</td>
+        <td>Logical (Class) view alone ignores concurrency! Process View (Sequence/Activity) is needed to analyze race conditions.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- =========================================================
+       LEVEL 5: EVALUATE
+       ========================================================= -->
+  <div class="bloom-band" id="bloom-l5" style="--bc:var(--b5);--bbg:var(--b5-bg);--bbd:var(--b5-bd)">
+    <div class="bloom-band-left">
+      <span class="bloom-badge">BLOOM L5 · EVALUATE</span>
+      <h2>Evaluating Precision Levels &amp; Stereotype Discipline</h2>
+    </div>
+    <span class="bloom-verbs">Verbs: Evaluate · Critique · Defend · Judge</span>
+  </div>
+  <p class="lead">Extensibility and formality are powerful—but overusing them creates unreadable clutter. Evaluate where each level belongs.</p>
+
+  <div class="eval-grid">
+    <div class="eval-col" style="--ec:#2563EB">
+      <h4>Level A: Plain Core UML</h4>
+      <ul>
+        <li>Standard classes, associations, and actors only.</li>
+        <li>Cleanest for early client discussions and whiteboarding.</li>
+        <li>Leaves business rules to developer comments.</li>
+      </ul>
+      <span class="verdict-pill">Best for: Discovery &amp; teaching</span>
+    </div>
+    <div class="eval-col" style="--ec:#059669">
+      <h4>Level B: Selective Stereotypes + Key Constraints</h4>
+      <ul>
+        <li>Uses <code>«entity»</code>, <code>«interface»</code>, and critical <code>{rules}</code> sparingly.</li>
+        <li>High signal-to-noise ratio for engineering teams.</li>
+        <li>Keeps diagrams readable while locking edge cases.</li>
+      </ul>
+      <span class="verdict-pill">Best for: Production Campus Apps ✅</span>
+    </div>
+    <div class="eval-col" style="--ec:#7C3AED">
+      <h4>Level C: Full Custom Profile + Heavy OCL</h4>
+      <ul>
+        <li>Strict OCL invariants on every attribute &amp; state.</li>
+        <li>High maintenance if requirements change weekly.</li>
+        <li>Enables automated code synthesis &amp; safety proofs.</li>
+      </ul>
+      <span class="verdict-pill">Best for: Banking / Medical / Avionics</span>
+    </div>
+  </div>
+
+  <div class="step" style="--c:var(--b5)">
+    <span class="no">L5 · ARCHITECTURE CRITIQUE</span>
+    <h3>Judge Two Competing Modeling Styles</h3>
+    <p><strong>Case:</strong> During a design review for the Smart Campus Platform, <strong>Architect A</strong> invents 15 custom colored hexagons and cloud icons in Figma instead of standard UML symbols because <em>&ldquo;they look prettier.&rdquo;</em> Meanwhile, <strong>Architect B</strong> attaches 12 tagged values (<code>{createdDate, lastEditedBy, fontSize, sprint, priority...}</code>) inside every single class box. Critique both designs.</p>
+    <details class="bloom-reveal" style="--rc:var(--b5)">
+      <summary>Compare with Senior Reviewer Verdict</summary>
+      <div class="rev-body">
+        <p><strong>Critique of Architect A:</strong> Custom Figma shapes sacrifice UML’s #1 strength—<strong>Standardization</strong>. New C++ or Java developers joining next month must ask for a custom legend to decode every arrow, and automated UML/code-generation tools cannot parse proprietary shapes. If visual flair is needed, apply standard UML boxes paired with <code>«stereotypes»</code>.</p>
+        <p><strong>Critique of Architect B:</strong> Stuffing 12 tagged values into every box violates UML’s core purpose of <strong>Visual Clarity (Abstraction)</strong>. Diagrams turn into unreadable walls of text. Keep metadata inside tool repositories and display only high-value tags (like <code>{abstract}</code> or critical constraints) on the canvas.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- =========================================================
+       LEVEL 6: CREATE
+       ========================================================= -->
+  <div class="bloom-band" id="bloom-l6" style="--bc:var(--b6);--bbg:var(--b6-bg);--bbd:var(--b6-bd)">
+    <div class="bloom-band-left">
+      <span class="bloom-badge">BLOOM L6 · CREATE</span>
+      <h2>Architect Studio: Design a Domain Extension Profile</h2>
+    </div>
+    <span class="bloom-verbs">Verbs: Design · Synthesize · Formulate · Construct</span>
+  </div>
+  <p class="lead">Put UML’s extensibility and multi-view characteristics together: create a mini UML Profile for an unseen Smart Campus problem.</p>
+
+  <div class="create-studio">
+    <h3>🎨 Design Challenge: Smart Campus EV Shuttle Telemetry Profile</h3>
+    <div class="studio-prompt">
+      <strong>Problem Statement:</strong> The university is deploying electric campus shuttles with onboard <strong>IoT GPS &amp; Battery Sensors</strong> streaming telemetry over MQTT to a <strong>Python Fleet Server</strong> and a <strong>Student Mobile App</strong>. Safety policy forbids operating any shuttle when battery drops below <code>15%</code> or speed exceeds <code>40 km/h</code>. Synthesize the UML extension profile and multi-language blueprint below.
+    </div>
+
+    <div class="studio-tasks">
+      <div class="st-box">
+        <label for="t2s1">1. Formulate 2 Custom Stereotypes («...»)</label>
+        <textarea id="t2s1" placeholder="e.g., How will you distinguish physical IoT hardware from live data streams?"></textarea>
+      </div>
+      <div class="st-box">
+        <label for="t2s2">2. Write 2 Safety Constraints ({...})</label>
+        <textarea id="t2s2" placeholder="Express the battery and speed rules cleanly..."></textarea>
+      </div>
+      <div class="st-box">
+        <label for="t2s3">3. Define 2 Useful Tagged Values ({key=val})</label>
+        <textarea id="t2s3" placeholder="What hardware/protocol metadata helps deployment engineers?"></textarea>
+      </div>
+      <div class="st-box">
+        <label for="t2s4">4. Map One Shuttle Class Across Views</label>
+        <textarea id="t2s4" placeholder="Which Kruchten 4+1 views cover telemetry hardware vs. live arrival updates?"></textarea>
+      </div>
+    </div>
+
+    <button type="button" class="act-btn" onclick="clearStudio2()">↺ Clear My Drafts</button>
+
+    <details class="bloom-reveal" style="--rc:var(--b6)">
+      <summary>Reveal Model Architect Profile Solution (Session-Only)</summary>
+      <div class="rev-body">
+        <p><strong>1. Custom Stereotypes:</strong> <code>«iotDevice» ShuttleSensorNode</code> (Deployment node) and <code>«streamEvent» TelemetryPacket</code> (Domain entity carrying timestamped GPS + SoC).</p>
+        <p><strong>2. Safety Constraints:</strong> <code>{batteryPct &gt;= 15}</code> (precondition for route dispatch) and <code>{speedKmh &lt;= 40}</code> (invariant checked by fleet monitor).</p>
+        <p><strong>3. Tagged Values:</strong> <code>{protocol="MQTT", pollRateHz=2, firmware="v2.4"}</code> on the sensor node—guiding embedded C++ and Python backend teams alike.</p>
+        <p><strong>4. Multi-View (4+1) Mapping:</strong> <em>Logical View</em> (<code>Shuttle</code> &amp; <code>TelemetryPacket</code> classes), <em>Process View</em> (Sequence diagram of MQTT packet &rarr; Fleet Alert), <em>Physical View</em> (ESP32 sensor node connected to Cloud MQTT Broker) anchored around the <em>+1 Use Case</em> (Track Live Shuttle).</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- KEY TAKEAWAYS -->
+  <section class="take">
+    <h2>🏁 Key Takeaways Across All 6 Bloom's Levels</h2>
+    <ul>
+      <li><b>L1 Remember:</b> UML is standardized (OMG), visual, language-independent, process-independent, multi-view (4+1), semi-formal, and extensible via stereotypes, tagged values, and constraints.</li>
+      <li><b>L2 Understand:</b> Think of UML like universal traffic signs + musical sheet notation—one blueprint readable across teams and tech stacks.</li>
+      <li><b>L3 Apply:</b> One <code>«entity» CartItem</code> diagram maps cleanly to C++, Python, or Java, while extensions clarify roles and rules.</li>
+      <li><b>L4 Analyze:</b> Semi-formal UML balances speed with precision; adding <code>{constraints}</code> and multi-view checks prevents negative-price or race-condition bugs.</li>
+      <li><b>L5 Evaluate:</b> Use selective stereotypes and critical rules—neither vague non-standard clip-art nor bloated boxes jammed with metadata.</li>
+      <li><b>L6 Create:</b> Custom UML Profiles adapt standard notation gracefully to brand-new domains like IoT campus shuttles.</li>
+    </ul>
+  </section>
+
+  <div class="btns" style="margin-top:0">
+    <a href="oodp-u1-t1.html" style="background:#1F6459;color:#fff">&larr; Previous: Purpose of UML</a>
+    <a href="oodp-unit1.html" style="background:#0F172A;color:#fff">Unit 1 Topics</a>
+    <a href="oodp-u1-t3.html" style="background:#2563EB;color:#fff">Next: Use Case Diagram &rarr;</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">&copy; 2026 Dr. Premanand S. &middot; Interactive Learning &middot; 26CSC1001J OODP</div>
+</footer>
+
+<script>
+// L3 Polyglot Code Switcher (Demonstrating Language Independence)
+var langData = {
+  cpp: {
+    file: 'CartItem.hpp (C++)',
+    code:
+'class CartItem {\n' +
+'private:\n' +
+'    int   itemId;\n' +
+'    int   quantity;   // Constraint: {qty > 0}\n' +
+'    float unitPrice;\n' +
+'public:\n' +
+'    float lineTotal() {\n' +
+'        return quantity * unitPrice;\n' +
+'    }\n' +
+'};'
+  },
+  py: {
+    file: 'cart_item.py (Python)',
+    code:
+'class CartItem:\n' +
+'    def __init__(self, item_id: int, quantity: int, unit_price: float):\n' +
+'        assert quantity > 0, "Constraint: qty > 0"\n' +
+'        self._item_id = item_id\n' +
+'        self._quantity = quantity\n' +
+'        self._unit_price = unit_price\n\n' +
+'    def line_total(self) -> float:\n' +
+'        return self._quantity * self._unit_price'
+  },
+  java: {
+    file: 'CartItem.java (Java)',
+    code:
+'public class CartItem {\n' +
+'    private int   itemId;\n' +
+'    private int   quantity;   // Constraint: {qty > 0}\n' +
+'    private float unitPrice;\n\n' +
+'    public float lineTotal() {\n' +
+'        return quantity * unitPrice;\n' +
+'    }\n' +
+'}'
+  }
+};
+
+function showLang(key, btn) {
+  document.querySelectorAll('#langTabs .lang-btn').forEach(function(b) { b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  document.getElementById('langFile').textContent = langData[key].file;
+  document.getElementById('langCode').textContent = langData[key].code;
+}
+showLang('cpp', document.querySelector('#langTabs .lang-btn.active'));
+
+// L3 Extension Lab
+var extNotes = {
+  'Stereotype': 'Correct! Stereotypes («interface», «entity», «control») specialize the conceptual role of a UML element.',
+  'Tagged Value': 'Correct! Tagged Values ({team="Beta", sprint=2}) attach custom key-value metadata to elements.',
+  'Constraint': 'Correct! Constraints ({discount <= 50%}) enforce strict business rules/invariants visually.'
+};
+
+function checkExt(btn, chosen) {
+  var card = btn.closest('.sc-card');
+  var ans = card.getAttribute('data-ans');
+  card.querySelectorAll('.sc-btn').forEach(function(b) { b.classList.remove('ok', 'no'); });
+  var msg = card.querySelector('.sc-msg');
+  if (chosen === ans) {
+    btn.classList.add('ok');
+    msg.textContent = '✅ ' + extNotes[ans];
+  } else {
+    btn.classList.add('no');
+    msg.textContent = '❌ Look closely at the goal: role specialization = Stereotype, metadata = Tagged Value, rule/limit = Constraint.';
+  }
+  msg.classList.add('show');
+}
+
+function clearStudio2() {
+  ['t2s1','t2s2','t2s3','t2s4'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
+window.addEventListener('pagehide', clearStudio2);
+</script>
+</body>
+</html>
