@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1 Topic 1: Purpose of UML (Bloom's L1–L6 Complete Edition) — OODP — Dr. Premanand S.</title>
+<meta name="description" content="Complete Revised Bloom's Taxonomy (Remember, Understand, Apply, Analyze, Evaluate, Create) learning guide and all-format question bank for Unit 1 Topic 1: Purpose of UML (26CSC1001J OODP).">
+<meta name="author" content="Dr. Premanand S.">
+<link rel="icon" href="../premanand.jpeg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F1;--paper:#EEF2F1;--card:#ffffff;--ink:#141f24;--mute:#5B6B68;--muted:#5B6B68;--line:#C6D1CD;
+  --brand:#1F6459;--signal:#2E8C7F;--signal-dark:#1F6459;--code:#0b1512;--codeink:#d7f5ee;
+  /* Bloom Level Colors */
+  --b1:#2563EB;--b1-bg:#EFF6FF;--b1-bd:#BFDBFE; /* L1 Remember */
+  --b2:#059669;--b2-bg:#ECFDF5;--b2-bd:#A7F3D0; /* L2 Understand */
+  --b3:#D97706;--b3-bg:#FFFBEB;--b3-bd:#FDE68A; /* L3 Apply */
+  --b4:#EA580C;--b4-bg:#FFF7ED;--b4-bd:#FED7AA; /* L4 Analyze */
+  --b5:#7C3AED;--b5-bg:#F5F3FF;--b5-bd:#DDD6FE; /* L5 Evaluate */
+  --b6:#BE185D;--b6-bg:#FDF2F8;--b6-bd:#FBCFE8; /* L6 Create */
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.7}
+h1,h2,h3,h4{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.28}
+a{color:var(--signal-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:940px;margin:0 auto;padding:0 24px}
+
+/* Site Header */
+header{position:sticky;top:0;z-index:100;background:rgba(238,242,241,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);flex-shrink:0}
+.brand:hover{text-decoration:none}
+.brand-avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid var(--signal);display:block;flex-shrink:0}
+.brand-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.brand .name{font-family:"Source Serif 4",serif;font-weight:700;font-size:1.05rem}
+.degree-chip{font-size:.68rem;font-weight:700;color:#fff;background:var(--signal-dark);padding:2px 7px;border-radius:12px;letter-spacing:.03em}
+nav ul{list-style:none;display:flex;align-items:center;gap:14px;margin:0;padding:0;font-size:.88rem;font-weight:500;flex-wrap:wrap}
+nav ul a{color:var(--ink);padding:4px 8px;border-radius:4px;white-space:nowrap}
+nav ul a:hover{color:var(--signal-dark);background:rgba(46,140,127,.08);text-decoration:none}
+footer{border-top:1px solid var(--line);padding:36px 0 50px;text-align:center;color:var(--muted);font-size:.85rem;margin-top:34px}
+@media(max-width:640px){nav.wrap{flex-direction:column;gap:10px}nav ul{justify-content:center;gap:10px;font-size:.82rem}}
+
+/* Breadcrumb & Journey Bar */
+.crumb{font-size:.85rem;color:var(--mute);margin:16px 0 0}.crumb a{color:inherit}
+.jb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-size:.78rem;font-weight:700}
+.jb span,.jb b{padding:5px 12px;border-radius:99px;border:1.5px solid var(--line);color:var(--mute)}
+.jb b{background:#f59e0b;border-color:#f59e0b;color:#1b1464}
+.jb i{font-style:normal;color:var(--mute)}
+
+/* Hero */
+.hero3{border-radius:22px;margin:14px 0 22px;padding:30px 28px;color:#fff;background:linear-gradient(135deg,#0F172A 0%,#1d4ed8 48%,#7c3aed 100%);box-shadow:0 14px 36px rgba(29,78,216,.18)}
+.hero3 h1{color:#fff;font-size:clamp(1.75rem,4.8vw,2.55rem);margin:10px 0}.hero3 p{max-width:740px;margin:6px 0;color:#E2E8F0}
+.tg{display:inline-block;background:#f59e0b;color:#1b1464;font:800 .74rem "Fira Code",monospace;letter-spacing:.08em;padding:4px 11px;border-radius:8px}
+.bloom-strip{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.bloom-jump{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-size:.78rem;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);transition:.18s}
+.bloom-jump:hover{background:#fff;color:#0F172A;text-decoration:none;transform:translateY(-1px)}
+
+/* Bloom Taxonomy Overview Matrix */
+.bloom-ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0 28px}
+@media(max-width:860px){.bloom-ladder{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.bloom-ladder{grid-template-columns:repeat(2,1fr)}}
+.bl-card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--bc);border-radius:12px;padding:12px 11px;display:block;color:inherit;transition:.2s}
+.bl-card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.07);text-decoration:none}
+.bl-lvl{font-family:"Fira Code",monospace;font-size:.7rem;font-weight:800;color:var(--bc);display:block;margin-bottom:2px}
+.bl-card strong{font-size:.9rem;display:block;color:var(--ink)}
+.bl-card small{font-size:.74rem;color:var(--mute);line-height:1.35;display:block;margin-top:4px}
+
+/* Bloom Section Header Banner */
+.bloom-band{margin:38px 0 14px;padding:14px 18px;border-radius:14px;background:var(--bbg);border:1px solid var(--bbd);border-left:8px solid var(--bc);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;scroll-margin-top:78px}
+.bloom-band-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bloom-badge{background:var(--bc);color:#fff;font:800 .74rem "Fira Code",monospace;padding:5px 12px;border-radius:99px;letter-spacing:.04em;white-space:nowrap}
+.bloom-band h2{margin:0;font-size:1.38rem;color:var(--ink)}
+.bloom-verbs{font-size:.76rem;font-weight:700;color:var(--bc);background:#fff;border:1px solid var(--bbd);padding:4px 10px;border-radius:8px}
+p.lead{color:var(--mute);margin:0 0 14px}
+
+/* Existing Visual Modules Refined */
+.w4{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px;margin-bottom:18px}
+.w{background:var(--card);border:1px solid var(--line);border-top:7px solid var(--c);border-radius:16px;padding:16px}
+.w .L{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--c);color:#fff;font:800 1.15rem "Source Serif 4",serif}
+.w h3{margin:8px 0 4px;color:var(--c);font-size:1.1rem}.w ul{margin:6px 0 0;padding-left:18px;font-size:.9rem}.w li{margin:4px 0}
+
+.ana{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:.9rem;margin:10px 0 16px}
+.ana td{padding:10px 14px;background:var(--card);border:1px solid var(--line)}
+.ana td:first-child{border-radius:12px 0 0 12px;border-right:0;font-weight:600}.ana td:last-child{border-radius:0 12px 12px 0;border-left:0}
+.ana td.ar{width:38px;text-align:center;border-left:0;border-right:0;color:var(--mute)}
+.ana th{padding:7px 14px;text-align:left;color:#fff;background:#1F6459;font-size:.8rem}
+
+.note{border-radius:14px;padding:13px 16px;margin:14px 0;background:color-mix(in srgb,var(--c) 9%,white);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);border-left:6px solid var(--c);font-size:.92rem}
+.step{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:16px;padding:18px 20px;margin:16px 0}
+.step .no{display:inline-block;background:var(--c);color:#fff;font:700 .74rem "Fira Code",monospace;padding:3px 10px;border-radius:8px}
+.step h3{margin:7px 0 6px;font-size:1.18rem}.step p{margin:6px 0;font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
+.cd{background:#FAFBFB;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:13px}
+.cd b{font-size:1.35rem}.cd h4{margin:4px 0;color:var(--c);font-size:1rem}.cd p{margin:4px 0;font-size:.86rem;color:var(--mute)}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips span{font-size:.8rem;border-radius:99px;padding:3px 11px;background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.chips span.st{background:var(--c);color:#fff;font-weight:700}
+
+.mf{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0}
+.mf div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:.9rem}
+.mf b.x{color:#dc2626}.mf b.v{color:#16a34a}
+
+/* Code & UML Box */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;align-items:start;margin-top:10px}
+.uml{width:100%;max-width:270px;border:2px solid #1d4ed8;border-radius:8px;background:#fff;font:.82rem "Fira Code",monospace;margin:6px 0}
+.uml div{padding:7px 11px;border-bottom:2px solid #1d4ed8}.uml div:last-child{border-bottom:0}.uml .t{text-align:center;font-weight:800;background:#dbeafe}
+.rel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:12px 0;font-size:.84rem}
+.rel b{border:2px solid #1d4ed8;background:#dbeafe;border-radius:8px;padding:6px 14px}.rel i{font-style:normal;color:var(--mute);font-weight:600}
+.term{background:#0b1512;border-radius:12px;overflow:hidden;border:1px solid #1d2b27}
+.term .tb{display:flex;align-items:center;gap:6px;padding:7px 12px;background:#1d2b27;color:#9bb5b0;font-size:.74rem;font-family:"Fira Code",monospace}
+.term .tb i{width:10px;height:10px;border-radius:50%;background:#f87171}.term .tb i+i{background:#fbbf24}.term .tb i+i+i{background:#34d399}
+.term .tb span{margin-left:6px}
+.term pre{margin:0;padding:13px 15px;color:#d7f5ee;font-family:"Fira Code",monospace;font-size:.82rem;overflow-x:auto;line-height:1.55}
+
+/* L3 Interactive Scenario Mapper */
+.scenario-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media(max-width:700px){.scenario-grid{grid-template-columns:1fr}}
+.sc-card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--b3);border-radius:12px;padding:14px}
+.sc-card h4{margin:0 0 6px;font-family:"Inter",sans-serif;font-size:.94rem;color:var(--ink)}
+.sc-card p{margin:0 0 8px;font-size:.85rem;color:var(--mute)}
+.sc-select{display:flex;flex-wrap:wrap;gap:6px}
+.sc-btn{font:600 .76rem "Inter",sans-serif;padding:5px 10px;border-radius:8px;border:1.5px solid var(--line);background:#F8FAFC;cursor:pointer;transition:.15s}
+.sc-btn:hover{border-color:var(--b3)}
+.sc-btn.ok{background:#DCFCE7;border-color:#16A34A;color:#14532D}
+.sc-btn.no{background:#FEE2E2;border-color:#DC2626;color:#7F1D1D}
+.sc-msg{font-size:.81rem;margin-top:8px;display:none;padding:7px 10px;border-radius:8px;background:#FFFBEB;color:#78350F;border:1px solid #FDE68A}
+.sc-msg.show{display:block}
+
+/* L4 Cost-of-Change Bars & Forensics */
+.cost-chart{background:#0B1317;color:#E2E8F0;border-radius:14px;padding:20px 22px;margin:14px 0}
+.cost-chart h4{margin:0 0 12px;color:#38BDF8;font-family:"Inter",sans-serif;font-size:1rem}
+.cost-row{display:grid;grid-template-columns:175px 1fr 74px;align-items:center;gap:12px;margin:9px 0;font-size:.84rem}
+@media(max-width:560px){.cost-row{grid-template-columns:1fr;gap:4px}}
+.cost-track{height:14px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
+.cost-fill{height:100%;border-radius:99px}
+.forensic-table{width:100%;border-collapse:collapse;font-size:.86rem;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:12px 0}
+.forensic-table th{background:#1F6459;color:#fff;padding:10px 12px;text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.forensic-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.forensic-table tr:nth-child(even) td{background:#F8FAFC}
+
+/* L5 Evaluate Matrix & Design Courtroom */
+.eval-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+@media(max-width:740px){.eval-grid{grid-template-columns:1fr}}
+.eval-col{background:#fff;border:1px solid var(--line);border-top:6px solid var(--ec);border-radius:14px;padding:15px}
+.eval-col h4{margin:0 0 6px;color:var(--ec);font-family:"Inter",sans-serif;font-size:.96rem}
+.eval-col ul{margin:8px 0 0;padding-left:18px;font-size:.84rem;color:#2D3B38}
+.verdict-pill{display:inline-block;margin-top:10px;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:6px;background:color-mix(in srgb,var(--ec) 12%,white);color:var(--ec)}
+
+details.bloom-reveal{background:#fff;border:1px solid var(--line);border-left:5px solid var(--rc,#7C3AED);border-radius:12px;padding:12px 16px;margin:12px 0}
+details.bloom-reveal summary{cursor:pointer;font-weight:700;font-size:.92rem;color:var(--ink)}
+details.bloom-reveal .rev-body{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:.88rem;color:#2D3B38}
+
+/* L6 Create Studio */
+.create-studio{background:linear-gradient(135deg,#FFF1F2,#FDF2F8);border:2px solid var(--b6);border-radius:16px;padding:20px 22px;margin:14px 0}
+.create-studio h3{margin:0 0 8px;color:#9D174D;font-size:1.22rem}
+.studio-prompt{background:#fff;border:1px solid #FBCFE8;border-radius:10px;padding:14px 16px;font-size:.9rem;margin:10px 0 14px}
+.studio-tasks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(max-width:680px){.studio-tasks{grid-template-columns:1fr}}
+.st-box{background:#fff;border:1px solid #FBCFE8;border-radius:10px;padding:12px 14px}
+.st-box label{display:block;font-size:.8rem;font-weight:700;color:#9D174D;margin-bottom:6px}
+.st-box textarea{width:100%;min-height:76px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-family:"Inter",sans-serif;font-size:.84rem;resize:vertical}
+
+/* ALL-FORMAT QUESTION BANK (Bloom L1-L6) */
+.qbank-shell{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0 28px;box-shadow:0 8px 24px rgba(20,31,36,.05)}
+.qbank-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 16px}
+.qf-btn{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 .78rem "Inter",sans-serif;padding:6px 12px;border-radius:99px;cursor:pointer;transition:.15s}
+.qf-btn:hover{border-color:var(--signal)}
+.qf-btn.active{background:var(--signal-dark);border-color:var(--signal-dark);color:#fff}
+.qb-stats{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:.85rem;font-weight:700}
+
+.q-card{border:1px solid var(--line);border-left:6px solid var(--qc);border-radius:14px;padding:16px 18px;margin-bottom:14px;background:#FAFBFB}
+.q-meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:8px}
+.q-btag{background:var(--qc);color:#fff;font:800 .72rem "Fira Code",monospace;padding:2px 9px;border-radius:99px}
+.q-ftag{background:#fff;border:1px solid var(--line);color:var(--ink);font:700 .72rem "Inter",sans-serif;padding:2px 9px;border-radius:99px}
+.q-stem{font-weight:600;font-size:.96rem;margin:0 0 10px;color:var(--ink)}
+.q-opts{display:grid;gap:7px}
+.q-opt-btn{text-align:left;font:inherit;font-size:.88rem;background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:9px 13px;cursor:pointer;transition:.15s}
+.q-opt-btn:hover:not(:disabled){border-color:var(--qc)}
+.q-opt-btn.sel{background:#EFF6FF;border-color:#2563EB}
+.q-opt-btn.ok{background:#DCFCE7;border-color:#16A34A;color:#14532D;font-weight:600}
+.q-opt-btn.no{background:#FEE2E2;border-color:#DC2626;color:#7F1D1D}
+
+.fitb-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fitb-in{flex:1 1 220px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;font:500 .9rem "Inter",sans-serif}
+.act-btn{border:0;background:var(--signal-dark);color:#fff;font:700 .82rem "Inter",sans-serif;padding:8px 15px;border-radius:8px;cursor:pointer}
+.act-btn.alt{background:#fff;color:var(--signal-dark);border:1.5px solid var(--signal-dark)}
+.q-fb{display:none;margin-top:10px;padding:9px 12px;border-radius:8px;font-size:.86rem;line-height:1.5}
+.q-fb.show{display:block}
+.q-fb.ok{background:#DCFCE7;color:#14532D;border-left:4px solid #16A34A}
+.q-fb.no{background:#FEE2E2;color:#7F1D1D;border-left:4px solid #DC2626}
+.q-fb.info{background:#F5F3FF;color:#3B0764;border-left:4px solid #7C3AED}
+
+/* Takeaway & Bottom Nav */
+.take{background:linear-gradient(135deg,#1F6459,#2a8f7f);color:#fff;border-radius:20px;padding:24px 26px;margin:28px 0}
+.take h2{color:#fff;margin:0 0 10px}.take li{margin:6px 0}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.btns a{padding:11px 22px;border-radius:12px;font-weight:700;background:#fff;color:#1F6459}
+.btns a:hover{text-decoration:none;opacity:.92}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="../index.html" class="brand">
+      <span class="brand-avatar"><img src="../premanand.jpeg" alt="Premanand S."></span>
+      <span class="name">Premanand S.</span>
+      <span class="degree-chip">Ph.D.</span>
+    </a>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+      <li><a href="../index.html#teaching">Teaching</a></li>
+      <li><a href="../interactive-learning.html" style="color:var(--signal-dark);font-weight:700;">Interactive Learning</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="wrap">
+  <p class="crumb">
+    <a href="../interactive-learning.html">Interactive Learning</a> /
+    <a href="oodp.html">26CSC1001J OODP</a> /
+    <a href="oodp-content.html">Syllabus</a> /
+    <a href="oodp-unit1.html">Unit 1</a> /
+    Topic 1 (Bloom's L1–L6)
+  </p>
+
+  <div class="jb">
+    <span>1 Overview</span><i>›</i><span>2 Bonus Stage</span><i>›</i><span>3 The Story</span><i>›</i><span>4 Setup</span><i>›</i><b>5 Syllabus · Bloom's Edition</b>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero3">
+    <span class="tg">📐 UNIT 1 · TOPIC 1 OF 16 · BLOOM'S TAXONOMY L1–L6</span>
+    <h1>Purpose of UML: Draw It Before You Build It</h1>
+    <p>
+      Imagine a university wants an online shop for books, stationery, and uniforms. Simply memorizing what UML stands for only covers Level 1! Below, this topic is structured across <strong>all 6 levels of Revised Bloom’s Taxonomy</strong>—from recall and analogies all the way to critiquing architectures and designing blueprints from scratch—followed by an <strong>All-Format Practice Bank</strong>.
+    </p>
+    <div class="bloom-strip">
+      <a href="#bloom-l1" class="bloom-jump">L1 · Remember</a>
+      <a href="#bloom-l2" class="bloom-jump">L2 · Understand</a>
+      <a href="#bloom-l3" class="bloom-jump">L3 · Apply</a>
+      <a href="#bloom-l4" class="bloom-jump">L4 · Analyze</a>
+      <a href="#bloom-l5" class="bloom-jump">L5 · Evaluate</a>
+      <a href="#bloom-l6" class="bloom-jump">L6 · Create</a>
+      <a href="#question-bank" class="bloom-jump" style="background:#f59e0b;color:#1b1464;border-color:#f59e0b;">🧪 All-Format Questions</a>
+    </div>
+  </div>
+
+  <!-- BLOOM ROADMAP -->
+  <div class="bloom-ladder">
+    <a href="#bloom-l1" class="bl-card" style="--bc:var(--b1)">
+      <span class="bl-lvl">LEVEL 1</span>
+      <strong>Remember</strong>
+      <small>Facts, 4Ws+1H, OMG origin, 4 purposes, building blocks</small>
+    </a>
+    <a href="#bloom-l2" class="bl-card" style="--bc:var(--b2)">
+      <span class="bl-lvl">LEVEL 2</span>
+      <strong>Understand</strong>
+      <small>House analogy, static vs dynamic views, myths vs facts</small>
+    </a>
+    <a href="#bloom-l3" class="bl-card" style="--bc:var(--b3)">
+      <span class="bl-lvl">LEVEL 3</span>
+      <strong>Apply</strong>
+      <small>Pick the right diagram &amp; map UML boxes to C++ code</small>
+    </a>
+    <a href="#bloom-l4" class="bl-card" style="--bc:var(--b4)">
+      <span class="bl-lvl">LEVEL 4</span>
+      <strong>Analyze</strong>
+      <small>Cost-of-change curve &amp; cross-diagram consistency audit</small>
+    </a>
+    <a href="#bloom-l5" class="bl-card" style="--bc:var(--b5)">
+      <span class="bl-lvl">LEVEL 5</span>
+      <strong>Evaluate</strong>
+      <small>Judge No-UML vs Agile vs BDUF &amp; critique designs</small>
+    </a>
+    <a href="#bloom-l6" class="bl-card" style="--bc:var(--b6)">
+      <span class="bl-lvl">LEVEL 6</span>
+      <strong>Create</strong>
+      <small>Architect a multi-diagram blueprint from an unseen brief</small>
+    </a>
+  </div>
+
+  <!-- =========================================================
+       LEVEL 1: REMEMBER
+       ========================================================= -->
+  <div class="bloom-band" id="bloom-l1" style="--bc:var(--b1);--bbg:var(--b1-bg);--bbd:var(--b1-bd)">
+    <div class="bloom-band-left">
+      <span class="bloom-badge">BLOOM L1 · REMEMBER</span>
+      <h2>Core Facts, Terminology &amp; The 4 W's + 1 H</h2>
+    </div>
+    <span class="bloom-verbs">Verbs: Define · Recall · List · Identify</span>
+  </div>
+  <p class="lead">Before designing anything, lock down the exact definitions, inventors, purposes, and structural building blocks.</p>
+
+  <div class="w4">
+    <div class="w" style="--c:#2563eb">
+      <span class="L">W</span>
+      <h3>What is UML?</h3>
+      <ul>
+        <li><b>U</b>nified <b>M</b>odeling <b>L</b>anguage: a standard <i>visual</i> language to model software systems.</li>
+        <li>Used to <b>specify, visualise, construct, and document</b> a system’s artifacts.</li>
+        <li>It is <b>not</b> a programming language—nothing executes directly; it is a blueprint.</li>
+        <li>Unified in the mid-1990s by the “Three Amigos” (<b>Grady Booch, Ivar Jacobson, James Rumbaugh</b>); standardized by <b>OMG in 1997</b>.</li>
+      </ul>
+    </div>
+    <div class="w" style="--c:#16a34a">
+      <span class="L">W</span>
+      <h3>Why do we need it?</h3>
+      <ul>
+        <li>See the complete system <b>before</b> committing to thousands of lines of C++ code.</li>
+        <li>Catch design bugs early when changing a line on paper costs minutes instead of weeks.</li>
+        <li>Give analysts, developers, testers, and clients one <b>common visual vocabulary</b>.</li>
+        <li>Maintain lasting architectural documentation for future engineering teams.</li>
+      </ul>
+    </div>
+    <div class="w" style="--c:#ea580c">
+      <span class="L">W</span>
+      <h3>Who uses it?</h3>
+      <ul>
+        <li><b>Business analysts:</b> capture user goals and requirements.</li>
+        <li><b>Architects &amp; designers:</b> plan classes, modules, and servers.</li>
+        <li><b>Developers:</b> translate diagrams into C++/Java/Python code.</li>
+        <li><b>Testers, managers &amp; clients:</b> verify scenarios and review progress.</li>
+      </ul>
+    </div>
+    <div class="w" style="--c:#7c3aed">
+      <span class="L">W</span>
+      <h3>When and where?</h3>
+      <ul>
+        <li><b>When:</b> primarily during analysis and design before coding, and later for onboarding/maintenance.</li>
+        <li><b>Where:</b> whiteboards, design reviews, SRS/architecture docs, and tools like draw.io, StarUML, PlantUML, and Lucidchart.</li>
+      </ul>
+    </div>
+    <div class="w" style="--c:#dc2626">
+      <span class="L">H</span>
+      <h3>How does it work?</h3>
+      <ul>
+        <li><b>1.</b> Gather user requirements and actors.</li>
+        <li><b>2.</b> Pick the right diagram for each view (structure vs. behaviour).</li>
+        <li><b>3.</b> Review and refine with the team.</li>
+        <li><b>4.</b> Write or skeleton-generate clean OOP code from the models.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step" style="--c:#2563eb">
+    <span class="no">L1 · CONCEPT 1</span>
+    <h3>Deconstructing the Name: U · M · L</h3>
+    <div class="cards">
+      <div class="cd" style="--c:#2563eb"><h4>Unified</h4><p>Merged three rival 1990s methods (Booch, OMT by Rumbaugh, OOSE by Jacobson) into one universal standard.</p></div>
+      <div class="cd" style="--c:#16a34a"><h4>Modeling</h4><p>A model is a purposeful simplification of reality—hiding low-level clutter so you see the core structure.</p></div>
+      <div class="cd" style="--c:#ea580c"><h4>Language</h4><p>Has strict visual vocabulary (syntax) and meaning (semantics) so a diagram reads identically across companies.</p></div>
+    </div>
+  </div>
+
+  <div class="step" style="--c:#16a34a">
+    <span class="no">L1 · CONCEPT 2</span>
+    <h3>The Four Core Purposes of UML</h3>
+    <div class="cards">
+      <div class="cd" style="--c:#2563eb"><b>📝</b><h4>Specify</h4><p>Build unambiguous, precise models of system requirements and structure.</p></div>
+      <div class="cd" style="--c:#16a34a"><b>👁️</b><h4>Visualise</h4><p>Turn dense text requirements into visual maps humans can grasp in seconds.</p></div>
+      <div class="cd" style="--c:#ea580c"><b>🏗️</b><h4>Construct</h4><p>Support <b>forward engineering</b> (UML &rarr; C++) and <b>reverse engineering</b> (C++ &rarr; UML).</p></div>
+      <div class="cd" style="--c:#7c3aed"><b>📚</b><h4>Document</h4><p>Preserve architecture decisions, test paths, and deployment setups beyond memory.</p></div>
+    </div>
+  </div>
+
+  <div class="step" style="--c:#7c3aed">
+    <span class="no">L1 · CONCEPT 3</span>
+    <h3>The Three Building Blocks of UML</h3>
+    <div class="cards">
+      <div class="cd" style="--c:#2563eb"><h4>1. Things</h4><p><b>Structural:</b> class, interface, component, node, use case.<br><b>Behavioural:</b> interaction, state machine, activity.<br><b>Grouping:</b> package. <b>Annotational:</b> note.</p></div>
+      <div class="cd" style="--c:#16a34a"><h4>2. Relationships</h4><p><b>Association</b> (uses/links), <b>Dependency</b> (temporary use), <b>Generalization</b> (is-a), and <b>Realization</b> (implements contract).</p></div>
+      <div class="cd" style="--c:#ea580c"><h4>3. Diagrams</h4><p>Graphical projections organizing things and relationships to answer specific design questions.</p></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LEVEL 2: UNDERSTAND
+       ========================================================= -->
+  <div class="bloom-band" id="bloom-l2" style="--bc:var(--b2);--bbg:var(--b2-bg);--bbd:var(--b2-bd)">
+    <div class="bloom-band-left">
+      <span class="bloom-badge">BLOOM L2 · UNDERSTAND</span>
+      <h2>Analogies, Static vs. Dynamic Views &amp; Myths vs. Facts</h2>
+    </div>
+    <span class="bloom-verbs">Verbs: Explain · Classify · Compare · Distinguish</span>
+  </div>
+  <p class="lead">True understanding means explaining <em>why</em> UML works via everyday intuition, classifying the 14 diagrams cleanly, and debunking common misconceptions.</p>
+
+  <table class="ana">
+    <tr><th>Building a house 🏠</th><th></th><th>Building software 💻</th></tr>
+    <tr><td>Architect</td><td class="ar">➜</td><td>Software Designer / System Analyst</td></tr>
+    <tr><td>Floor plan showing rooms &amp; sizes</td><td class="ar">➜</td><td><b>Class Diagram</b> (what objects exist &amp; how they connect)</td></tr>
+    <tr><td>Who is allowed to enter which room</td><td class="ar">➜</td><td><b>Use Case Diagram</b> (external actors &amp; system goals)</td></tr>
+    <tr><td>Step-by-step walk-through of a guest</td><td class="ar">➜</td><td><b>Sequence / Activity Diagram</b> (order of messages &amp; steps)</td></tr>
+    <tr><td>Wiring, plumbing &amp; building plot</td><td class="ar">➜</td><td><b>Component &amp; Deployment Diagrams</b> (modules &amp; servers)</td></tr>
+    <tr><td>Construction begins only after sign-off</td><td class="ar">➜</td><td>C++ coding begins once architecture is reviewed &amp; agreed</td></tr>
+  </table>
+  <div class="note" style="--c:#7c3aed">🎮 <b>Game analogy:</b> Before coding <em>Adventure Quest</em>, designers sketch the world map, hero abilities, and enemy behaviours. That sketch is the UML of the game—separating <em>what exists</em> from <em>what happens during gameplay</em>.</div>
+
+  <div class="step" style="--c:#059669">
+    <span class="no">L2 · CLASSIFICATION</span>
+    <h3>Two Complementary Views of Every Software System (14 UML 2.x Diagrams)</h3>
+    <p><b>Structural (Static) diagrams</b> act like an <em>X-ray photo</em> showing what pieces exist regardless of time. <b>Behavioural (Dynamic) diagrams</b> act like a <em>video recording</em> showing how objects interact and change state over time. Items marked ⭐ are in your 26CSC1001J syllabus.</p>
+    <p style="margin-bottom:0"><b>🧱 Structural (What exists?)</b></p>
+    <div class="chips" style="--c:#2563eb"><span class="st">Class ⭐</span><span>Object</span><span class="st">Component ⭐</span><span>Composite structure</span><span>Package</span><span class="st">Deployment ⭐</span><span>Profile</span></div>
+    <p style="margin-bottom:0"><b>🎬 Behavioural (What happens over time?)</b></p>
+    <div class="chips" style="--c:#ea580c"><span class="st">Use case ⭐</span><span class="st">Activity ⭐</span><span class="st">State machine ⭐</span><span class="st">Sequence ⭐</span><span class="st">Communication ⭐</span><span>Interaction overview</span><span>Timing</span></div>
+  </div>
+
+  <div class="step" style="--c:#2563eb">
+    <span class="no">L2 · ENGINEERING DIRECTIONS</span>
+    <h3>Forward, Reverse &amp; Round-Trip Engineering (How UML Bridges Design &amp; Code)</h3>
+    <div class="cards">
+      <div class="cd" style="--c:#2563eb"><h4>Forward Engineering</h4><p><b>UML &rarr; Code:</b> Start with Class/Sequence diagrams and generate C++ class headers automatically.</p></div>
+      <div class="cd" style="--c:#16a34a"><h4>Reverse Engineering</h4><p><b>Code &rarr; UML:</b> Feed legacy C++ code into a UML tool to visualize an unfamiliar codebase.</p></div>
+      <div class="cd" style="--c:#7c3aed"><h4>Round-Trip Engineering</h4><p><b>UML &harr; Code:</b> Keep diagrams and code synchronized continuously as requirements evolve.</p></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:18px;">🚫 Myths vs. Facts</h3>
+  <div class="mf">
+    <div><b class="x">✗ Myth:</b> UML is a programming language.<br><b class="v">✓ Fact:</b> It is a visual modeling language—it specifies software; C++ compiles and runs it.</div>
+    <div><b class="x">✗ Myth:</b> Only giant enterprise software needs UML.<br><b class="v">✓ Fact:</b> Even a 15-minute whiteboard sketch aligns a 3-student hackathon team.</div>
+    <div><b class="x">✗ Myth:</b> You must draw all 14 UML diagrams for every project.<br><b class="v">✓ Fact:</b> Use <em>just enough</em> diagrams (often 3–5 views) to answer key design questions clearly.</div>
+  </div>
+
+  <!-- =========================================================
+       LEVEL 3: APPLY
+       ========================================================= -->
+  <div class="bloom-band" id="bloom-l3" style="--bc:var(--b3);--bbg:var(--b3-bg);--bbd:var(--b3-bd)">
+    <div class="bloom-band-left">
+      <span class="bloom-badge">BLOOM L3 · APPLY</span>
+      <h2>Apply UML to Campus Scenarios &amp; Map Designs to C++</h2>
+    </div>
+    <span class="bloom-verbs">Verbs: Apply · Select · Demonstrate · Translate</span>
+  </div>
+  <p class="lead">Can you pick the right UML tool for a real engineering situation and translate a UML box directly into valid C++ code?</p>
+
+  <div class="step" style="--c:var(--b3)">
+    <span class="no">L3 · INTERACTIVE SCENARIO LAB</span>
+    <h3>Pick the Right UML Diagram for Each Smart Campus Situation</h3>
+    <p>Apply your understanding of Structural vs. Behavioural views to choose the best UML diagram for each task below:</p>
+
+    <div class="scenario-grid">
+      <div class="sc-card" data-ans="Use Case">
+        <h4>Situation A: Client Requirements Workshop</h4>
+        <p>The Dean asks: <em>&ldquo;Show me clearly what Students, Store Admins, and the Payment Gateway are allowed to do in our Campus Shop.&rdquo;</em></p>
+        <div class="sc-select">
+          <button type="button" class="sc-btn" onclick="checkScenario(this,'Use Case')">Use Case Diagram</button>
+          <button type="button" class="sc-btn" onclick="checkScenario(this,'Class')">Class Diagram</button>
+          <button type="button" class="sc-btn" onclick="checkScenario(this,'Deployment')">Deployment Diagram</button>
+        </div>
+        <div class="sc-msg"></div>
+      </div>
+
+      <div class="sc-card" data-ans="Sequence">
+        <h4>Situation B: Payment Bug Investigation</h4>
+        <p>When a student clicks <strong>Checkout</strong>, you must trace the exact chronological order of messages between <code>:Student</code>, <code>:Cart</code>, <code>:Order</code>, and <code>:Payment</code>.</p>
+        <div class="sc-select">
+          <button type="button" class="sc-btn" onclick="checkScenario(this,'Component')">Component Diagram</button>
+          <button type="button" class="sc-btn" onclick="checkScenario(this,'Sequence')">Sequence Diagram</button>
+          <button type="button" class="sc-btn" onclick="checkScenario(this,'Class')">Class Diagram</button>
+        </div>
+        <div class="sc-msg"></div>
+      </div>
+
+      <div class="sc-card" data-ans="State Chart">
+        <h4>Situation C: Order Lifecycle Rules</h4>
+        <p>An <code>Order</code> object transitions strictly across <em>Placed &rarr; Paid &rarr; Shipped &rarr; Delivered</em> (or <em>Cancelled</em>) based on events.</p>
+        <div class="sc-select">
+          <button type="button" class="sc-btn" onclick="checkScenario(this,'State Chart')">State Chart Diagram</button>
+          <button type="button" class="sc-btn" onclick="checkScenario(this,'Use Case')">Use Case Diagram</button>
+          <button type="button" class="sc-btn" onclick="checkScenario(this,'Deployment')">Deployment Diagram</button>
+        </div>
+        <div class="sc-msg"></div>
+      </div>
+
+      <div class="sc-card" data-ans="Deployment">
+        <h4>Situation D: Cloud Hosting Blueprint</h4>
+        <p>DevOps needs to see which physical servers host the Web App, MySQL Database, and Student Mobile Client over HTTPS.</p>
+        <div class="sc-select">
+          <button type="button" class="sc-btn" onclick="checkScenario(this,'Activity')">Activity Diagram</button>
+          <button type="button" class="sc-btn" onclick="checkScenario(this,'Sequence')">Sequence Diagram</button>
+          <button type="button" class="sc-btn" onclick="checkScenario(this,'Deployment')">Deployment Diagram</button>
+        </div>
+        <div class="sc-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" style="--c:#dc2626">
+    <span class="no">L3 · DIAGRAM-TO-CODE APPLICATION</span>
+    <h3>Translating a Smart Campus Class Diagram Directly into C++</h3>
+    <p>Apply UML class notation (<code>-</code> private, <code>+</code> public, <code>#</code> protected) to construct clean C++ encapsulation for our Campus Shop:</p>
+    <div class="rel"><b>Student</b><i>owns ➜</i><b>Cart</b><i>contains ➜</i><b>Product</b></div>
+    <div class="two">
+      <div>
+        <div class="uml">
+          <div class="t">Product</div>
+          <div>- productID : int<br>- price : float<br>- inStock : bool</div>
+          <div>+ displayDetails() : void<br>+ applyDiscount(pct : float) : float</div>
+        </div>
+        <p style="font-size:.84rem;color:var(--mute)">Notice how UML reads <code>name : type</code>, whereas C++ writes <code>type name</code>.</p>
+      </div>
+      <div class="term">
+        <div class="tb"><i></i><i></i><i></i><span>Product.hpp (Forward-Engineered C++)</span></div>
+        <pre>class Product {
+private:
+    int   productID;
+    float price;
+    bool  inStock;
+public:
+    void  displayDetails();
+    float applyDiscount(float pct);
+};</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LEVEL 4: ANALYZE
+       ========================================================= -->
+  <div class="bloom-band" id="bloom-l4" style="--bc:var(--b4);--bbg:var(--b4-bg);--bbd:var(--b4-bd)">
+    <div class="bloom-band-left">
+      <span class="bloom-badge">BLOOM L4 · ANALYZE</span>
+      <h2>Cost-of-Change Forensics &amp; Cross-Diagram Traceability</h2>
+    </div>
+    <span class="bloom-verbs">Verbs: Analyze · Differentiate · Trace · Diagnose</span>
+  </div>
+  <p class="lead">At Level 4, we break down <em>why</em> skipping UML multiplies cost across software phases and learn to spot hidden flaws across diagrams.</p>
+
+  <div class="cost-chart">
+    <h4>📉 Defect Cost Escalation Analysis: Why Catching Design Bugs in UML Saves 10x–100x</h4>
+    <p style="margin:0 0 14px;font-size:.85rem;color:#CBD5E1;">Suppose we forget that a Campus Order can split payments across Wallet + UPI. Compare the engineering effort to fix that mistake at each stage:</p>
+    <div class="cost-row">
+      <span>1. UML Design Phase</span>
+      <div class="cost-track"><div class="cost-fill" style="width:8%;background:#34D399"></div></div>
+      <span style="color:#34D399;font-weight:700">1&times; Cost</span>
+    </div>
+    <div class="cost-row">
+      <span>2. C++ Coding Phase</span>
+      <div class="cost-track"><div class="cost-fill" style="width:26%;background:#38BDF8"></div></div>
+      <span style="color:#38BDF8;font-weight:700">~6&times; Cost</span>
+    </div>
+    <div class="cost-row">
+      <span>3. Integration Testing</span>
+      <div class="cost-track"><div class="cost-fill" style="width:52%;background:#FBBF24"></div></div>
+      <span style="color:#FBBF24;font-weight:700">~15&times; Cost</span>
+    </div>
+    <div class="cost-row">
+      <span>4. Live Production</span>
+      <div class="cost-track"><div class="cost-fill" style="width:96%;background:#FB7185"></div></div>
+      <span style="color:#FB7185;font-weight:700">~100&times; Cost</span>
+    </div>
+  </div>
+
+  <table class="forensic-table">
+    <thead>
+      <tr>
+        <th>Diagnostic Signal / Design Smell</th>
+        <th>Root Cause Across UML Views</th>
+        <th>Required Engineering Fix</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Sequence diagram calls <code>order.refund()</code>, but <code>Order</code> class lacks it.</strong></td>
+        <td>Broken traceability between <em>Behavioural</em> (Sequence) and <em>Structural</em> (Class) diagrams.</td>
+        <td>Add <code>+ refund() : bool</code> to <code>Order</code> in the Class diagram so C++ compiles cleanly.</td>
+      </tr>
+      <tr>
+        <td><strong>Use Case diagram shows step-by-step SQL query logic inside ovals.</strong></td>
+        <td>Confusing <em>What</em> the user wants (Use Case) with <em>How</em> the internals compute (Sequence/Activity).</td>
+        <td>Keep Use Case ovals goal-level (<em>Place Order</em>); move logic to Activity/Sequence diagrams.</td>
+      </tr>
+      <tr>
+        <td><strong>UI, Payment, and DB SQL are stuffed inside a single <code>CampusShop</code> god-class.</strong></td>
+        <td>Zero separation of concerns—missing Component decomposition &amp; modularity.</td>
+        <td>Split into <code>UI</code>, <code>OrderService</code>, and <code>PaymentGateway</code> components before coding.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- =========================================================
+       LEVEL 5: EVALUATE
+       ========================================================= -->
+  <div class="bloom-band" id="bloom-l5" style="--bc:var(--b5);--bbg:var(--b5-bg);--bbd:var(--b5-bd)">
+    <div class="bloom-band-left">
+      <span class="bloom-badge">BLOOM L5 · EVALUATE</span>
+      <h2>Trade-Off Judgments &amp; Peer Design Critique</h2>
+    </div>
+    <span class="bloom-verbs">Verbs: Evaluate · Critique · Justify · Prioritize</span>
+  </div>
+  <p class="lead">Senior engineers don’t apply rules blindly—they weigh time constraints, risk, and team size to justify <em>how much</em> UML a project deserves.</p>
+
+  <div class="eval-grid">
+    <div class="eval-col" style="--ec:#DC2626">
+      <h4>Approach A: No UML (Code First)</h4>
+      <ul>
+        <li>Zero upfront planning time; immediate coding rush.</li>
+        <li>Architecture lives only in one programmer’s head.</li>
+        <li>High rework risk when new features break tightly coupled classes.</li>
+      </ul>
+      <span class="verdict-pill">Verdict: Risky beyond solo scripts</span>
+    </div>
+    <div class="eval-col" style="--ec:#059669">
+      <h4>Approach B: Just-Enough Agile UML</h4>
+      <ul>
+        <li>Sketch core Use Case, Class &amp; Sequence diagrams in 1–2 sprints.</li>
+        <li>Focus only on risky modules and team interfaces.</li>
+        <li>Refine diagrams iteratively alongside working C++ code.</li>
+      </ul>
+      <span class="verdict-pill">Verdict: Best for 90% of apps ✅</span>
+    </div>
+    <div class="eval-col" style="--ec:#7C3AED">
+      <h4>Approach C: Heavyweight BDUF (All 14 Views)</h4>
+      <ul>
+        <li>Every class, method, and state exhaustively modeled before coding.</li>
+        <li>Slow to adapt if client requirements change mid-semester.</li>
+        <li>Mandatory for safety-critical or regulated systems.</li>
+      </ul>
+      <span class="verdict-pill">Verdict: Ideal for ATM / Avionics / Medical</span>
+    </div>
+  </div>
+
+  <div class="step" style="--c:var(--b5)">
+    <span class="no">L5 · CRITIQUE CHALLENGE</span>
+    <h3>Evaluate Two Conflicting Team Proposals</h3>
+    <p><strong>Scenario:</strong> Your team has <strong>4 weeks</strong> to build an online Campus Uniform Shop integrated with Bank UPI. Developer A says: <em>&ldquo;UML wastes a whole week—let’s write C++ right now.&rdquo;</em> Developer B says: <em>&ldquo;No coding until all 14 UML diagrams are 100% signed off.&rdquo;</em> Critique both and recommend the optimal plan.</p>
+    <details class="bloom-reveal" style="--rc:var(--b5)">
+      <summary>Compare with Senior Architect Evaluation Rubric</summary>
+      <div class="rev-body">
+        <p><strong>Critique of Developer A:</strong> Skipping UML entirely on a multi-person payment system invites mismatched interfaces (e.g., Cart and Payment expecting different total types), leading to expensive Week-3 merge bugs.</p>
+        <p><strong>Critique of Developer B:</strong> Drawing all 14 diagrams (including Timing, Profile, and Composite Structure) consumes 50% of a 4-week schedule with unnecessary paperwork.</p>
+        <p><strong>Optimal Decision (Justify):</strong> Use <strong>3–4 high-ROI diagrams on Day 1–2</strong>—(1) <em>Use Case</em> to lock scope with stakeholders, (2) <em>Class Diagram</em> to agree on C++ headers across teammates, (3) <em>Sequence Diagram</em> for the risky UPI payment handshake, and (4) <em>State Chart</em> for Order status—then start coding in parallel.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- =========================================================
+       LEVEL 6: CREATE
+       ========================================================= -->
+  <div class="bloom-band" id="bloom-l6" style="--bc:var(--b6);--bbg:var(--b6-bg);--bbd:var(--b6-bd)">
+    <div class="bloom-band-left">
+      <span class="bloom-badge">BLOOM L6 · CREATE</span>
+      <h2>Architect Studio: Synthesize a UML Blueprint from Scratch</h2>
+    </div>
+    <span class="bloom-verbs">Verbs: Design · Synthesize · Formulate · Construct</span>
+  </div>
+  <p class="lead">The highest mastery level: given an unseen Smart Campus problem statement, synthesize your own multi-view UML plan and C++ skeleton.</p>
+
+  <div class="create-studio">
+    <h3>🎨 Design Challenge: Smart Campus Library Late-Fine &amp; Book Kiosk</h3>
+    <div class="studio-prompt">
+      <strong>Problem Statement:</strong> The university library wants a self-service kiosk where <strong>Students</strong> can scan their ID, borrow or return books, pay overdue fines via an external <strong>Campus Payment Gateway</strong>, and receive printed receipts, while <strong>Librarians</strong> manage catalog inventory. Books transition between <em>Available, Borrowed, Reserved,</em> and <em>Overdue</em>.
+    </div>
+
+    <div class="studio-tasks">
+      <div class="st-box">
+        <label for="st1">1. Select &amp; Justify 3 UML Diagrams</label>
+        <textarea id="st1" placeholder="Which 3 diagrams from UML would you create first, and why each fits this problem?"></textarea>
+      </div>
+      <div class="st-box">
+        <label for="st2">2. List External Actors &amp; 4 Core Use Cases</label>
+        <textarea id="st2" placeholder="Actors: ... | Use Cases (Verb + Noun): ..."></textarea>
+      </div>
+      <div class="st-box">
+        <label for="st3">3. Design Book Class (- private / + public)</label>
+        <textarea id="st3" placeholder="Attributes &amp; Operations for Book or Loan..."></textarea>
+      </div>
+      <div class="st-box">
+        <label for="st4">4. Draft C++ Header Skeleton</label>
+        <textarea id="st4" placeholder="class Book { private: ... public: ... };"></textarea>
+      </div>
+    </div>
+
+    <details class="bloom-reveal" style="--rc:var(--b6)">
+      <summary>Reveal Model Architect Solution &amp; Self-Check Rubric (Session-Only)</summary>
+      <div class="rev-body">
+        <p><strong>1. Recommended 3 Diagrams + Justification:</strong></p>
+        <ul>
+          <li><b>Use Case Diagram:</b> Captures boundaries between <code>Student</code>, <code>Librarian</code>, and external <code>PaymentGateway</code> before UI work.</li>
+          <li><b>Class Diagram:</b> Defines static C++ blueprint for <code>Book</code>, <code>Member</code>, <code>Loan</code>, and <code>FinePayment</code>.</li>
+          <li><b>State Chart Diagram:</b> Prevents invalid transitions (e.g., borrowing an already <em>Reserved</em> book).</li>
+        </ul>
+        <p><strong>2. Actors &amp; Use Cases:</strong> Actors = <code>Student</code>, <code>Librarian</code>, <code>Campus Payment Gateway</code>. Use Cases = <em>Borrow Book</em>, <em>Return Book</em>, <em>Pay Overdue Fine</em> (extended from Return Book), <em>Update Book Catalog</em>.</p>
+        <div class="term" style="margin-top:8px">
+          <div class="tb"><i></i><i></i><i></i><span>Book.hpp — Synthesized C++ Blueprint</span></div>
+          <pre>enum class BookStatus { Available, Borrowed, Reserved, Overdue };
+
+class Book {
+private:
+    int isbn;
+    std::string title;
+    BookStatus status;
+public:
+    bool checkAvailability();
+    void updateStatus(BookStatus nextState);
+    float calculateFine(int lateDays);
+};</pre>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- =========================================================
+       ALL-FORMAT QUESTION BANK ACROSS BLOOM L1–L6
+       ========================================================= -->
+  <div class="bloom-band" id="question-bank" style="--bc:#1F6459;--bbg:#ECFDF5;--bbd:#A7F3D0">
+    <div class="bloom-band-left">
+      <span class="bloom-badge">🧪 PRACTICE ARENA · ALL FORMATS</span>
+      <h2>Bloom's L1–L6 All-Format Question Bank</h2>
+    </div>
+    <span class="bloom-verbs">MCQ · Multi-Select · Fill-in-Blank · Assertion–Reason · HOTS Case</span>
+  </div>
+  <p class="lead">Filter by Bloom’s cognitive level below and test yourself across every assessment format used in university exams and technical interviews. <strong>Session-only:</strong> all answers reset when you close or refresh this page.</p>
+
+  <div class="qbank-shell">
+    <div class="qbank-filters" id="qFilters">
+      <button type="button" class="qf-btn active" onclick="filterQB('ALL',this)">All Levels (10)</button>
+      <button type="button" class="qf-btn" onclick="filterQB('L1',this)">L1 · Remember</button>
+      <button type="button" class="qf-btn" onclick="filterQB('L2',this)">L2 · Understand</button>
+      <button type="button" class="qf-btn" onclick="filterQB('L3',this)">L3 · Apply</button>
+      <button type="button" class="qf-btn" onclick="filterQB('L4',this)">L4 · Analyze</button>
+      <button type="button" class="qf-btn" onclick="filterQB('L5',this)">L5 · Evaluate</button>
+      <button type="button" class="qf-btn" onclick="filterQB('L6',this)">L6 · Create</button>
+    </div>
+
+    <div class="qb-stats">
+      <span id="qbScore">Session Score: 0 / 0 auto-graded attempted</span>
+      <button type="button" class="act-btn alt" onclick="resetQB()">↺ Clear Answers &amp; Drafts</button>
+    </div>
+
+    <div id="qbContainer"></div>
+  </div>
+
+  <!-- KEY TAKEAWAYS -->
+  <section class="take">
+    <h2>🏁 Key Takeaways Across All 6 Bloom's Levels</h2>
+    <ul>
+      <li><b>L1 Remember:</b> UML (Booch, Jacobson, Rumbaugh; OMG 1997) is a standard visual language used to <em>specify, visualise, construct, and document</em> software.</li>
+      <li><b>L2 Understand:</b> UML is an architectural blueprint—separating <em>structural (static)</em> views from <em>behavioural (dynamic)</em> views.</li>
+      <li><b>L3 Apply:</b> Pick the diagram matching the question (Who &rarr; Use Case, Order of calls &rarr; Sequence, States &rarr; State Chart) and map <code>-</code>/<code>+</code> cleanly to C++.</li>
+      <li><b>L4 Analyze:</b> Fixing an error in UML costs roughly 1&times; compared to 100&times; in live production; diagrams must remain cross-consistent.</li>
+      <li><b>L5 Evaluate:</b> Avoid both zero-UML chaos and wasteful 14-diagram bureaucracy—choose <em>just-enough</em> high-ROI models for your timeline and risk.</li>
+      <li><b>L6 Create:</b> Always move methodically from requirements &rarr; actors/use cases &rarr; class structure &rarr; clean OOP code.</li>
+    </ul>
+  </section>
+
+  <div class="btns" style="margin-top:0">
+    <a href="oodp-unit1.html" style="background:#1F6459;color:#fff">&larr; Back to Unit 1 Topics</a>
+    <a href="oodp-u1-mcq.html" style="background:#7C3AED;color:#fff">Unit 1 Full MCQ Arena</a>
+    <a href="oodp-u1-t2.html" style="background:#2563EB;color:#fff">Next: Characteristics of UML &rarr;</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">&copy; 2026 Dr. Premanand S. &middot; Interactive Learning &middot; 26CSC1001J OODP</div>
+</footer>
+
+<script>
+// Clear studio drafts cleanly on exit/reload (no localStorage usage)
+function clearStudio() {
+  ['st1','st2','st3','st4'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
+// L3 Interactive Scenario Mapper
+var scExplanations = {
+  'Use Case': 'Correct! Use Case diagrams focus on external actors (Student, Admin, Payment Gateway) and what goals they achieve with the system.',
+  'Sequence': 'Correct! Sequence diagrams trace exact chronological message calls across participating objects over time.',
+  'State Chart': 'Correct! A State Chart models one object’s lifecycle states (Placed -> Paid -> Shipped) and valid event transitions.',
+  'Deployment': 'Correct! Deployment diagrams map software artifacts onto physical or cloud hardware nodes and communication links.'
+};
+
+function checkScenario(btn, chosen) {
+  var card = btn.closest('.sc-card');
+  var ans = card.getAttribute('data-ans');
+  var btns = card.querySelectorAll('.sc-btn');
+  btns.forEach(function(b) { b.classList.remove('ok', 'no'); });
+  var msg = card.querySelector('.sc-msg');
+  if (chosen === ans) {
+    btn.classList.add('ok');
+    msg.textContent = '✅ ' + scExplanations[ans];
+  } else {
+    btn.classList.add('no');
+    msg.textContent = '❌ Not quite—think about whether this question asks about actors, timeline, states, or hardware. Expected: ' + ans + ' Diagram.';
+  }
+  msg.classList.add('show');
+}
+
+// All-Format Bloom's L1–L6 Question Bank (Session-Only)
+var QB = [
+  {
+    id: 1, lvl: 'L1', color: 'var(--b1)', fmt: 'MCQ · Single Choice', type: 'mcq',
+    q: 'Which trio unified earlier modeling methods into UML, later adopted by OMG in 1997?',
+    opts: [
+      'Bjarne Stroustrup, Dennis Ritchie, and James Gosling',
+      'Grady Booch, Ivar Jacobson, and James Rumbaugh',
+      'Alan Turing, Edsger Dijkstra, and Donald Knuth',
+      'Erich Gamma, Richard Helm, and Ralph Johnson'
+    ],
+    ans: 1,
+    exp: 'Booch (Booch method), Rumbaugh (OMT), and Jacobson (OOSE)—known as the Three Amigos—unified their notations into UML.'
+  },
+  {
+    id: 2, lvl: 'L1', color: 'var(--b1)', fmt: 'Fill-in-the-Blank', type: 'fitb',
+    q: 'Type the missing UML building block: The three building blocks of UML are Things, ________, and Diagrams.',
+    accept: ['relationships', 'relationship'],
+    hint: 'Starts with R — connects structural and behavioural things.',
+    exp: 'Relationships (Association, Dependency, Generalization, Realization) connect Things inside Diagrams.'
+  },
+  {
+    id: 3, lvl: 'L2', color: 'var(--b2)', fmt: 'Multi-Select (All That Apply)', type: 'multi',
+    q: 'Select ALL diagrams that belong to the BEHAVIOURAL (dynamic) category of UML:',
+    opts: ['Class Diagram', 'Sequence Diagram', 'Use Case Diagram', 'Deployment Diagram', 'State Chart Diagram'],
+    ans: [1, 2, 4],
+    exp: 'Use Case, Sequence, and State Chart show system behaviour over time. Class and Deployment diagrams are Structural (static).'
+  },
+  {
+    id: 4, lvl: 'L2', color: 'var(--b2)', fmt: 'Fill-in-the-Blank', type: 'fitb',
+    q: 'Generating C++ code skeletons automatically from a UML Class Diagram is called ________ engineering.',
+    accept: ['forward', 'forward engineering'],
+    hint: 'Opposite of reverse engineering.',
+    exp: 'Forward engineering moves from high-level UML abstractions toward executable C++/Java code.'
+  },
+  {
+    id: 5, lvl: 'L3', color: 'var(--b3)', fmt: 'MCQ · Code Mapping', type: 'mcq',
+    q: 'A UML class box for Student contains the line "- gpa : float". Which C++ declaration applies this specification faithfully?',
+    opts: [
+      'public: float gpa;',
+      'private: float gpa;',
+      'protected: int gpa;',
+      'private: gpa float;'
+    ],
+    ans: 1,
+    exp: 'In UML, "-" specifies private visibility and "name : type" reverses to "type name;" in C++.'
+  },
+  {
+    id: 6, lvl: 'L3', color: 'var(--b3)', fmt: 'MCQ · Scenario Application', type: 'mcq',
+    q: 'A hostel student already maintains legacy C++ files from senior batches with zero documentation. Which UML practice helps recover the class hierarchy?',
+    opts: [
+      'Reverse engineering C++ source files into a Class Diagram',
+      'Drawing a Deployment diagram for the hostel Wi-Fi router',
+      'Writing a compiler inside PlantUML',
+      'Removing all private keywords from existing code'
+    ],
+    ans: 0,
+    exp: 'Reverse engineering inspects existing C++ source code to reconstruct UML structure diagrams for comprehension.'
+  },
+  {
+    id: 7, lvl: 'L4', color: 'var(--b4)', fmt: 'Assertion–Reason (HOTS)', type: 'mcq',
+    q: 'Assertion (A): Fixing a missing payment validation rule during UML modeling is drastically cheaper than fixing it after production release. Reason (R): Post-release changes trigger cascading edits across code, database schemas, unit tests, and live transactions.',
+    opts: [
+      'Both A and R are true, and R is the correct explanation of A',
+      'Both A and R are true, but R is NOT the correct explanation of A',
+      'A is true, but R is false',
+      'A is false, but R is true'
+    ],
+    ans: 0,
+    exp: 'Early UML modifications require only redrawn relationships, whereas late defects multiply engineering, QA, and downtime costs.'
+  },
+  {
+    id: 8, lvl: 'L4', color: 'var(--b4)', fmt: 'Multi-Select · Audit Analysis', type: 'multi',
+    q: 'While reviewing a junior team’s Campus Shop UML package, which items reveal real architectural INCONSISTENCIES? (Select all that apply)',
+    opts: [
+      'Sequence diagram invokes Cart.clearItems(), which is absent from the Cart Class box',
+      'Student and Admin are kept outside the Use Case system boundary',
+      'State Chart allows an Order to transition from Cancelled back to Paid without payment retry',
+      'Class diagram separates Product and Order into distinct classes'
+    ],
+    ans: [0, 2],
+    exp: 'Missing methods across Sequence/Class views and illegal Cancelled -> Paid transitions break model consistency; actors belong outside boundaries and Product/Order should be separate.'
+  },
+  {
+    id: 9, lvl: 'L5', color: 'var(--b5)', fmt: 'MCQ · Design Evaluation', type: 'mcq',
+    q: 'A startup has 10 days to ship a campus event registration MVP with 2 developers. Which UML strategy offers the best engineering trade-off?',
+    opts: [
+      'Draft all 14 UML 2.x diagrams cleanly before opening an IDE',
+      'Skip every diagram and code blindly into a single main.cpp file',
+      'Sketch a focused Use Case + Core Class Diagram + Payment Sequence Diagram on day 1, then iterate',
+      'Only draw a Deployment diagram and ignore class responsibilities'
+    ],
+    ans: 2,
+    exp: 'Just-enough Agile UML targets high-risk agreements (scope, classes, payment calls) without slowing a tight 10-day sprint.'
+  },
+  {
+    id: 10, lvl: 'L6', color: 'var(--b6)', fmt: 'Create / Open Design Rubric', type: 'open',
+    q: 'Design Prompt: Draft the minimal UML strategy for an automated Campus Attendance & Biometric Alert System (Students scan fingerprint -> Server marks attendance -> SMS sent if absent 3 days).',
+    rubric: [
+      'Actors identified outside boundary: Student, Faculty, Biometric Scanner Hardware, External SMS Gateway.',
+      'Diagram selection justified: Use Case (scope), Class (Student/AttendanceLog/Notifier), Sequence (scan -> verify -> conditional SMS).',
+      'Includes conditional/alt behavior in Sequence or decision diamond in Activity for the "absent >= 3 days" rule.',
+      'Encapsulates private fields (- studentId, - attendancePct) with public C++-ready methods (+ markPresent(), + checkThreshold()).'
+    ]
+  }
+];
+
+var activeFilter = 'ALL';
+var qState = {};
+
+function renderQB() {
+  var list = QB.filter(function(item) { return activeFilter === 'ALL' || item.lvl === activeFilter; });
+  var container = document.getElementById('qbContainer');
+  var html = '';
+
+  list.forEach(function(item) {
+    var st = qState[item.id] || {};
+    html += '<div class="q-card" style="--qc:' + item.color + '">';
+    html += '<div class="q-meta"><span class="q-btag">' + item.lvl + '</span><span class="q-ftag">' + item.fmt + '</span></div>';
+    html += '<p class="q-stem">Q' + item.id + '. ' + item.q + '</p>';
+
+    if (item.type === 'mcq') {
+      html += '<div class="q-opts">';
+      item.opts.forEach(function(opt, idx) {
+        var cls = 'q-opt-btn';
+        if (st.done) {
+          if (idx === item.ans) cls += ' ok';
+          else if (idx === st.chosen) cls += ' no';
+        }
+        html += '<button type="button" class="' + cls + '" ' + (st.done ? 'disabled' : '') + ' onclick="answerMCQ(' + item.id + ',' + idx + ')">' + opt + '</button>';
+      });
+      html += '</div>';
+    } else if (item.type === 'multi') {
+      var sel = st.sel || [];
+      html += '<div class="q-opts">';
+      item.opts.forEach(function(opt, idx) {
+        var cls = 'q-opt-btn';
+        if (st.done) {
+          if (item.ans.indexOf(idx) > -1) cls += ' ok';
+          else if (sel.indexOf(idx) > -1) cls += ' no';
+        } else if (sel.indexOf(idx) > -1) {
+          cls += ' sel';
+        }
+        html += '<button type="button" class="' + cls + '" ' + (st.done ? 'disabled' : '') + ' onclick="toggleMulti(' + item.id + ',' + idx + ')">' + (sel.indexOf(idx) > -1 ? '☑ ' : '☐ ') + opt + '</button>';
+      });
+      html += '</div>';
+      if (!st.done) {
+        html += '<div style="margin-top:9px"><button type="button" class="act-btn" onclick="checkMulti(' + item.id + ')">Check Selection</button></div>';
+      }
+    } else if (item.type === 'fitb') {
+      var val = st.text || '';
+      html += '<div class="fitb-row">';
+      html += '<input type="text" class="fitb-in" id="fitb-' + item.id + '" value="' + val.replace(/"/g, '&quot;') + '" placeholder="' + item.hint + '" ' + (st.done ? 'disabled' : '') + '>';
+      if (!st.done) {
+        html += '<button type="button" class="act-btn" onclick="checkFITB(' + item.id + ')">Verify Answer</button>';
+      }
+      html += '</div>';
+    } else if (item.type === 'open') {
+      html += '<textarea class="fitb-in" id="open-' + item.id + '" style="width:100%;min-height:76px;margin-bottom:8px;" placeholder="Sketch your 3-diagram plan, actors, and C++ class outline here...">' + (st.draft || '') + '</textarea>';
+      html += '<button type="button" class="act-btn" onclick="toggleOpenRubric(' + item.id + ')">' + (st.showRubric ? 'Hide Model Rubric' : 'Compare with Bloom L6 Rubric') + '</button>';
+    }
+
+    if (st.done && item.type !== 'open') {
+      html += '<div class="q-fb show ' + (st.ok ? 'ok' : 'no') + '"><strong>' + (st.ok ? '✅ Correct!' : '❌ Review Needed:') + '</strong> ' + item.exp + '</div>';
+    }
+    if (item.type === 'open' && st.showRubric) {
+      html += '<div class="q-fb show info"><strong>🎨 Model L6 Design Checklist:</strong><ul style="margin:6px 0 0;padding-left:18px">' + item.rubric.map(function(r){ return '<li>' + r + '</li>'; }).join('') + '</ul></div>';
+    }
+
+    html += '</div>';
+  });
+
+  container.innerHTML = html;
+  updateQBScore();
+}
+
+function updateQBScore() {
+  var attempted = 0, correct = 0;
+  QB.forEach(function(item) {
+    if (item.type !== 'open' && qState[item.id] && qState[item.id].done) {
+      attempted++;
+      if (qState[item.id].ok) correct++;
+    }
+  });
+  document.getElementById('qbScore').textContent = 'Session Score: ' + correct + ' / ' + attempted + ' auto-graded attempted (resets on close/refresh)';
+}
+
+function filterQB(lvl, btn) {
+  activeFilter = lvl;
+  document.querySelectorAll('#qFilters .qf-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderQB();
+}
+
+function answerMCQ(id, idx) {
+  var item = QB.filter(function(x){ return x.id === id; })[0];
+  qState[id] = { done: true, chosen: idx, ok: idx === item.ans };
+  renderQB();
+}
+
+function toggleMulti(id, idx) {
+  var st = qState[id] || { sel: [] };
+  if (st.done) return;
+  var pos = st.sel.indexOf(idx);
+  if (pos > -1) st.sel.splice(pos, 1);
+  else st.sel.push(idx);
+  qState[id] = st;
+  renderQB();
+}
+
+function checkMulti(id) {
+  var item = QB.filter(function(x){ return x.id === id; })[0];
+  var st = qState[id] || { sel: [] };
+  if (!st.sel.length) return;
+  var ok = st.sel.length === item.ans.length && item.ans.every(function(a){ return st.sel.indexOf(a) > -1; });
+  st.done = true;
+  st.ok = ok;
+  qState[id] = st;
+  renderQB();
+}
+
+function checkFITB(id) {
+  var item = QB.filter(function(x){ return x.id === id; })[0];
+  var inp = document.getElementById('fitb-' + id);
+  var raw = (inp ? inp.value : '').trim().toLowerCase();
+  if (!raw) return;
+  var ok = item.accept.indexOf(raw) > -1;
+  qState[id] = { done: true, text: inp.value.trim(), ok: ok };
+  renderQB();
+}
+
+function toggleOpenRubric(id) {
+  var el = document.getElementById('open-' + id);
+  var st = qState[id] || {};
+  st.draft = el ? el.value : '';
+  st.showRubric = !st.showRubric;
+  qState[id] = st;
+  renderQB();
+}
+
+function resetQB() {
+  qState = {};
+  clearStudio();
+  document.querySelectorAll('.sc-card').forEach(function(c) {
+    c.querySelectorAll('.sc-btn').forEach(function(b) { b.classList.remove('ok', 'no'); });
+    var m = c.querySelector('.sc-msg');
+    if (m) { m.classList.remove('show'); m.textContent = ''; }
+  });
+  renderQB();
+}
+
+window.addEventListener('pagehide', function() { qState = {}; clearStudio(); });
+renderQB();
+</script>
+</body>
+</html>
