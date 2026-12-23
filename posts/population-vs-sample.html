@@ -445,6 +445,38 @@ nav a:hover { color: var(--signal-dark); background: rgba(46, 140, 127, 0.08); t
 }
 .worked-box p:last-child { margin-bottom: 0; }
 
+/* Layman Plain-English Box */
+.layman-box {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-left: 4px solid #D97706;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0 20px;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: #374151;
+}
+
+.layman-box p { margin: 0 0 8px; }
+.layman-box p:last-child { margin-bottom: 0; }
+
+.layman-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 7px;
+}
+
 /* Interactive Sampling Simulator */
 .sim-controls {
   display: flex;
@@ -489,8 +521,61 @@ nav a:hover { color: var(--signal-dark); background: rgba(46, 140, 127, 0.08); t
 
 #popCanvas {
   width: 100%;
-  height: 220px;
+  height: 235px;
   display: block;
+}
+
+.sim-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.sim-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.leg-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.leg-line {
+  width: 14px;
+  height: 0;
+  border-top: 2px dashed #0284C7;
+  display: inline-block;
+}
+
+.sim-verdict {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #1E293B;
+}
+
+.sim-verdict.is-good {
+  background: #ECFDF5;
+  border-color: #6EE7B7;
+  color: #065F46;
+}
+
+.sim-verdict.is-bad {
+  background: #FFF1F2;
+  border-color: #FECDD3;
+  color: #9F1239;
 }
 
 .sim-metrics-grid {
@@ -537,6 +622,7 @@ nav a:hover { color: var(--signal-dark); background: rgba(46, 140, 127, 0.08); t
 
 .method-card h5 { margin: 0 0 6px; font-family: "Inter", sans-serif; font-size: 0.96rem; color: var(--ink); }
 .method-card p { margin: 0 0 8px; font-size: 0.84rem; line-height: 1.48; color: #2D3B38; }
+.method-card .method-layman { border-top: 1px dashed rgba(15, 23, 42, 0.14); padding-top: 7px; margin-top: 6px; margin-bottom: 8px; font-size: 0.8rem; color: #1E293B; line-height: 1.45; }
 .method-card .ex-tag { font-size: 0.74rem; font-weight: 600; color: var(--muted); background: rgba(255,255,255,0.85); padding: 3px 8px; border-radius: 5px; display: inline-block; }
 
 /* Tables */
@@ -1027,6 +1113,12 @@ footer {
   <div class="formula-banner" style="background:#ffffff;border:1px solid var(--line);color:var(--ink);">
     $$\lim_{n \to \infty} \mathbb{P}\!\left(\,|\bar{x}_n - \mu| < \varepsilon\,\right) = 1 \qquad \forall\,\varepsilon > 0$$
   </div>
+  <div class="layman-box">
+    <span class="layman-pill">💬 In Plain English: LLN</span>
+    <p>
+      <strong>Flip a fair coin 4 times</strong> and getting 3 heads ($75\%$) is totally normal—that’s just small-number luck. <strong>Flip it 4,000 times</strong> and random streaks cancel out so your share settles near $50\%$. That formula simply says: <em>the bigger your fair sample gets, the smaller the chance that luck misleads you by more than a tiny sliver $\varepsilon$.</em>
+    </p>
+  </div>
 
   <h3>B. Central Limit Theorem (CLT) &amp; The $\sqrt{n}$ Standard Error Law</h3>
   <p>
@@ -1035,10 +1127,19 @@ footer {
   <div class="formula-banner" style="background:#ffffff;border:1px solid var(--line);color:var(--ink);">
     $$\bar{X} \;\xrightarrow{\;d\;}\; \mathcal{N}\!\left(\mu,\; \frac{\sigma^2}{n}\right) \qquad \Longrightarrow \qquad \text{Standard Error: } \text{SE}(\bar{x}) = \frac{\sigma}{\sqrt{n}} \approx \frac{s}{\sqrt{n}}$$
   </div>
+  <div class="layman-box">
+    <span class="layman-pill">💬 In Plain English: CLT &amp; Standard Error</span>
+    <p>
+      <strong>Central Limit Theorem (CLT):</strong> Suppose individual student pocket money in a college is super lopsided (most students carry ₹500, a few carry ₹20,000). Even so, if 100 reporters each pick 30 random students and compute <em>their group’s average</em>, those 100 averages form a neat, predictable <strong>bell curve</strong> right around the true college average!
+    </p>
+    <p>
+      <strong>Standard Error ($\text{SE}$):</strong> Think of $\text{SE}$ as the <strong>“wobble size” of your average</strong>. While Standard Deviation ($\sigma$ or $s$) measures how wildly <em>individual people</em> differ from each other, Standard Error measures how much <em>your calculated average</em> would jump around if you repeated the survey tomorrow.
+    </p>
+  </div>
 
   <div class="highlight">
     <p>
-      <strong>The Crucial $\sqrt{n}$ Trade-off:</strong> Notice that $n$ sits inside a <em>square root</em> in the denominator! To cut your sampling uncertainty ($\text{SE}$) in <strong>half</strong>, doubling $n$ is not enough—you must <strong>quadruple ($4\times$)</strong> your sample size! That diminishing return explains why data scientists balance precision against collection cost.
+      <strong>The Crucial $\sqrt{n}$ Trade-off:</strong> Notice that $n$ sits inside a <em>square root</em> in the denominator! To cut your sampling wobble ($\text{SE}$) in <strong>half</strong>, doubling $n$ is not enough—you must <strong>quadruple ($4\times$)</strong> your sample size! That diminishing return explains why data scientists balance precision against collection cost.
     </p>
   </div>
 
@@ -1054,6 +1155,18 @@ footer {
   </p>
   <div class="formula-banner" style="background:#ffffff;border:1px solid var(--line);color:var(--ink);">
     $$n_0 = \frac{Z^2 \cdot p(1 - p)}{E^2} \qquad \text{Finite Population Correction: } \quad n = \frac{n_0}{1 + \frac{n_0 - 1}{N}}$$
+  </div>
+  <div class="layman-box">
+    <span class="layman-pill">💬 In Plain English: CI, Margin of Error, Cochran &amp; FPC</span>
+    <p>
+      <strong>Confidence Interval ($\text{CI}$):</strong> Saying <em>“the train arrives between 6:05 and 6:15 PM”</em> instead of betting on <em>“exactly 6:10 PM.”</em> A $95\%$ CI means if 100 teams repeat this fair sampling experiment, roughly 95 of their intervals will trap the true hidden value.
+    </p>
+    <p>
+      <strong>Margin of Error ($E$) &amp; Cochran’s Formula:</strong> $E$ is your <strong>allowed wiggle room</strong> (e.g., $\pm 3\%$). Cochran’s formula works like a recipe calculator before you spend money: tell it how confident you want to be ($Z$) and how narrow your wiggle room ($E$) is, and it outputs the exact sample size $n_0$ to collect.
+    </p>
+    <p>
+      <strong>Finite Population Correction (FPC):</strong> A <strong>“small-pool discount.”</strong> If you sample 500 students out of 10 million, there are millions left unasked. But if your entire college only has 1,000 students, sampling 500 already covers <em>half the building</em>—you gain extra certainty for free, so FPC shrinks the sample size you actually need!
+    </p>
   </div>
 
   <div class="worked-box">
@@ -1073,12 +1186,22 @@ footer {
   <h2>5. Interactive Lab: Stir the Pot vs. Skim the Top</h2>
 
   <p>
-    Experience the Law of Large Numbers and Selection Bias live. Below is a simulated population of $N = 200$ student marks (blue dots, true population mean $\mu$ shown by the dashed sky-blue line). Try changing the sample size $n$ and switching between <strong>Unbiased Random Sampling</strong> (stirring the soup) and <strong>Biased Sampling</strong> (only surveying front-row high scorers):
+    Why do we say <em>“more data cannot fix bad sampling”</em>? Instead of just reading the rule, <strong>see it happen</strong>. Imagine a hall with <strong>$N = 200$ students</strong> who just wrote an exam (marks from $30$ to $100$). Each dot on the chart sits above that student’s actual exam score—low marks on the left, average marks near the middle, and toppers on the right.
   </p>
+
+  <div class="layman-box">
+    <span class="layman-pill">🎯 How to Use This Lab (2-Step Experiment)</span>
+    <p>
+      <strong>Step 1 (See the Law of Large Numbers):</strong> Keep <strong>🎲 Unbiased Random (Stirred)</strong> active and click <code>n = 5</code> &rarr; <code>n = 30</code> &rarr; <code>n = 80</code>. Watch green dots appear fairly across low, middle, and high marks, pulling your green average line ($\bar{x}$) right onto the dashed blue class truth ($\mu$).
+    </p>
+    <p>
+      <strong>Step 2 (See Selection Bias Trap You):</strong> Switch to <strong>⚠️ Biased Top-Skim</strong> (imagine only asking students sitting in the topper row) and click <code>n = 80</code>. Notice that <em>all</em> red dots pile up on the right! Even polling 80 students keeps your red estimate far from the real class average.
+    </p>
+  </div>
 
   <div class="visual-card">
     <div class="visual-card-title">
-      <span class="heading">🧪 Live Sampling Simulator ($N = 200$ Population)</span>
+      <span class="heading">🧪 Live Exam-Hall Sampling Lab ($N = 200$ Students)</span>
       <span class="badge">Interactive Experiment</span>
     </div>
 
@@ -1098,27 +1221,38 @@ footer {
       <button type="button" class="sim-btn draw" onclick="drawSample()">🔄 Draw New Sample</button>
     </div>
 
+    <div class="sim-legend">
+      <span><i class="leg-dot" style="background:#94A3B8;"></i> Unmeasured student</span>
+      <span><i class="leg-dot" style="background:#059669;"></i> Fairly sampled student</span>
+      <span><i class="leg-dot" style="background:#E11D48;"></i> Biased sampled student</span>
+      <span><i class="leg-line"></i> True Class Mean ($\mu$)</span>
+    </div>
+
     <div class="sim-canvas-wrap">
-      <canvas id="popCanvas" width="760" height="220"></canvas>
+      <canvas id="popCanvas" width="760" height="235"></canvas>
     </div>
 
     <div class="sim-metrics-grid">
       <div class="sim-stat truth">
-        <span class="lbl">True Pop. Mean ($\mu$)</span>
+        <span class="lbl">True Class Avg ($\mu$)</span>
         <span class="val" id="simMu">--</span>
       </div>
       <div class="sim-stat">
-        <span class="lbl">Sample Mean ($\bar{x}$)</span>
+        <span class="lbl">Your Sample Avg ($\bar{x}$)</span>
         <span class="val" id="simXbar">--</span>
       </div>
       <div class="sim-stat">
-        <span class="lbl">Std. Error ($\text{SE}$)</span>
+        <span class="lbl">Wobble / SE</span>
         <span class="val" id="simSE">--</span>
       </div>
       <div class="sim-stat" id="simErrCard">
-        <span class="lbl">Error $|\bar{x} - \mu|$</span>
+        <span class="lbl">How Far Off ($|\bar{x} - \mu|$)</span>
         <span class="val" id="simErr">--</span>
       </div>
+    </div>
+
+    <div class="sim-verdict" id="simVerdict">
+      Loading live interpretation...
     </div>
   </div>
 
@@ -1126,33 +1260,44 @@ footer {
   <h2>6. How Do We Sample? Probability vs. Non-Probability Methods</h2>
 
   <p>
-    Not all samples deserve equal trust. Statisticians divide sampling designs into <strong>Probability Sampling</strong> (every population member has a known, non-zero chance $\pi_i > 0$ of selection) and <strong>Non-Probability Sampling</strong> (convenience-driven, without mathematically quantifiable bias):
+    Not all samples deserve equal trust. Statisticians divide sampling designs into <strong>Probability Sampling</strong> (every person or item has a fair, mathematically known chance $\pi_i > 0$ of being picked—think a fair lottery) and <strong>Non-Probability Sampling</strong> (picking whoever is easiest to reach, with hidden blind spots):
   </p>
 
   <div class="methods-grid">
     <div class="method-card m1">
       <h5>1. Simple Random Sampling (SRS)</h5>
-      <p>Every individual has an identical selection probability $\pi_i = \frac{n}{N}$—like drawing names blindly from a thoroughly shaken hat.</p>
+      <p>Every individual has an identical selection probability $\pi_i = \frac{n}{N}$—the statistical gold standard when everyone is listed.</p>
+      <p class="method-layman"><strong>Everyday example:</strong> Writing all 500 student roll numbers on identical chits, tossing them in a bowl, shaking well, and pulling 30 blindfolded.</p>
       <span class="ex-tag">Best for: Homogeneous populations with a full list</span>
     </div>
 
     <div class="method-card m2">
       <h5>2. Stratified Random Sampling</h5>
-      <p>Split the population into non-overlapping subgroups (<em>strata</em>, e.g., CSE/ECE/IT or Normal/Arrhythmia), then randomly sample proportionally from each stratum.</p>
+      <p>Split the population into non-overlapping subgroups (<em>strata</em>), then draw randomly inside each group matching its true share.</p>
+      <p class="method-layman"><strong>Everyday example:</strong> If a college is $60\%$ Engineering and $40\%$ Arts, you guarantee 60 Engineering + 40 Arts seats in a 100-student survey so smaller departments aren’t ignored.</p>
       <span class="ex-tag">Formula: $n_h = n \cdot \frac{N_h}{N}$ &middot; Essential for imbalanced AI!</span>
     </div>
 
     <div class="method-card m3">
       <h5>3. Systematic Sampling</h5>
-      <p>Pick a random starting index $r \in [1, k]$, then select every $k$-th item on an ordered list or production line where $k = \lfloor N / n \rfloor$.</p>
-      <span class="ex-tag">Caution: Watch out for hidden periodic cycles!</span>
+      <p>Pick a random starting index $r \in [1, k]$, then select every $k$-th item down a line or ordered queue where $k = \lfloor N / n \rfloor$.</p>
+      <p class="method-layman"><strong>Everyday example:</strong> A biscuit factory inspector stands beside the conveyor belt, starts at packet #4, and tests every 50th packet (#54, #104, #154&hellip;).</p>
+      <span class="ex-tag">Caution: Fails if a repeating defect matches step $k$!</span>
     </div>
 
     <div class="method-card m4">
       <h5>4. Cluster Sampling</h5>
-      <p>Divide a dispersed population into geographic groups (<em>clusters</em>, e.g., specific clinics or classrooms), randomly pick a few clusters, and measure everyone inside them.</p>
-      <span class="ex-tag">Best for: Lowering travel/logistics cost across cities</span>
+      <p>Divide a wide geographic population into natural pockets (<em>clusters</em>), randomly choose a few pockets, and measure everyone inside them.</p>
+      <p class="method-layman"><strong>Everyday example:</strong> Instead of driving to 1,000 scattered houses across 50 towns, randomly pick 5 towns and interview every household in those 5 towns.</p>
+      <span class="ex-tag">Best for: Cutting travel &amp; survey logistics cost</span>
     </div>
+  </div>
+
+  <div class="layman-box">
+    <span class="layman-pill">💬 Watch Out: Non-Probability Sampling (The Shortcut Trap)</span>
+    <p>
+      What happens when people skip fair random draws and grab whoever is easiest? You get <strong>Convenience Sampling</strong> (asking only your hostel friends what the whole city thinks), <strong>Voluntary Response Bias</strong> (online product reviews where only angry 1-star or ecstatic 5-star buyers bother typing), or <strong>Snowball Sampling</strong> (asking interviewees to refer friends like themselves). They feel fast and free—but because quiet, distant, or busy groups have zero chance of entering, formulas like Confidence Intervals break down!
+    </p>
   </div>
 
   <!-- SAMPLING ERROR VS BIAS -->
@@ -1163,6 +1308,19 @@ footer {
   </p>
   <div class="formula-banner" style="background:#ffffff;border:1px solid var(--line);color:var(--ink);">
     $$\text{Mean Squared Error}(\hat{\theta}) \;=\; \underbrace{\text{Var}(\hat{\theta})}_{\text{Random Sampling Error}} \;+\; \underbrace{\bigl[\text{Bias}(\hat{\theta})\bigr]^2}_{\text{Systematic Skew}}$$
+  </div>
+
+  <div class="layman-box">
+    <span class="layman-pill">💬 In Plain English: The Crooked Weighing Scale Analogy</span>
+    <p>
+      Imagine weighing yourself 5 times on a digital bathroom scale.
+    </p>
+    <p>
+      &bull; <strong>Sampling Error ($\text{Var}$ — Random Wobble):</strong> If you shift your posture slightly, the scale reads <code>69.8, 70.2, 69.9, 70.1, 70.0 kg</code>. Each single reading is slightly off by chance, but averaging 20 readings cancels the wobble and lands dead-on <code>70.0 kg</code>.
+    </p>
+    <p>
+      &bull; <strong>Sampling Bias ($\text{Bias}^2$ — Broken Zero):</strong> Now suppose someone jammed the scale’s zero dial to start at <code>+5 kg</code>. Every reading hovers around <code>75 kg</code>. Taking 5,000 measurements won’t fix it—it only makes you <em>extremely confident</em> about the wrong weight! That is why $\text{MSE}$ adds wobble and crookedness together.
+    </p>
   </div>
 
   <div class="spotlight-dark">
@@ -1190,18 +1348,25 @@ footer {
   <h2>8. The AI &amp; Biomedical Reality Check: Every ML Split Is a Sample!</h2>
 
   <p>
-    In Artificial Intelligence and Deep Learning, Population vs. Sample is not an abstract textbook chapter—it governs how every model is trained and evaluated:
+    In Artificial Intelligence and Deep Learning, Population vs. Sample is not an abstract textbook chapter—it governs how every model is trained, graded, and trusted in real hospitals or products:
   </p>
+
+  <div class="layman-box">
+    <span class="layman-pill">💬 In Plain English: Why AI Engineers Obsess Over Splits</span>
+    <p>
+      Think of training an AI like preparing for a university board exam: <strong>Training data</strong> = your textbook practice problems; <strong>Validation data</strong> = mock quizzes you use to tweak your study plan; and <strong>Test data</strong> = the sealed final exam you have never seen. If textbook problems leak into the final exam, you score $99\%$ by memorizing—and flop in real life!
+    </p>
+  </div>
 
   <ul>
     <li>
-      <strong>Train / Validation / Test Splits Are Samples:</strong> Your dataset itself is a sample of all real-world future inputs, and your test set ($n_{\text{test}}$) is a sample used to estimate your model’s true generalization accuracy ($A_{\text{true}}$).
+      <strong>Train / Validation / Test Splits Are Samples:</strong> Your dataset itself is just a historical snapshot (a sample) of all real-world future inputs, and your held-out test set ($n_{\text{test}}$) is the sample used to estimate your AI model’s true real-world accuracy ($A_{\text{true}}$).
     </li>
     <li>
-      <strong>Stratified Splitting for Rare Events:</strong> In cardiac arrhythmia classification, normal sinus beats make up ~$85\%+$ of recordings while dangerous ectopic beats may be only $2\%$. A naive random split can accidentally starve the test sample of rare classes—<strong>Stratified Sampling</strong> guarantees identical class ratios across Train and Test.
+      <strong>Stratified Splitting for Rare Events:</strong> Suppose you build an AI to spot a rare heart condition that appears in only $2\%$ of hospital scans (while $98\%$ are normal). A blind random split could accidentally put <em>zero</em> sick scans into your small test set—letting a useless model that always predicts <em>“Healthy!”</em> score $100\%$ accuracy! <strong>Stratified Sampling</strong> locks that $2\%$ ratio evenly into both Train and Test.
     </li>
     <li>
-      <strong>The Independence Trap (Patient-Level vs. Beat-Level Sampling):</strong> When sampling ECG beats from the 48 MIT-BIH subjects, if you randomly scatter heartbeats from the <em>same patient</em> into both Training and Testing sets, your model memorizes patient-specific QRS morphology rather than disease pathology! Proper clinical sampling splits <strong>by patient ($N_{\text{patients}}$)</strong>, never leaking the same individual across samples.
+      <strong>The Independence Trap (Patient-Level vs. Beat-Level Leakage):</strong> Suppose you record $1{,}000$ heartbeats per patient across 48 patients in MIT-BIH. If you mix heartbeats from the <em>same person</em> into both Training and Testing sets, the AI learns to recognize <strong>that specific person’s heartbeat signature</strong> (like recognizing a friend’s handwriting!) rather than the actual heart disease. When a brand-new patient walks into the clinic tomorrow, the $99\%$ accuracy collapses. Always split <strong>by patient ($N_{\text{patients}}$)</strong>, never letting one individual appear in both samples.
     </li>
   </ul>
 
@@ -1455,23 +1620,24 @@ footer {
 </footer>
 
 <script>
-  // Interactive Sampling Simulator
+  // Interactive Sampling Simulator (Dots positioned along actual score axis 30..100)
   const POP_N = 200;
   const population = [];
-  // Deterministic yet natural-looking population of 200 student marks (mean ~65, spread across 32..98)
   for (let i = 0; i < POP_N; i++) {
     const pseudo = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
     const u1 = pseudo - Math.floor(pseudo);
     const pseudo2 = Math.sin((i + 17) * 93.9898 + 19.13) * 23421.631;
     const u2 = pseudo2 - Math.floor(pseudo2);
-    // Approximate normal centered at 65, clamped 30..98
+    const pseudo3 = Math.sin((i + 53) * 45.123 + 11.7) * 19283.41;
+    const u3 = pseudo3 - Math.floor(pseudo3);
+    // Approximate normal centered at 65, clamped 32..98
     const z = Math.sqrt(-2 * Math.log(Math.max(u1, 0.001))) * Math.cos(2 * Math.PI * u2);
-    const val = Math.max(30, Math.min(98, 65 + z * 14));
+    const val = Math.max(32, Math.min(98, 65 + z * 13.5));
     population.push({
       id: i,
       val: val,
-      x: 24 + ((i % 20) / 19) * 712 + (u1 - 0.5) * 14,
-      y: 26 + (Math.floor(i / 20) / 9) * 145 + (u2 - 0.5) * 8
+      x: 42 + ((val - 30) / 70) * 676,
+      y: 44 + u3 * 132
     });
   }
 
@@ -1503,9 +1669,9 @@ footer {
     let pool = population.slice();
 
     if (sampleMode === 'biased') {
-      // Top-skim bias: heavily over-samples top scorers (> 72)
+      // Top-skim bias: only samples students in the highest-scoring tail (> 72)
       pool.sort((a, b) => b.val - a.val);
-      const topPool = pool.slice(0, Math.max(sampleN + 12, 90));
+      const topPool = pool.slice(0, Math.max(sampleN + 8, 86));
       for (let i = topPool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [topPool[i], topPool[j]] = [topPool[j], topPool[i]];
@@ -1526,74 +1692,129 @@ footer {
     const se = s / Math.sqrt(picked.length);
     const err = Math.abs(xbar - trueMu);
 
-    document.getElementById('simMu').textContent = trueMu.toFixed(1);
-    document.getElementById('simXbar').textContent = xbar.toFixed(1);
-    document.getElementById('simSE').textContent = se.toFixed(2);
-    document.getElementById('simErr').textContent = err.toFixed(1);
+    document.getElementById('simMu').textContent = trueMu.toFixed(1) + ' marks';
+    document.getElementById('simXbar').textContent = xbar.toFixed(1) + ' marks';
+    document.getElementById('simSE').textContent = '±' + se.toFixed(2);
+    document.getElementById('simErr').textContent = err.toFixed(1) + ' marks';
 
     const errCard = document.getElementById('simErrCard');
     errCard.classList.remove('good', 'bad');
     errCard.classList.add(err <= 4.5 ? 'good' : 'bad');
 
-    renderCanvas(picked, xbar);
+    const verdict = document.getElementById('simVerdict');
+    verdict.classList.remove('is-good', 'is-bad');
+    if (sampleMode === 'biased') {
+      verdict.classList.add('is-bad');
+      verdict.innerHTML = '<strong>⚠️ Bias Trap Active (Top-Skim):</strong> Look at the chart—every red dot sits on the right side (high scorers only). Because low and average students were left out, your sample average (<strong>' + xbar.toFixed(1) + '</strong>) overshoots the real class mean (<strong>' + trueMu.toFixed(1) + '</strong>) by <strong>' + err.toFixed(1) + ' marks</strong>, even if you raise <em>n</em> to 80!';
+    } else if (sampleN <= 5) {
+      verdict.innerHTML = '<strong>🎲 Fairly Stirred, But Tiny Sample (n = ' + sampleN + '):</strong> Green dots come from across the class fairly, yet with only 5 students a few random picks create noticeable wobble (<strong>SE = ±' + se.toFixed(2) + '</strong>). Try clicking <strong>n = 30</strong> or <strong>n = 80</strong> to watch that error shrink!';
+    } else {
+      verdict.classList.add('is-good');
+      verdict.innerHTML = '<strong>✅ Fairly Stirred &amp; Reliable (n = ' + sampleN + '):</strong> Notice how green dots spread across low, medium, and high marks! The Law of Large Numbers pulls your green estimate (<strong>' + xbar.toFixed(1) + '</strong>) close to the dashed blue truth line (<strong>' + trueMu.toFixed(1) + '</strong>), off by only <strong>' + err.toFixed(1) + ' marks</strong>.';
+    }
+
+    renderCanvas(xbar);
   }
 
-  function renderCanvas(picked, xbar) {
+  function renderCanvas(xbar) {
     const canvas = document.getElementById('popCanvas');
     const ctx = canvas.getContext('2d');
     const W = canvas.width;
     const H = canvas.height;
     ctx.clearRect(0, 0, W, H);
 
-    // Subtle background label
-    ctx.fillStyle = '#94A3B8';
-    ctx.font = '600 11px Inter, sans-serif';
-    ctx.fillText('Population (N = 200 dots) · Highlighted = Sampled (n = ' + sampleN + ')', 16, 16);
+    const toX = v => 42 + ((v - 30) / 70) * (W - 84);
+    const muX = toX(trueMu);
+    const xbX = toX(xbar);
+    const axisY = 192;
 
-    // Draw all population dots
-    population.forEach(p => {
-      const isSampled = sampledIds.has(p.id);
+    // Subtle biased-zone shading when in biased mode
+    if (sampleMode === 'biased') {
+      const cutX = toX(70);
+      ctx.fillStyle = 'rgba(225, 29, 72, 0.06)';
+      ctx.fillRect(cutX, 26, W - 42 - cutX, axisY - 26);
+      ctx.fillStyle = '#E11D48';
+      ctx.font = '700 10px Inter, sans-serif';
+      ctx.fillText('ONLY TOP SCORERS SAMPLED →', cutX + 8, 38);
+    }
+
+    // Error gap highlight band between true mu and sample xbar
+    ctx.fillStyle = sampleMode === 'biased' ? 'rgba(225, 29, 72, 0.10)' : 'rgba(5, 150, 105, 0.09)';
+    ctx.fillRect(Math.min(muX, xbX), 34, Math.abs(xbX - muX), axisY - 34);
+
+    // Draw horizontal score axis & tick marks (30..100)
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(42, axisY);
+    ctx.lineTo(W - 42, axisY);
+    ctx.stroke();
+
+    ctx.fillStyle = '#64748B';
+    ctx.font = '600 11px Inter, sans-serif';
+    for (let score = 30; score <= 100; score += 10) {
+      const tx = toX(score);
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.arc(p.x, p.y + 8, isSampled ? 6.5 : 4, 0, Math.PI * 2);
-      if (isSampled) {
-        ctx.fillStyle = sampleMode === 'biased' ? '#E11D48' : '#059669';
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.stroke();
-      } else {
+      ctx.moveTo(tx, axisY);
+      ctx.lineTo(tx, axisY + 5);
+      ctx.stroke();
+      ctx.fillText(String(score), tx - 8, axisY + 18);
+    }
+    ctx.fillText('← Lower Marks', 42, axisY + 34);
+    ctx.fillText('Higher Marks →', W - 122, axisY + 34);
+
+    // Draw unsampled dots first, then sampled dots on top
+    population.forEach(p => {
+      if (!sampledIds.has(p.id)) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(100, 116, 139, 0.28)';
         ctx.fill();
       }
     });
 
-    // Bottom mean comparison scale bar (30..100)
-    const barY = 198;
-    ctx.strokeStyle = '#CBD5E1';
-    ctx.lineWidth = 3;
+    population.forEach(p => {
+      if (sampledIds.has(p.id)) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 6.2, 0, Math.PI * 2);
+        ctx.fillStyle = sampleMode === 'biased' ? '#E11D48' : '#059669';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+      }
+    });
+
+    // Vertical dashed True Population Mean line (mu)
+    ctx.save();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = '#0284C7';
+    ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.moveTo(40, barY);
-    ctx.lineTo(W - 40, barY);
+    ctx.moveTo(muX, 24);
+    ctx.lineTo(muX, axisY);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#0284C7';
+    ctx.font = '800 11px Inter, sans-serif';
+    ctx.fillText('Class Avg μ = ' + trueMu.toFixed(1), Math.max(42, muX - 48), 16);
+
+    // Vertical solid Sample Mean line (xbar)
+    const sColor = sampleMode === 'biased' ? '#E11D48' : '#059669';
+    ctx.strokeStyle = sColor;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(xbX, 34);
+    ctx.lineTo(xbX, axisY);
     ctx.stroke();
 
-    const toX = v => 40 + ((v - 30) / 70) * (W - 80);
-    const muX = toX(trueMu);
-    const xbX = toX(xbar);
-
-    // True mu marker
-    ctx.fillStyle = '#0284C7';
-    ctx.beginPath();
-    ctx.arc(muX, barY, 6, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.font = '700 11px Inter, sans-serif';
-    ctx.fillText('μ = ' + trueMu.toFixed(1), muX - 22, barY - 10);
-
-    // Sample xbar marker
-    ctx.fillStyle = sampleMode === 'biased' ? '#E11D48' : '#059669';
-    ctx.beginPath();
-    ctx.arc(xbX, barY, 6, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillText('x̄ = ' + xbar.toFixed(1), xbX - 22, barY + 18);
+    ctx.fillStyle = sColor;
+    ctx.font = '800 11px Inter, sans-serif';
+    const labelX = Math.abs(xbX - muX) < 75 ? (xbX >= muX ? xbX + 6 : xbX - 96) : xbX - 45;
+    ctx.fillText('Sample x̄ = ' + xbar.toFixed(1), Math.max(42, Math.min(W - 140, labelX)), 32);
   }
 
   drawSample();
