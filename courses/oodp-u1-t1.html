@@ -242,7 +242,7 @@ details.bloom-reveal .rev-body{margin-top:10px;padding-top:10px;border-top:1px d
     <span class="tg">📐 UNIT 1 · TOPIC 1 OF 16 · BLOOM'S TAXONOMY L1–L6</span>
     <h1>Purpose of UML: Draw It Before You Build It</h1>
     <p>
-      Imagine a university wants an online shop for books, stationery, and uniforms. Simply memorizing what UML stands for only covers Level 1! Below, this topic is structured across <strong>all 6 levels of Revised Bloom’s Taxonomy</strong>—from recall and analogies all the way to critiquing architectures and designing blueprints from scratch—followed by an <strong>All-Format Practice Bank</strong>.
+      Imagine a university wants an online shop for books, stationery, and uniforms. Simply memorizing what UML stands for only covers Level 1! Below, this topic is structured across <strong>all 6 levels of Revised Bloom’s Taxonomy</strong>—from recall and analogies all the way to critiquing proposals and planning a modelling strategy from scratch—followed by an <strong>All-Format Practice Bank</strong>.
     </p>
     <div class="bloom-strip">
       <a href="#bloom-l1" class="bloom-jump">L1 · Remember</a>
@@ -270,24 +270,26 @@ details.bloom-reveal .rev-body{margin-top:10px;padding-top:10px;border-top:1px d
     <a href="#bloom-l3" class="bl-card" style="--bc:var(--b3)">
       <span class="bl-lvl">LEVEL 3</span>
       <strong>Apply</strong>
-      <small>Pick the right diagram &amp; map UML boxes to C++ code</small>
+      <small>Choose the right purpose, view &amp; engineering direction for real campus situations</small>
     </a>
     <a href="#bloom-l4" class="bl-card" style="--bc:var(--b4)">
       <span class="bl-lvl">LEVEL 4</span>
       <strong>Analyze</strong>
-      <small>Cost-of-change curve &amp; cross-diagram consistency audit</small>
+      <small>Why early modelling is cheaper &amp; diagnose what went wrong</small>
     </a>
     <a href="#bloom-l5" class="bl-card" style="--bc:var(--b5)">
       <span class="bl-lvl">LEVEL 5</span>
       <strong>Evaluate</strong>
-      <small>Judge No-UML vs Agile vs BDUF &amp; critique designs</small>
+      <small>Judge No-UML vs Just-enough vs Heavy modelling &amp; critique proposals</small>
     </a>
     <a href="#bloom-l6" class="bl-card" style="--bc:var(--b6)">
       <span class="bl-lvl">LEVEL 6</span>
       <strong>Create</strong>
-      <small>Architect a multi-diagram blueprint from an unseen brief</small>
+      <small>Plan a modelling strategy for an unseen campus brief</small>
     </a>
   </div>
+
+  <div class="note" style="--c:#7c3aed">🧭 <b>Scope of this topic:</b> every activity below uses only ideas taught on this page: the purposes, the two views and the building blocks of UML. Specific diagrams (use case, class, sequence and so on) get their own topics next (Topics 3&ndash;15), and C++ code for classes starts in Unit 2.</div>
 
   <!-- =========================================================
        LEVEL 1: REMEMBER
@@ -409,7 +411,7 @@ details.bloom-reveal .rev-body{margin-top:10px;padding-top:10px;border-top:1px d
   <div class="step" style="--c:#059669">
     <span class="no">L2 · CLASSIFICATION</span>
     <h3>Two Complementary Views of Every Software System (14 UML 2.x Diagrams)</h3>
-    <p><b>Structural (Static) diagrams</b> act like an <em>X-ray photo</em> showing what pieces exist regardless of time. <b>Behavioural (Dynamic) diagrams</b> act like a <em>video recording</em> showing how objects interact and change state over time. Items marked ⭐ are in your 26CSC1001J syllabus.</p>
+    <p><b>Structural (Static) diagrams</b> act like an <em>X-ray photo</em> showing what pieces exist regardless of time. <b>Behavioural (Dynamic) diagrams</b> act like a <em>video recording</em> showing how objects interact and change state over time. Items marked ⭐ are in your 26CSC1001J syllabus. You will study each ⭐ diagram in its own topic later; for now, just learn the two families.</p>
     <p style="margin-bottom:0"><b>🧱 Structural (What exists?)</b></p>
     <div class="chips" style="--c:#2563eb"><span class="st">Class ⭐</span><span>Object</span><span class="st">Component ⭐</span><span>Composite structure</span><span>Package</span><span class="st">Deployment ⭐</span><span>Profile</span></div>
     <p style="margin-bottom:0"><b>🎬 Behavioural (What happens over time?)</b></p>
@@ -439,92 +441,99 @@ details.bloom-reveal .rev-body{margin-top:10px;padding-top:10px;border-top:1px d
   <div class="bloom-band" id="bloom-l3" style="--bc:var(--b3);--bbg:var(--b3-bg);--bbd:var(--b3-bd)">
     <div class="bloom-band-left">
       <span class="bloom-badge">BLOOM L3 · APPLY</span>
-      <h2>Apply UML to Campus Scenarios &amp; Map Designs to C++</h2>
+      <h2>Apply the Purposes, Views &amp; Directions of UML to Campus Scenarios</h2>
     </div>
-    <span class="bloom-verbs">Verbs: Apply · Select · Demonstrate · Translate</span>
+    <span class="bloom-verbs">Verbs: Apply · Select · Demonstrate · Choose</span>
   </div>
-  <p class="lead">Can you pick the right UML tool for a real engineering situation and translate a UML box directly into valid C++ code?</p>
-
+  <p class="lead">Can you decide <em>which purpose</em>, <em>which view</em> and <em>which engineering direction</em> fits a real campus situation? Everything here uses only what you learned in Levels 1 and 2.</p>
   <div class="step" style="--c:var(--b3)">
-    <span class="no">L3 · INTERACTIVE SCENARIO LAB</span>
-    <h3>Pick the Right UML Diagram for Each Smart Campus Situation</h3>
-    <p>Apply your understanding of Structural vs. Behavioural views to choose the best UML diagram for each task below:</p>
-
+    <span class="no">L3 · LAB 1 · WHICH PURPOSE?</span>
+    <h3>Which Purpose of UML Is at Work?</h3>
+    <p>Recall the four purposes: <b>Specify, Visualise, Construct, Document</b>. Choose the purpose that each campus situation needs most.</p>
     <div class="scenario-grid">
-      <div class="sc-card" data-ans="Use Case">
+      <div class="sc-card" data-ans="Visualise" data-hint="Think: turning dense text into something a non-programmer grasps quickly.">
         <h4>Situation A: Client Requirements Workshop</h4>
-        <p>The Dean asks: <em>&ldquo;Show me clearly what Students, Store Admins, and the Payment Gateway are allowed to do in our Campus Shop.&rdquo;</em></p>
-        <div class="sc-select">
-          <button type="button" class="sc-btn" onclick="checkScenario(this,'Use Case')">Use Case Diagram</button>
-          <button type="button" class="sc-btn" onclick="checkScenario(this,'Class')">Class Diagram</button>
-          <button type="button" class="sc-btn" onclick="checkScenario(this,'Deployment')">Deployment Diagram</button>
-        </div>
+        <p>The Dean cannot read pages of requirements. She asks: <em>&ldquo;Just show me a picture of what the Campus Shop will do.&rdquo;</em></p>
+        <div class="sc-select"><button type="button" class="sc-btn" onclick="checkScenario(this,'Visualise')">Visualise</button><button type="button" class="sc-btn" onclick="checkScenario(this,'Construct')">Construct</button><button type="button" class="sc-btn" onclick="checkScenario(this,'Document')">Document</button></div>
         <div class="sc-msg"></div>
       </div>
-
-      <div class="sc-card" data-ans="Sequence">
-        <h4>Situation B: Payment Bug Investigation</h4>
-        <p>When a student clicks <strong>Checkout</strong>, you must trace the exact chronological order of messages between <code>:Student</code>, <code>:Cart</code>, <code>:Order</code>, and <code>:Payment</code>.</p>
-        <div class="sc-select">
-          <button type="button" class="sc-btn" onclick="checkScenario(this,'Component')">Component Diagram</button>
-          <button type="button" class="sc-btn" onclick="checkScenario(this,'Sequence')">Sequence Diagram</button>
-          <button type="button" class="sc-btn" onclick="checkScenario(this,'Class')">Class Diagram</button>
-        </div>
+      <div class="sc-card" data-ans="Specify" data-hint="Think: removing ambiguity so everyone builds to the same agreement.">
+        <h4>Situation B: Mismatched Teammates</h4>
+        <p>One teammate builds the Cart assuming the order total is a whole number; another builds Payment assuming it has decimals. They need <strong>one precise, agreed description</strong> before coding.</p>
+        <div class="sc-select"><button type="button" class="sc-btn" onclick="checkScenario(this,'Specify')">Specify</button><button type="button" class="sc-btn" onclick="checkScenario(this,'Document')">Document</button><button type="button" class="sc-btn" onclick="checkScenario(this,'Visualise')">Visualise</button></div>
         <div class="sc-msg"></div>
       </div>
-
-      <div class="sc-card" data-ans="State Chart">
-        <h4>Situation C: Order Lifecycle Rules</h4>
-        <p>An <code>Order</code> object transitions strictly across <em>Placed &rarr; Paid &rarr; Shipped &rarr; Delivered</em> (or <em>Cancelled</em>) based on events.</p>
-        <div class="sc-select">
-          <button type="button" class="sc-btn" onclick="checkScenario(this,'State Chart')">State Chart Diagram</button>
-          <button type="button" class="sc-btn" onclick="checkScenario(this,'Use Case')">Use Case Diagram</button>
-          <button type="button" class="sc-btn" onclick="checkScenario(this,'Deployment')">Deployment Diagram</button>
-        </div>
+      <div class="sc-card" data-ans="Construct" data-hint="Think: using the model as the starting point for code.">
+        <h4>Situation C: Design Approved</h4>
+        <p>The design is signed off. The team wants to generate the <strong>starting C++ skeleton</strong> from it instead of typing every class by hand.</p>
+        <div class="sc-select"><button type="button" class="sc-btn" onclick="checkScenario(this,'Construct')">Construct</button><button type="button" class="sc-btn" onclick="checkScenario(this,'Specify')">Specify</button><button type="button" class="sc-btn" onclick="checkScenario(this,'Document')">Document</button></div>
         <div class="sc-msg"></div>
       </div>
-
-      <div class="sc-card" data-ans="Deployment">
-        <h4>Situation D: Cloud Hosting Blueprint</h4>
-        <p>DevOps needs to see which physical servers host the Web App, MySQL Database, and Student Mobile Client over HTTPS.</p>
-        <div class="sc-select">
-          <button type="button" class="sc-btn" onclick="checkScenario(this,'Activity')">Activity Diagram</button>
-          <button type="button" class="sc-btn" onclick="checkScenario(this,'Sequence')">Sequence Diagram</button>
-          <button type="button" class="sc-btn" onclick="checkScenario(this,'Deployment')">Deployment Diagram</button>
-        </div>
+      <div class="sc-card" data-ans="Document" data-hint="Think: keeping a record for people who join later.">
+        <h4>Situation D: Next Year&rsquo;s Batch</h4>
+        <p>Next semester&rsquo;s juniors must maintain the shop. They need to know <strong>what was built and why</strong> without asking the original team.</p>
+        <div class="sc-select"><button type="button" class="sc-btn" onclick="checkScenario(this,'Document')">Document</button><button type="button" class="sc-btn" onclick="checkScenario(this,'Visualise')">Visualise</button><button type="button" class="sc-btn" onclick="checkScenario(this,'Construct')">Construct</button></div>
         <div class="sc-msg"></div>
       </div>
     </div>
   </div>
-
-  <div class="step" style="--c:#dc2626">
-    <span class="no">L3 · DIAGRAM-TO-CODE APPLICATION</span>
-    <h3>Translating a Smart Campus Class Diagram Directly into C++</h3>
-    <p>Apply UML class notation (<code>-</code> private, <code>+</code> public, <code>#</code> protected) to construct clean C++ encapsulation for our Campus Shop:</p>
-    <div class="rel"><b>Student</b><i>owns ➜</i><b>Cart</b><i>contains ➜</i><b>Product</b></div>
-    <div class="two">
-      <div>
-        <div class="uml">
-          <div class="t">Product</div>
-          <div>- productID : int<br>- price : float<br>- inStock : bool</div>
-          <div>+ displayDetails() : void<br>+ applyDiscount(pct : float) : float</div>
-        </div>
-        <p style="font-size:.84rem;color:var(--mute)">Notice how UML reads <code>name : type</code>, whereas C++ writes <code>type name</code>.</p>
+  <div class="step" style="--c:var(--b3)">
+    <span class="no">L3 · LAB 2 · STRUCTURAL OR BEHAVIOURAL?</span>
+    <h3>Choose the View: What Exists or What Happens?</h3>
+    <p>Recall the two families: <b>Structural</b> (what exists, like an X-ray photo) and <b>Behavioural</b> (what happens over time, like a video). Which view does each situation need?</p>
+    <div class="scenario-grid">
+      <div class="sc-card" data-ans="Structural" data-hint="Ask: is it about what exists, or what happens over time?">
+        <h4>Situation E: Inventory of Things</h4>
+        <p>Before coding, the team lists everything the Campus Shop must know about (Student, Cart, Product, Order, Payment) and how they are linked.</p>
+        <div class="sc-select"><button type="button" class="sc-btn" onclick="checkScenario(this,'Structural')">Structural (what exists)</button><button type="button" class="sc-btn" onclick="checkScenario(this,'Behavioural')">Behavioural (what happens)</button></div>
+        <div class="sc-msg"></div>
       </div>
-      <div class="term">
-        <div class="tb"><i></i><i></i><i></i><span>Product.hpp (Forward-Engineered C++)</span></div>
-        <pre>class Product {
-private:
-    int   productID;
-    float price;
-    bool  inStock;
-public:
-    void  displayDetails();
-    float applyDiscount(float pct);
-};</pre>
+      <div class="sc-card" data-ans="Behavioural" data-hint="Ask: is the time order the point?">
+        <h4>Situation F: The Checkout Conversation</h4>
+        <p>You need the exact order in which Student, Cart, Order and Payment exchange messages when a student clicks <strong>Checkout</strong>.</p>
+        <div class="sc-select"><button type="button" class="sc-btn" onclick="checkScenario(this,'Structural')">Structural (what exists)</button><button type="button" class="sc-btn" onclick="checkScenario(this,'Behavioural')">Behavioural (what happens)</button></div>
+        <div class="sc-msg"></div>
+      </div>
+      <div class="sc-card" data-ans="Structural" data-hint="Ask: are we listing the machines that exist?">
+        <h4>Situation G: Hosting Setup</h4>
+        <p>DevOps wants to know which physical servers hold the web app, the database and the student&rsquo;s phone app.</p>
+        <div class="sc-select"><button type="button" class="sc-btn" onclick="checkScenario(this,'Structural')">Structural (what exists)</button><button type="button" class="sc-btn" onclick="checkScenario(this,'Behavioural')">Behavioural (what happens)</button></div>
+        <div class="sc-msg"></div>
+      </div>
+      <div class="sc-card" data-ans="Behavioural" data-hint="Ask: does something change as time passes?">
+        <h4>Situation H: The Order&rsquo;s Journey</h4>
+        <p>An order moves from <em>Placed</em> to <em>Paid</em> to <em>Shipped</em> to <em>Delivered</em>, depending on events over time.</p>
+        <div class="sc-select"><button type="button" class="sc-btn" onclick="checkScenario(this,'Structural')">Structural (what exists)</button><button type="button" class="sc-btn" onclick="checkScenario(this,'Behavioural')">Behavioural (what happens)</button></div>
+        <div class="sc-msg"></div>
       </div>
     </div>
   </div>
+  <div class="step" style="--c:var(--b3)">
+    <span class="no">L3 · LAB 3 · WHICH DIRECTION?</span>
+    <h3>Forward, Reverse or Round-Trip Engineering?</h3>
+    <p>Recall how UML and code connect. Pick the direction each situation needs.</p>
+    <div class="scenario-grid">
+      <div class="sc-card" data-ans="Forward" data-hint="Direction: design to code.">
+        <h4>Situation I: Approved Blueprint</h4>
+        <p>The approved design must become the <strong>starting C++ code</strong> that the team will extend.</p>
+        <div class="sc-select"><button type="button" class="sc-btn" onclick="checkScenario(this,'Forward')">Forward</button><button type="button" class="sc-btn" onclick="checkScenario(this,'Reverse')">Reverse</button><button type="button" class="sc-btn" onclick="checkScenario(this,'Round-trip')">Round-trip</button></div>
+        <div class="sc-msg"></div>
+      </div>
+      <div class="sc-card" data-ans="Reverse" data-hint="Direction: code to design.">
+        <h4>Situation J: Mystery Codebase</h4>
+        <p>A senior batch left <strong>undocumented C++ files</strong>. You need a picture of how they are organised.</p>
+        <div class="sc-select"><button type="button" class="sc-btn" onclick="checkScenario(this,'Forward')">Forward</button><button type="button" class="sc-btn" onclick="checkScenario(this,'Reverse')">Reverse</button><button type="button" class="sc-btn" onclick="checkScenario(this,'Round-trip')">Round-trip</button></div>
+        <div class="sc-msg"></div>
+      </div>
+      <div class="sc-card" data-ans="Round-trip" data-hint="Direction: both ways, continuously.">
+        <h4>Situation K: Living Project</h4>
+        <p>Requirements change every week. You must keep the <strong>diagrams and the code matching</strong> as both change.</p>
+        <div class="sc-select"><button type="button" class="sc-btn" onclick="checkScenario(this,'Forward')">Forward</button><button type="button" class="sc-btn" onclick="checkScenario(this,'Reverse')">Reverse</button><button type="button" class="sc-btn" onclick="checkScenario(this,'Round-trip')">Round-trip</button></div>
+        <div class="sc-msg"></div>
+      </div>
+    </div>
+  </div>
+  <div class="note" style="--c:#dc2626">👀 <b>Sneak peek (not assessed):</b> in Topics 7 and 8 you will learn to read the boxes of a class diagram, and in Unit 2 you will write them as C++ classes. For now, remember only the idea: <b>a design box later becomes code</b>.</div>
 
   <!-- =========================================================
        LEVEL 4: ANALYZE
@@ -532,63 +541,48 @@ public:
   <div class="bloom-band" id="bloom-l4" style="--bc:var(--b4);--bbg:var(--b4-bg);--bbd:var(--b4-bd)">
     <div class="bloom-band-left">
       <span class="bloom-badge">BLOOM L4 · ANALYZE</span>
-      <h2>Cost-of-Change Forensics &amp; Cross-Diagram Traceability</h2>
+      <h2>Cost-of-Change &amp; Diagnosing What Went Wrong</h2>
     </div>
-    <span class="bloom-verbs">Verbs: Analyze · Differentiate · Trace · Diagnose</span>
+    <span class="bloom-verbs">Verbs: Analyze · Differentiate · Diagnose · Compare</span>
   </div>
-  <p class="lead">At Level 4, we break down <em>why</em> skipping UML multiplies cost across software phases and learn to spot hidden flaws across diagrams.</p>
-
+  <p class="lead">At Level 4, we break down <em>why</em> skipping modelling makes mistakes costlier, and diagnose real problems using the four purposes of UML.</p>
   <div class="cost-chart">
-    <h4>📉 Defect Cost Escalation Analysis: Why Catching Design Bugs in UML Saves 10x–100x</h4>
-    <p style="margin:0 0 14px;font-size:.85rem;color:#CBD5E1;">Suppose we forget that a Campus Order can split payments across Wallet + UPI. Compare the engineering effort to fix that mistake at each stage:</p>
+    <h4>📉 Why Catching Design Mistakes Early Is Cheaper</h4>
+    <p style="margin:0 0 14px;font-size:.85rem;color:#CBD5E1;">Suppose we forget that a Campus Order can be paid partly by Wallet and partly by UPI. The effort to fix that mistake grows the later we find it. (Exact multiples differ from project to project. The pattern is what matters.)</p>
     <div class="cost-row">
-      <span>1. UML Design Phase</span>
+      <span>1. At the design stage (on paper)</span>
       <div class="cost-track"><div class="cost-fill" style="width:8%;background:#34D399"></div></div>
-      <span style="color:#34D399;font-weight:700">1&times; Cost</span>
+      <span style="color:#34D399;font-weight:700">Low effort</span>
     </div>
     <div class="cost-row">
-      <span>2. C++ Coding Phase</span>
-      <div class="cost-track"><div class="cost-fill" style="width:26%;background:#38BDF8"></div></div>
-      <span style="color:#38BDF8;font-weight:700">~6&times; Cost</span>
+      <span>2. While coding</span>
+      <div class="cost-track"><div class="cost-fill" style="width:30%;background:#38BDF8"></div></div>
+      <span style="color:#38BDF8;font-weight:700">Higher</span>
     </div>
     <div class="cost-row">
-      <span>3. Integration Testing</span>
-      <div class="cost-track"><div class="cost-fill" style="width:52%;background:#FBBF24"></div></div>
-      <span style="color:#FBBF24;font-weight:700">~15&times; Cost</span>
+      <span>3. During testing</span>
+      <div class="cost-track"><div class="cost-fill" style="width:55%;background:#FBBF24"></div></div>
+      <span style="color:#FBBF24;font-weight:700">High</span>
     </div>
     <div class="cost-row">
-      <span>4. Live Production</span>
+      <span>4. After the system is live</span>
       <div class="cost-track"><div class="cost-fill" style="width:96%;background:#FB7185"></div></div>
-      <span style="color:#FB7185;font-weight:700">~100&times; Cost</span>
+      <span style="color:#FB7185;font-weight:700">Very high</span>
     </div>
   </div>
 
   <table class="forensic-table">
     <thead>
-      <tr>
-        <th>Diagnostic Signal / Design Smell</th>
-        <th>Root Cause Across UML Views</th>
-        <th>Required Engineering Fix</th>
-      </tr>
+      <tr><th>What went wrong (symptom)</th><th>Which purpose of UML was missing?</th><th>How modelling first would help</th></tr>
     </thead>
     <tbody>
-      <tr>
-        <td><strong>Sequence diagram calls <code>order.refund()</code>, but <code>Order</code> class lacks it.</strong></td>
-        <td>Broken traceability between <em>Behavioural</em> (Sequence) and <em>Structural</em> (Class) diagrams.</td>
-        <td>Add <code>+ refund() : bool</code> to <code>Order</code> in the Class diagram so C++ compiles cleanly.</td>
-      </tr>
-      <tr>
-        <td><strong>Use Case diagram shows step-by-step SQL query logic inside ovals.</strong></td>
-        <td>Confusing <em>What</em> the user wants (Use Case) with <em>How</em> the internals compute (Sequence/Activity).</td>
-        <td>Keep Use Case ovals goal-level (<em>Place Order</em>); move logic to Activity/Sequence diagrams.</td>
-      </tr>
-      <tr>
-        <td><strong>UI, Payment, and DB SQL are stuffed inside a single <code>CampusShop</code> god-class.</strong></td>
-        <td>Zero separation of concerns—missing Component decomposition &amp; modularity.</td>
-        <td>Split into <code>UI</code>, <code>OrderService</code>, and <code>PaymentGateway</code> components before coding.</td>
-      </tr>
+      <tr><td><strong>Two teammates built Cart and Payment expecting different types for the order total.</strong></td><td><b>Specify</b>: there was no precise, shared description.</td><td>Agree and write down what each part must provide <em>before</em> coding.</td></tr>
+      <tr><td><strong>The Dean rejects the finished shop: &ldquo;This is not what I asked for.&rdquo;</strong></td><td><b>Visualise</b>: the client never saw the plan early.</td><td>Show a simple picture of the users and their goals at the start, and correct it cheaply.</td></tr>
+      <tr><td><strong>A new teammate needs two weeks to understand the code.</strong></td><td><b>Document</b>: the design decisions were never recorded.</td><td>Keep a short, up-to-date model as the project&rsquo;s memory.</td></tr>
+      <tr><td><strong>Adding a coupon feature breaks checkout and nobody saw the link.</strong></td><td><b>Visualise &amp; Specify</b>: the connections between parts were never made visible.</td><td>Draw what exists and how it connects before changing it.</td></tr>
     </tbody>
   </table>
+  <p style="font-size:.86rem;color:var(--mute)">Later (Topic 16) you will learn how to keep different diagrams consistent with each other. For now, notice the pattern: <b>each problem maps back to a purpose of UML</b>.</p>
 
   <!-- =========================================================
        LEVEL 5: EVALUATE
@@ -615,20 +609,20 @@ public:
     <div class="eval-col" style="--ec:#059669">
       <h4>Approach B: Just-Enough Agile UML</h4>
       <ul>
-        <li>Sketch core Use Case, Class &amp; Sequence diagrams in 1–2 sprints.</li>
+        <li>Sketch a few diagrams on day 1 that answer the riskiest questions: who uses it, what things exist, how the risky step behaves.</li>
         <li>Focus only on risky modules and team interfaces.</li>
         <li>Refine diagrams iteratively alongside working C++ code.</li>
       </ul>
-      <span class="verdict-pill">Verdict: Best for 90% of apps ✅</span>
+      <span class="verdict-pill">Verdict: A sensible default for most student and small-team projects ✅</span>
     </div>
     <div class="eval-col" style="--ec:#7C3AED">
-      <h4>Approach C: Heavyweight BDUF (All 14 Views)</h4>
+      <h4>Approach C: Heavy Modelling (All 14 Views, Big Design Up Front)</h4>
       <ul>
         <li>Every class, method, and state exhaustively modeled before coding.</li>
         <li>Slow to adapt if client requirements change mid-semester.</li>
-        <li>Mandatory for safety-critical or regulated systems.</li>
+        <li>Often expected in safety-critical or regulated systems.</li>
       </ul>
-      <span class="verdict-pill">Verdict: Ideal for ATM / Avionics / Medical</span>
+      <span class="verdict-pill">Verdict: Worth it when failure is dangerous (aviation, medical)</span>
     </div>
   </div>
 
@@ -639,9 +633,9 @@ public:
     <details class="bloom-reveal" style="--rc:var(--b5)">
       <summary>Compare with Senior Architect Evaluation Rubric</summary>
       <div class="rev-body">
-        <p><strong>Critique of Developer A:</strong> Skipping UML entirely on a multi-person payment system invites mismatched interfaces (e.g., Cart and Payment expecting different total types), leading to expensive Week-3 merge bugs.</p>
-        <p><strong>Critique of Developer B:</strong> Drawing all 14 diagrams (including Timing, Profile, and Composite Structure) consumes 50% of a 4-week schedule with unnecessary paperwork.</p>
-        <p><strong>Optimal Decision (Justify):</strong> Use <strong>3–4 high-ROI diagrams on Day 1–2</strong>—(1) <em>Use Case</em> to lock scope with stakeholders, (2) <em>Class Diagram</em> to agree on C++ headers across teammates, (3) <em>Sequence Diagram</em> for the risky UPI payment handshake, and (4) <em>State Chart</em> for Order status—then start coding in parallel.</p>
+        <p><strong>Critique of Developer A:</strong> Skipping modelling on a multi-person payment system invites mismatched assumptions (for example, Cart and Payment expecting different totals), and the mismatch appears late as expensive merge bugs.</p>
+        <p><strong>Critique of Developer B:</strong> Drawing all 14 diagrams, including rarely used ones, would eat a large share of a 4-week schedule and delay feedback. Perfect sign-off is also unrealistic when requirements may change.</p>
+        <p><strong>Optimal decision (justify):</strong> Model <em>just enough</em> on Day 1&ndash;2 to answer the team&rsquo;s riskiest questions: (1) <b>who uses the shop and what they can do</b>, to fix the scope with stakeholders; (2) <b>what the main things are and how they connect</b>, so teammates agree on the parts; (3) <b>how the risky UPI payment step behaves over time</b>. Then start coding in parallel and update the models as you learn. You will study the diagrams that answer these questions in Topics 3&ndash;13.</p>
       </div>
     </details>
   </div>
@@ -652,62 +646,43 @@ public:
   <div class="bloom-band" id="bloom-l6" style="--bc:var(--b6);--bbg:var(--b6-bg);--bbd:var(--b6-bd)">
     <div class="bloom-band-left">
       <span class="bloom-badge">BLOOM L6 · CREATE</span>
-      <h2>Architect Studio: Synthesize a UML Blueprint from Scratch</h2>
+      <h2>Modelling Plan Studio: Plan Your Blueprint Before You Build</h2>
     </div>
-    <span class="bloom-verbs">Verbs: Design · Synthesize · Formulate · Construct</span>
+    <span class="bloom-verbs">Verbs: Plan · Design · Formulate · Justify</span>
   </div>
-  <p class="lead">The highest mastery level: given an unseen Smart Campus problem statement, synthesize your own multi-view UML plan and C++ skeleton.</p>
-
+  <p class="lead">The highest level: given an unseen campus problem, create your own modelling plan using only this topic&rsquo;s ideas: purposes, the two views and the building blocks.</p>
   <div class="create-studio">
     <h3>🎨 Design Challenge: Smart Campus Library Late-Fine &amp; Book Kiosk</h3>
     <div class="studio-prompt">
-      <strong>Problem Statement:</strong> The university library wants a self-service kiosk where <strong>Students</strong> can scan their ID, borrow or return books, pay overdue fines via an external <strong>Campus Payment Gateway</strong>, and receive printed receipts, while <strong>Librarians</strong> manage catalog inventory. Books transition between <em>Available, Borrowed, Reserved,</em> and <em>Overdue</em>.
+      <strong>Problem Statement:</strong> The university library wants a self-service kiosk where <strong>Students</strong> can scan their ID, borrow or return books, pay overdue fines through an external <strong>Campus Payment Gateway</strong>, and receive printed receipts, while <strong>Librarians</strong> manage the catalogue. A book can be <em>Available, Borrowed, Reserved</em> or <em>Overdue</em>.
     </div>
 
     <div class="studio-tasks">
       <div class="st-box">
-        <label for="st1">1. Select &amp; Justify 3 UML Diagrams</label>
-        <textarea id="st1" placeholder="Which 3 diagrams from UML would you create first, and why each fits this problem?"></textarea>
+        <label for="st1">1. Things &amp; Happenings</label>
+        <textarea id="st1" placeholder="Things (nouns) I notice: ...  |  Happenings (verbs) I notice: ..."></textarea>
       </div>
       <div class="st-box">
-        <label for="st2">2. List External Actors &amp; 4 Core Use Cases</label>
-        <textarea id="st2" placeholder="Actors: ... | Use Cases (Verb + Noun): ..."></textarea>
+        <label for="st2">2. Which purposes matter most?</label>
+        <textarea id="st2" placeholder="Pick from Specify / Visualise / Construct / Document and give a reason for each one you choose."></textarea>
       </div>
       <div class="st-box">
-        <label for="st3">3. Design Book Class (- private / + public)</label>
-        <textarea id="st3" placeholder="Attributes &amp; Operations for Book or Loan..."></textarea>
+        <label for="st3">3. Two views, two questions</label>
+        <textarea id="st3" placeholder="Structural view should answer: ...  |  Behavioural view should answer: ..."></textarea>
       </div>
       <div class="st-box">
-        <label for="st4">4. Draft C++ Header Skeleton</label>
-        <textarea id="st4" placeholder="class Book { private: ... public: ... };"></textarea>
+        <label for="st4">4. A 3-line modelling plan</label>
+        <textarea id="st4" placeholder="Draw first: ...  |  Postpone: ...  |  Reviewed by: ..."></textarea>
       </div>
     </div>
 
     <details class="bloom-reveal" style="--rc:var(--b6)">
-      <summary>Reveal Model Architect Solution &amp; Self-Check Rubric (Session-Only)</summary>
+      <summary>Reveal Model Solution &amp; Self-Check Rubric (Session-Only)</summary>
       <div class="rev-body">
-        <p><strong>1. Recommended 3 Diagrams + Justification:</strong></p>
-        <ul>
-          <li><b>Use Case Diagram:</b> Captures boundaries between <code>Student</code>, <code>Librarian</code>, and external <code>PaymentGateway</code> before UI work.</li>
-          <li><b>Class Diagram:</b> Defines static C++ blueprint for <code>Book</code>, <code>Member</code>, <code>Loan</code>, and <code>FinePayment</code>.</li>
-          <li><b>State Chart Diagram:</b> Prevents invalid transitions (e.g., borrowing an already <em>Reserved</em> book).</li>
-        </ul>
-        <p><strong>2. Actors &amp; Use Cases:</strong> Actors = <code>Student</code>, <code>Librarian</code>, <code>Campus Payment Gateway</code>. Use Cases = <em>Borrow Book</em>, <em>Return Book</em>, <em>Pay Overdue Fine</em> (extended from Return Book), <em>Update Book Catalog</em>.</p>
-        <div class="term" style="margin-top:8px">
-          <div class="tb"><i></i><i></i><i></i><span>Book.hpp — Synthesized C++ Blueprint</span></div>
-          <pre>enum class BookStatus { Available, Borrowed, Reserved, Overdue };
-
-class Book {
-private:
-    int isbn;
-    std::string title;
-    BookStatus status;
-public:
-    bool checkAvailability();
-    void updateStatus(BookStatus nextState);
-    float calculateFine(int lateDays);
-};</pre>
-        </div>
+        <p><strong>1. Things &amp; happenings:</strong> Things: Student, Librarian, Book, Loan, Fine, Receipt, Kiosk, Payment Gateway. Happenings: scan ID, borrow, return, pay fine, print receipt, update the catalogue, a book&rsquo;s status changing.</p>
+        <p><strong>2. Purposes:</strong> <b>Visualise</b> so librarians and students can confirm the flow early; <b>Specify</b> because the payment gateway interface must be exact; <b>Document</b> so library staff can maintain the kiosk later. <b>Construct</b> comes after the design is agreed.</p>
+        <p><strong>3. Two views:</strong> Structural: <em>which things exist and how are they connected (Book, Member, Loan, Fine)?</em> Behavioural: <em>what happens when a book is returned late (fine, payment, receipt) and how does a book&rsquo;s status change?</em></p>
+        <p><strong>4. Plan:</strong> Day 1: sketch who uses the kiosk and what they can do, and confirm with the librarian. Day 2: sketch the main things and their links, then the risky late-fine payment flow. Postpone the detailed hardware layout until the pilot. Review with the librarian and one teammate. <em>(The diagrams that answer these questions are taught in Topics 3&ndash;15.)</em></p>
       </div>
     </details>
   </div>
@@ -749,10 +724,10 @@ public:
     <ul>
       <li><b>L1 Remember:</b> UML (Booch, Jacobson, Rumbaugh; OMG 1997) is a standard visual language used to <em>specify, visualise, construct, and document</em> software.</li>
       <li><b>L2 Understand:</b> UML is an architectural blueprint—separating <em>structural (static)</em> views from <em>behavioural (dynamic)</em> views.</li>
-      <li><b>L3 Apply:</b> Pick the diagram matching the question (Who &rarr; Use Case, Order of calls &rarr; Sequence, States &rarr; State Chart) and map <code>-</code>/<code>+</code> cleanly to C++.</li>
-      <li><b>L4 Analyze:</b> Fixing an error in UML costs roughly 1&times; compared to 100&times; in live production; diagrams must remain cross-consistent.</li>
-      <li><b>L5 Evaluate:</b> Avoid both zero-UML chaos and wasteful 14-diagram bureaucracy—choose <em>just-enough</em> high-ROI models for your timeline and risk.</li>
-      <li><b>L6 Create:</b> Always move methodically from requirements &rarr; actors/use cases &rarr; class structure &rarr; clean OOP code.</li>
+      <li><b>L3 Apply:</b> Decide which <em>purpose</em> (specify, visualise, construct, document), which <em>view</em> (structural or behavioural) and which <em>engineering direction</em> (forward, reverse, round-trip) fits a situation.</li>
+      <li><b>L4 Analyze:</b> The later a design mistake is found, the costlier it is to fix. Diagnose problems by asking which purpose of UML was missing.</li>
+      <li><b>L5 Evaluate:</b> Avoid both zero-modelling chaos and heavy over-modelling. Choose just enough modelling for your timeline and risk.</li>
+      <li><b>L6 Create:</b> Plan before you build: list the things and happenings, choose the purposes and views, and write a short modelling plan.</li>
     </ul>
   </section>
 
@@ -776,17 +751,23 @@ function clearStudio() {
   });
 }
 
-// L3 Interactive Scenario Mapper
+// L3 Interactive Scenario Labs (purpose, view, direction)
 var scExplanations = {
-  'Use Case': 'Correct! Use Case diagrams focus on external actors (Student, Admin, Payment Gateway) and what goals they achieve with the system.',
-  'Sequence': 'Correct! Sequence diagrams trace exact chronological message calls across participating objects over time.',
-  'State Chart': 'Correct! A State Chart models one object’s lifecycle states (Placed -> Paid -> Shipped) and valid event transitions.',
-  'Deployment': 'Correct! Deployment diagrams map software artifacts onto physical or cloud hardware nodes and communication links.'
+  'Visualise': 'Correct! Visualising turns dense text into a picture that non-programmers can grasp quickly.',
+  'Specify': 'Correct! Specifying describes the system precisely so everyone builds to the same agreement.',
+  'Construct': 'Correct! Constructing uses the model as the starting point for code (forward engineering).',
+  'Document': 'Correct! Documenting preserves what was built and why for people who join later.',
+  'Structural': 'Correct! Structural (static) views show what exists, like an X-ray photo, whatever the time.',
+  'Behavioural': 'Correct! Behavioural (dynamic) views show what happens over time, like a video.',
+  'Forward': 'Correct! Forward engineering goes from design (UML) to code.',
+  'Reverse': 'Correct! Reverse engineering goes from existing code back to a UML picture.',
+  'Round-trip': 'Correct! Round-trip engineering keeps design and code in sync in both directions.'
 };
 
 function checkScenario(btn, chosen) {
   var card = btn.closest('.sc-card');
   var ans = card.getAttribute('data-ans');
+  var hint = card.getAttribute('data-hint') || 'Re-read the situation and try again.';
   var btns = card.querySelectorAll('.sc-btn');
   btns.forEach(function(b) { b.classList.remove('ok', 'no'); });
   var msg = card.querySelector('.sc-msg');
@@ -795,7 +776,7 @@ function checkScenario(btn, chosen) {
     msg.textContent = '✅ ' + scExplanations[ans];
   } else {
     btn.classList.add('no');
-    msg.textContent = '❌ Not quite—think about whether this question asks about actors, timeline, states, or hardware. Expected: ' + ans + ' Diagram.';
+    msg.textContent = '❌ Not quite. ' + hint;
   }
   msg.classList.add('show');
 }
@@ -836,16 +817,11 @@ var QB = [
     exp: 'Forward engineering moves from high-level UML abstractions toward executable C++/Java code.'
   },
   {
-    id: 5, lvl: 'L3', color: 'var(--b3)', fmt: 'MCQ · Code Mapping', type: 'mcq',
-    q: 'A UML class box for Student contains the line "- gpa : float". Which C++ declaration applies this specification faithfully?',
-    opts: [
-      'public: float gpa;',
-      'private: float gpa;',
-      'protected: int gpa;',
-      'private: gpa float;'
-    ],
-    ans: 1,
-    exp: 'In UML, "-" specifies private visibility and "name : type" reverses to "type name;" in C++.'
+    id: 5, lvl: 'L3', color: 'var(--b3)', fmt: 'MCQ · Scenario Application', type: 'mcq',
+    q: 'The Dean cannot read ten pages of requirements, so the team draws one simple picture of what the Campus Shop will do and shows it to her. Which purpose of UML is this?',
+    opts: ['Visualise', 'Construct', 'Document', 'Compile'],
+    ans: 0,
+    exp: 'Visualising turns dense text into a picture that non-programmers can understand quickly.'
   },
   {
     id: 6, lvl: 'L3', color: 'var(--b3)', fmt: 'MCQ · Scenario Application', type: 'mcq',
@@ -872,37 +848,37 @@ var QB = [
     exp: 'Early UML modifications require only redrawn relationships, whereas late defects multiply engineering, QA, and downtime costs.'
   },
   {
-    id: 8, lvl: 'L4', color: 'var(--b4)', fmt: 'Multi-Select · Audit Analysis', type: 'multi',
-    q: 'While reviewing a junior team’s Campus Shop UML package, which items reveal real architectural INCONSISTENCIES? (Select all that apply)',
+    id: 8, lvl: 'L4', color: 'var(--b4)', fmt: 'Multi-Select · Diagnose the Problem', type: 'multi',
+    q: 'A team skipped modelling and went straight to coding. Which problems are realistic consequences? (Select all that apply)',
     opts: [
-      'Sequence diagram invokes Cart.clearItems(), which is absent from the Cart Class box',
-      'Student and Admin are kept outside the Use Case system boundary',
-      'State Chart allows an Order to transition from Cancelled back to Paid without payment retry',
-      'Class diagram separates Product and Order into distinct classes'
+      'Teammates build parts that do not fit together',
+      'The client sees the mismatch only after the system is built',
+      'New members take longer to understand the system',
+      'The compiler automatically repairs design mistakes'
     ],
-    ans: [0, 2],
-    exp: 'Missing methods across Sequence/Class views and illegal Cancelled -> Paid transitions break model consistency; actors belong outside boundaries and Product/Order should be separate.'
+    ans: [0, 1, 2],
+    exp: 'Without a shared model, assumptions differ, requirements are checked late and nothing explains the design. A compiler cannot fix design mistakes.'
   },
   {
     id: 9, lvl: 'L5', color: 'var(--b5)', fmt: 'MCQ · Design Evaluation', type: 'mcq',
-    q: 'A startup has 10 days to ship a campus event registration MVP with 2 developers. Which UML strategy offers the best engineering trade-off?',
+    q: 'A startup has 10 days to ship a campus event registration MVP with 2 developers. Which modelling strategy offers the best trade-off?',
     opts: [
-      'Draft all 14 UML 2.x diagrams cleanly before opening an IDE',
-      'Skip every diagram and code blindly into a single main.cpp file',
-      'Sketch a focused Use Case + Core Class Diagram + Payment Sequence Diagram on day 1, then iterate',
-      'Only draw a Deployment diagram and ignore class responsibilities'
+      'Draw all 14 UML 2.x diagrams before opening an IDE',
+      'Skip every diagram and code everything into one main.cpp file',
+      'Sketch a few focused diagrams on day 1 (who uses it, what things exist, how the risky payment step behaves), then iterate while coding',
+      'Draw only the hardware layout and ignore everything else'
     ],
     ans: 2,
-    exp: 'Just-enough Agile UML targets high-risk agreements (scope, classes, payment calls) without slowing a tight 10-day sprint.'
+    exp: 'Just-enough modelling targets the riskiest questions without slowing a tight sprint.'
   },
   {
     id: 10, lvl: 'L6', color: 'var(--b6)', fmt: 'Create / Open Design Rubric', type: 'open',
-    q: 'Design Prompt: Draft the minimal UML strategy for an automated Campus Attendance & Biometric Alert System (Students scan fingerprint -> Server marks attendance -> SMS sent if absent 3 days).',
+    q: 'Design Prompt: Write a short modelling plan for an automated Campus Attendance & Biometric Alert System (students scan a fingerprint, the server marks attendance, and an SMS is sent if a student is absent 3 days in a row).',
     rubric: [
-      'Actors identified outside boundary: Student, Faculty, Biometric Scanner Hardware, External SMS Gateway.',
-      'Diagram selection justified: Use Case (scope), Class (Student/AttendanceLog/Notifier), Sequence (scan -> verify -> conditional SMS).',
-      'Includes conditional/alt behavior in Sequence or decision diamond in Activity for the "absent >= 3 days" rule.',
-      'Encapsulates private fields (- studentId, - attendancePct) with public C++-ready methods (+ markPresent(), + checkThreshold()).'
+      'Lists the things (Student, Faculty, Scanner, Attendance record, SMS gateway) and the happenings (scan, verify, mark, count absences, send SMS).',
+      'Names the purposes that matter most (for example Visualise for faculty review, Specify for the SMS interface) with a reason.',
+      'Explains that both a structural view (what exists) and a behavioural view (what happens) are needed, with one question each must answer.',
+      'Gives a short plan: what to draw first, what to postpone and who reviews it.'
     ]
   }
 ];
