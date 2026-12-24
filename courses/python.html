@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Programming — 4W’s &amp; 1H, Placements &amp; Roadmap — Dr. Premanand S.</title>
+<meta name="description" content="Python Programming for Games, Backend APIs, Data Science & AI: 4W’s and 1H, placement spotlight, real-time uses, and a 21-unit / 105-topic interactive roadmap.">
+<meta name="author" content="Dr. Premanand S.">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Python Programming — Interactive Learning — Dr. Premanand S.">
+<meta property="og:description" content="Master Python from first line to Games, Backend APIs, NumPy, Pandas, Plotly & AI.">
+<meta property="og:image" content="https://anandprems.github.io/premanand.jpeg">
+
+<link rel="icon" href="../premanand.jpeg" type="image/jpeg">
+<meta name="theme-color" content="#1F6459">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #141f24;
+  --paper: #EEF2F1;
+  --paper-alt: #E3E9E7;
+  --paper-card: #FFFFFF;
+  --line: #C6D1CD;
+  --line-light: rgba(198, 209, 205, 0.55);
+  --signal: #2E8C7F;
+  --signal-dark: #1F6459;
+  --signal-light: rgba(46, 140, 127, 0.1);
+  --muted: #5B6B68;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Source Serif 4", "Georgia", serif;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+a { color: var(--signal-dark); text-decoration: none; transition: color .2s ease; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+/* Header & Navigation */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(238, 242, 241, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+nav.wrap { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); flex-shrink: 0; }
+.brand:hover { text-decoration: none; }
+.brand-avatar { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; border: 2px solid var(--signal); display: block; flex-shrink: 0; }
+.brand-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.brand .name { font-family: "Source Serif 4", serif; font-weight: 700; font-size: 1.05rem; }
+.degree-chip { font-size: .68rem; font-weight: 700; color: #fff; background: var(--signal-dark); padding: 2px 7px; border-radius: 12px; letter-spacing: .03em; }
+nav ul { list-style: none; display: flex; align-items: center; gap: 14px; margin: 0; padding: 0; font-size: .88rem; font-weight: 500; flex-wrap: wrap; }
+nav a { color: var(--ink); padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
+nav a:hover { color: var(--signal-dark); background: rgba(46, 140, 127, 0.08); text-decoration: none; }
+
+/* Breadcrumb & Journey Bar */
+.breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.84rem; font-weight: 600; color: var(--muted); margin: 22px 0 10px; }
+.breadcrumb span.sep { color: var(--line); }
+
+.jb { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 18px; font-size: .78rem; font-weight: 700; }
+.jb a, .jb span, .jb b { padding: 5px 12px; border-radius: 99px; border: 1.5px solid var(--line); color: var(--muted); text-decoration: none; }
+.jb a:hover { border-color: var(--signal); color: var(--signal-dark); }
+.jb b { background: #f59e0b; border-color: #f59e0b; color: #1b1464; }
+.jb i { font-style: normal; color: var(--muted); }
+
+/* Hero Subject Banner (Python Blue-Gold-Emerald) */
+.subject-hero-banner {
+  background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 52%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: 18px;
+  padding: 36px 34px;
+  margin-bottom: 34px;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+.subject-hero-banner::after {
+  content: "def ai():";
+  position: absolute;
+  right: 26px;
+  bottom: 12px;
+  font-family: "Fira Code", monospace;
+  font-size: 3.3rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.hero-badges-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.code-chip { font-family: "Fira Code", monospace; font-size: 0.8rem; font-weight: 700; background: rgba(251, 191, 36, 0.16); color: #FDE68A; border: 1px solid rgba(251, 191, 36, 0.4); padding: 4px 12px; border-radius: 6px; }
+.planned-chip { font-size: 0.76rem; font-weight: 700; background: rgba(52, 211, 153, 0.16); color: #6EE7B7; border: 1px solid rgba(110, 231, 183, 0.35); padding: 4px 12px; border-radius: 20px; }
+
+.subject-hero-banner h1 { color: #ffffff; font-size: 2.35rem; margin: 0 0 12px; letter-spacing: -0.02em; }
+.subject-hero-banner p.hook { color: #CBD5E1; font-size: 1.08rem; font-family: "Source Serif 4", Georgia, serif; font-style: italic; margin: 0 0 22px; max-width: 720px; }
+
+.hero-quick-jump { display: flex; flex-wrap: wrap; gap: 10px; }
+.jump-pill { background: rgba(255, 255, 255, 0.1); color: #F8FAFC; border: 1px solid rgba(255, 255, 255, 0.2); padding: 6px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; transition: all .2s ease; }
+.jump-pill:hover { background: #ffffff; color: #0F172A; text-decoration: none; }
+
+/* Section Headers */
+.section-title-block { margin: 44px 0 20px; border-bottom: 2px solid var(--signal-light); padding-bottom: 10px; scroll-margin-top: 84px; }
+.section-title-block .kicker { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--signal-dark); display: block; margin-bottom: 4px; }
+.section-title-block h2 { margin: 0; font-size: 1.7rem; color: var(--ink); }
+
+/* 4W's & 1H Grid */
+.wh-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 24px; }
+@media (max-width: 720px) { .wh-grid { grid-template-columns: 1fr; } }
+
+.wh-card { background: #ffffff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; box-shadow: 0 6px 20px rgba(20, 31, 36, 0.04); transition: transform .2s ease, box-shadow .2s ease; }
+.wh-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(20, 31, 36, 0.08); }
+.wh-card.what  { border-top: 4px solid #2563EB; background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 36%); }
+.wh-card.why   { border-top: 4px solid #059669; background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 36%); }
+.wh-card.where { border-top: 4px solid #7C3AED; background: linear-gradient(180deg, #F5F3FF 0%, #FFFFFF 36%); }
+.wh-card.when  { border-top: 4px solid #D97706; background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 36%); }
+.wh-card.how   { grid-column: 1 / -1; border-top: 4px solid #E11D48; background: linear-gradient(180deg, #FFF1F2 0%, #FFFFFF 28%); }
+
+.wh-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.wh-letter-badge { width: 38px; height: 38px; border-radius: 10px; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.92rem; flex-shrink: 0; }
+.wh-card.what  .wh-letter-badge { background: #2563EB; }
+.wh-card.why   .wh-letter-badge { background: #059669; }
+.wh-card.where .wh-letter-badge { background: #7C3AED; }
+.wh-card.when  .wh-letter-badge { background: #D97706; }
+.wh-card.how   .wh-letter-badge { background: #E11D48; }
+.wh-head h3 { margin: 0; font-family: "Inter", sans-serif; font-size: 1.08rem; font-weight: 700; }
+.wh-card p { margin: 0 0 10px; font-size: 0.93rem; color: #2D3B38; }
+.wh-card p:last-child { margin-bottom: 0; }
+
+.pillars-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+@media (max-width: 760px) { .pillars-row { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .pillars-row { grid-template-columns: 1fr; } }
+.pillar-mini { background: #ffffff; border: 1px solid #FECDD3; border-radius: 10px; padding: 13px; }
+.pillar-mini strong { display: block; font-size: 0.88rem; color: #BE123C; margin-bottom: 4px; }
+.pillar-mini span { font-size: 0.78rem; color: var(--muted); line-height: 1.4; display: block; }
+
+/* Placement Spotlight */
+.placement-card { background: #0B1317; border: 1px solid #1E2D38; border-radius: 16px; padding: 28px; color: #E2E8F0; box-shadow: 0 14px 34px rgba(11, 19, 23, 0.18); margin-bottom: 34px; }
+.placement-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid #1E2D38; padding-bottom: 16px; margin-bottom: 18px; }
+.placement-top h3 { margin: 0; color: #38BDF8; font-family: "Inter", sans-serif; font-size: 1.2rem; }
+.placement-badge { background: rgba(52, 211, 153, 0.14); color: #34D399; border: 1px solid rgba(52, 211, 153, 0.35); font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 12px; }
+.company-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
+.company-pill { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); color: #F8FAFC; font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 20px; }
+.interview-rounds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 740px) { .interview-rounds-grid { grid-template-columns: 1fr; } }
+.round-box { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 16px; }
+.round-box h4 { margin: 0 0 6px; font-family: "Inter", sans-serif; font-size: 0.92rem; color: #60A5FA; }
+.round-box p { margin: 0; font-size: 0.82rem; color: #CBD5E1; line-height: 1.5; }
+
+/* Real-time Grid */
+.realtime-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 38px; }
+@media (max-width: 720px) { .realtime-grid { grid-template-columns: 1fr; } }
+.rt-card { background: #ffffff; border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; gap: 16px; align-items: flex-start; box-shadow: 0 4px 16px rgba(20, 31, 36, 0.04); transition: transform .2s ease, border-color .2s ease; }
+.rt-card:hover { transform: translateY(-2px); border-color: var(--signal); }
+.rt-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--signal-light); border: 1px solid rgba(46, 140, 127, 0.25); display: flex; align-items: center; justify-content: center; font-size: 1.55rem; flex-shrink: 0; }
+.rt-body h4 { margin: 0 0 6px; font-family: "Inter", sans-serif; font-size: 1.02rem; color: var(--ink); }
+.rt-body p { margin: 0 0 8px; font-size: 0.87rem; color: #33413E; line-height: 1.52; }
+.rt-code-hint { font-family: "Fira Code", monospace; font-size: 0.74rem; color: var(--signal-dark); background: var(--paper); padding: 4px 8px; border-radius: 5px; display: inline-block; border: 1px solid var(--line-light); }
+
+/* Next Step CTA */
+.next-page-banner {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(46, 140, 127, 0.18));
+  border: 2px solid var(--signal);
+  border-radius: 16px;
+  padding: 32px 28px;
+  text-align: center;
+  margin: 40px 0 60px;
+  box-shadow: 0 10px 28px rgba(46, 140, 127, 0.1);
+}
+.next-page-banner h3 { font-size: 1.6rem; margin: 0 0 8px; color: var(--ink); }
+.next-page-banner p { max-width: 620px; margin: 0 auto 22px; color: #2D3B38; font-size: 0.96rem; }
+.cta-actions-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px; }
+.btn-course-next { background: #f59e0b; color: #1b1464 !important; font-size: 0.96rem; font-weight: 800; padding: 13px 26px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 5px 0 #b45309; transition: all .2s ease; }
+.btn-course-next:hover { transform: translateY(-2px); text-decoration: none; }
+.btn-syllabus-direct { background: var(--signal-dark); color: #ffffff !important; font-size: 0.92rem; font-weight: 700; padding: 12px 22px; border-radius: 10px; transition: all .2s ease; }
+.btn-syllabus-direct:hover { background: var(--signal); transform: translateY(-2px); text-decoration: none; }
+.btn-back-subjects { background: #ffffff; color: var(--ink); border: 1px solid var(--line); font-size: 0.9rem; font-weight: 600; padding: 11px 20px; border-radius: 10px; transition: all .2s ease; }
+.btn-back-subjects:hover { border-color: var(--signal); color: var(--signal-dark); text-decoration: none; }
+
+footer { border-top: 1px solid var(--line); padding: 36px 0 50px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 640px) {
+  nav.wrap { flex-direction: column; gap: 10px; }
+  nav ul { justify-content: center; gap: 10px; font-size: .82rem; }
+  .subject-hero-banner { padding: 26px 20px; }
+  .subject-hero-banner h1 { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="../index.html" class="brand">
+      <span class="brand-avatar"><img src="../premanand.jpeg" alt="Premanand S."></span>
+      <span class="name">Premanand S.</span>
+      <span class="degree-chip">Ph.D.</span>
+    </a>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+      <li><a href="../index.html#teaching">Teaching</a></li>
+      <li><a href="../interactive-learning.html" style="color:var(--signal-dark);font-weight:700;">Interactive Learning</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <div class="breadcrumb">
+    <a href="../interactive-learning.html">Interactive Learning</a>
+    <span class="sep">/</span>
+    <span>Python Programming</span>
+  </div>
+
+  <div class="jb">
+    <b>1 Overview</b><i>›</i><a href="python-bridge.html">2 Bonus Stage</a><i>›</i><a href="python-adventure.html">3 The Story</a><i>›</i><a href="python-content.html">4 Syllabus (21 Units)</a>
+  </div>
+
+  <!-- HERO BANNER -->
+  <section class="subject-hero-banner">
+    <div class="hero-badges-row">
+      <span class="code-chip">Python to AI · Phase 1 Track</span>
+      <span class="planned-chip">● 21 Units · 105 Topics · 3 Project Batches + Capstone</span>
+    </div>
+
+    <h1>Python Programming</h1>
+
+    <p class="hook">
+      &ldquo;Python is the Swiss Army knife of modern computing—clean enough to build your first game in 30 lines, fast enough to power backend APIs, and expressive enough to run the world’s AI.&rdquo;
+    </p>
+
+    <div class="hero-quick-jump">
+      <a href="#four-ws-one-h" class="jump-pill">1. 4W’s &amp; 1H</a>
+      <a href="#placement-spotlight" class="jump-pill">2. Placement Spotlight</a>
+      <a href="#real-time-importance" class="jump-pill">3. Real-Time Importance</a>
+      <a href="#next-stage" class="jump-pill">4. Bonus Stage &amp; Syllabus &rarr;</a>
+    </div>
+  </section>
+
+  <!-- SECTION 1: 4W's & 1H -->
+  <section id="four-ws-one-h">
+    <div class="section-title-block">
+      <span class="kicker">First Principles</span>
+      <h2>Understanding Python Through 4W’s &amp; 1H</h2>
+    </div>
+
+    <div class="wh-grid">
+      <div class="wh-card what">
+        <div class="wh-head">
+          <span class="wh-letter-badge">W1</span>
+          <h3>What is Python?</h3>
+        </div>
+        <p>
+          A high-level, readable, general-purpose programming language created by Guido van Rossum. You express ideas in clean English-like syntax while the Python runtime handles low-level memory plumbing.
+        </p>
+      </div>
+
+      <div class="wh-card why">
+        <div class="wh-head">
+          <span class="wh-letter-badge">W2</span>
+          <h3>Why learn it for AI, Web &amp; Games?</h3>
+        </div>
+        <p>
+          PyTorch, TensorFlow, scikit-learn, NumPy, Pandas, FastAPI, and Pygame all live natively in Python. C/C++ engines execute heavy matrix math underneath while you orchestrate intelligent workflows cleanly on top.
+        </p>
+      </div>
+
+      <div class="wh-card where">
+        <div class="wh-head">
+          <span class="wh-letter-badge">W3</span>
+          <h3>Where and Who uses it?</h3>
+        </div>
+        <p>
+          AI &amp; ML researchers, data scientists, backend API engineers, automation/DevOps teams, indie game prototypers, and quantitative analysts across startups and MAANG giants alike.
+        </p>
+      </div>
+
+      <div class="wh-card when">
+        <div class="wh-head">
+          <span class="wh-letter-badge">W4</span>
+          <h3>When is it the right choice?</h3>
+        </div>
+        <p>
+          Ideal for Data Science, AI pipelines, REST backends, automation scripts, and rapid prototypes. For bare-metal microcontrollers or ultra-low-latency engines, pair it with C, C++, or Rust.
+        </p>
+      </div>
+
+      <div class="wh-card how">
+        <div class="wh-head">
+          <span class="wh-letter-badge">1H</span>
+          <h3>How will you master all 21 Units?</h3>
+        </div>
+        <p>
+          Through four progressive stages—combining hands-on mini games, OOP, data-crunching libraries, interactive dashboards, and a final capstone:
+        </p>
+        <div class="pillars-row">
+          <div class="pillar-mini">
+            <strong>1. Core + Games (U1–8)</strong>
+            <span>Basics, lists/dicts/sets, functions, comprehensions &amp; Game Batch 1.</span>
+          </div>
+          <div class="pillar-mini">
+            <strong>2. OOP + APIs (U9–11)</strong>
+            <span>Classes, exceptions, JSON, <code>requests</code> &amp; Game Batch 2.</span>
+          </div>
+          <div class="pillar-mini">
+            <strong>3. Data Engines (U12–15)</strong>
+            <span>Vectorized NumPy arrays &amp; Pandas data wrangling pipelines.</span>
+          </div>
+          <div class="pillar-mini">
+            <strong>4. Visuals + Capstone (U16–21)</strong>
+            <span>Matplotlib, Seaborn, Plotly dashboards &amp; Grand Finale Capstone.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: PLACEMENT SPOTLIGHT -->
+  <section id="placement-spotlight">
+    <div class="section-title-block">
+      <span class="kicker">Career &amp; Interviews</span>
+      <h2>Placement Spotlight: What Companies Actually Test</h2>
+    </div>
+
+    <div class="placement-card">
+      <div class="placement-top">
+        <h3>💼 Python Mastery Across Product, Backend &amp; AI Roles</h3>
+        <span class="placement-badge">Placement Core</span>
+      </div>
+
+      <p style="margin:0 0 8px;color:#CBD5E1;font-size:0.9rem;">
+        Top recruiters rely on Python daily for backend services, data pipelines, and ML/DL systems:
+      </p>
+      <div class="company-tags">
+        <span class="company-pill">Google DeepMind</span>
+        <span class="company-pill">Netflix Data</span>
+        <span class="company-pill">Amazon ML</span>
+        <span class="company-pill">OpenAI / Anthropic</span>
+        <span class="company-pill">Flipkart / Swiggy</span>
+        <span class="company-pill">Nvidia</span>
+        <span class="company-pill">Zoho / Freshworks</span>
+      </div>
+
+      <div class="interview-rounds-grid">
+        <div class="round-box">
+          <h4>1. Coding &amp; DSA Round</h4>
+          <p>Strings, lists, dictionaries, sets, frequency counting with <code>Counter</code>, two pointers, sliding windows, and custom sorting keys.</p>
+        </div>
+        <div class="round-box">
+          <h4>2. Python Internals Deep Dive</h4>
+          <p>List vs. tuple mutability, mutable default argument traps, <code>*args</code>/<code>**kwargs</code>, decorators, lazy generators, and shallow vs. deep copy.</p>
+        </div>
+        <div class="round-box">
+          <h4>3. Data, Backend &amp; AI Rounds</h4>
+          <p>NumPy broadcasting, Pandas <code>groupby</code> &amp; <code>merge</code>, handling missing values, calling REST APIs, and defending your own capstone project.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: REAL-TIME IMPORTANCE -->
+  <section id="real-time-importance">
+    <div class="section-title-block">
+      <span class="kicker">Beyond Textbooks</span>
+      <h2>Python in Real Time, Beyond Academics</h2>
+    </div>
+
+    <div class="realtime-grid">
+      <div class="rt-card">
+        <div class="rt-icon">🎮</div>
+        <div class="rt-body">
+          <h4>Interactive Games &amp; Simulations</h4>
+          <p>Prototype logic games, Monty Hall probability simulators, and AI pattern-learning opponents cleanly in minutes.</p>
+          <span class="rt-code-hint">next_move = predict(history)</span>
+        </div>
+      </div>
+
+      <div class="rt-card">
+        <div class="rt-icon">🌐</div>
+        <div class="rt-body">
+          <h4>Live Backend APIs &amp; Dashboards</h4>
+          <p>Fetch real-time weather, finance, or campus data over JSON APIs and serve interactive Plotly dashboards.</p>
+          <span class="rt-code-hint">data = requests.get(url).json()</span>
+        </div>
+      </div>
+
+      <div class="rt-card">
+        <div class="rt-icon">🩺</div>
+        <div class="rt-body">
+          <h4>Biomedical Signals &amp; Healthcare AI</h4>
+          <p>Filter noisy ECG waveforms with NumPy/SciPy and train deep learning models to detect cardiac arrhythmias.</p>
+          <span class="rt-code-hint">clean_ecg = bandpass(raw_signal)</span>
+        </div>
+      </div>
+
+      <div class="rt-card">
+        <div class="rt-icon">🤖</div>
+        <div class="rt-body">
+          <h4>AI Assistants &amp; Workflow Automation</h4>
+          <p>Connect LLMs to local documents, clean thousands of messy CSVs automatically, and schedule reports.</p>
+          <span class="rt-code-hint">for f in Path("data").glob("*.csv"):</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: NEXT PAGE CTA -->
+  <section class="next-page-banner" id="next-stage">
+    <h3>Ready to See Python’s Three Superpowers in Action?</h3>
+    <p>
+      Don’t jump straight into dry syntax! Press START on our interactive <strong>Bonus Stage</strong> to see how one Python skillset powers an Arcade Game, a Backend API, and an AI Brain—then inspect the complete 21-unit syllabus.
+    </p>
+    <div class="cta-actions-row">
+      <a href="../interactive-learning.html" class="btn-back-subjects">&larr; All Subjects</a>
+      <a href="python-bridge.html" class="btn-course-next">🎮 Next: Enter Python Bonus Stage &rarr;</a>
+      <a href="python-content.html" class="btn-syllabus-direct">📚 Jump to 21-Unit Syllabus</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    &copy; 2026 Dr. Premanand S. &middot; Interactive Learning &middot; Python Programming
+  </div>
+</footer>
+
+</body>
+</html>

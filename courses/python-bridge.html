@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonus Stage — Game, Backend &amp; AI — Python — Dr. Premanand S.</title>
+<meta name="theme-color" content="#1F6459">
+<link rel="icon" href="../premanand.jpeg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700&display=swap" rel="stylesheet">
+
+<style>
+:root{--bg:#EEF2F1;--paper:#EEF2F1;--card:#fff;--ink:#141f24;--mute:#5B6B68;--muted:#5B6B68;--line:#C6D1CD;--brand:#1F6459;--signal:#2E8C7F;--signal-dark:#1F6459}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.7}
+h1,h2,h3,h4{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.28}
+a{color:var(--signal-dark);text-decoration:none}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+
+header{position:sticky;top:0;z-index:100;background:rgba(238,242,241,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);flex-shrink:0}
+.brand-avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid var(--signal);display:block;flex-shrink:0}
+.brand-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.brand .name{font-family:"Source Serif 4",serif;font-weight:700;font-size:1.05rem}
+.degree-chip{font-size:.68rem;font-weight:700;color:#fff;background:var(--signal-dark);padding:2px 7px;border-radius:12px;letter-spacing:.03em}
+nav ul{list-style:none;display:flex;align-items:center;gap:14px;margin:0;padding:0;font-size:.88rem;font-weight:500;flex-wrap:wrap}
+nav ul a{color:var(--ink);padding:4px 8px;border-radius:4px;white-space:nowrap}
+nav ul a:hover{color:var(--signal-dark);background:rgba(46,140,127,.08)}
+footer{border-top:1px solid var(--line);padding:36px 0 50px;text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
+@media(max-width:640px){nav.wrap{flex-direction:column;gap:10px}nav ul{justify-content:center;gap:10px;font-size:.82rem}}
+
+.crumb{font-size:.85rem;color:var(--mute);margin:16px 0 0}.crumb a{color:inherit}
+.jb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-size:.78rem;font-weight:700}
+.jb a,.jb span,.jb b{padding:5px 12px;border-radius:99px;text-decoration:none;border:1.5px solid var(--line);color:var(--mute)}
+.jb a:hover{border-color:var(--signal);color:var(--signal-dark)}
+.jb b{background:#f59e0b;border-color:#f59e0b;color:#1b1464}
+.jb i{font-style:normal;color:var(--mute)}
+
+/* Python 3-Engine Bridge Stage */
+.py-bridge{
+  position:relative;overflow:hidden;margin:14px 0 30px;border-radius:22px;padding:34px 28px 96px;color:#fff;
+  background:linear-gradient(145deg,#0F172A 0%,#1E3A8A 48%,#0F766E 100%);
+  box-shadow:0 18px 42px rgba(15,23,42,.22);
+}
+.py-bridge h1{margin:10px 0 12px;font-size:clamp(1.7rem,4.6vw,2.45rem);line-height:1.18;color:#fff}
+.py-tag{display:inline-block;background:#f59e0b;color:#1b1464;font:800 .74rem "Fira Code",monospace;letter-spacing:.08em;padding:4px 11px;border-radius:8px}
+.py-lines{margin:14px 0;max-width:700px;font-size:1.02rem;color:#E2E8F0}
+.py-lines p{margin:8px 0}.py-lines b{color:#FDE68A}
+
+/* 3 Pillars: Game + Backend + AI */
+.tri-engines{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 22px}
+@media(max-width:720px){.tri-engines{grid-template-columns:1fr}}
+.eng-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-top:4px solid var(--ec);border-radius:14px;padding:15px}
+.eng-card strong{display:block;font-size:.95rem;color:#fff;margin-bottom:4px}
+.eng-card span{display:block;font-size:.82rem;color:#E2E8F0;line-height:1.45;margin-bottom:8px}
+.eng-card code{font-family:"Fira Code",monospace;font-size:.74rem;background:rgba(15,23,42,.65);color:#6EE7B7;padding:3px 7px;border-radius:6px;display:inline-block}
+
+.py-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.py-chips span{background:rgba(255,255,255,.14);border-radius:99px;padding:4px 12px;font-size:.84rem}
+
+.py-btn{display:inline-block;background:#f59e0b;color:#1b1464;font-weight:800;text-decoration:none;padding:14px 28px;border-radius:14px;box-shadow:0 5px 0 #b45309;transition:.15s}
+.py-btn:hover{transform:translateY(-2px);text-decoration:none}
+.py-skip{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:.85rem}
+.py-skip a{color:#BAE6FD}
+
+/* Animated Bottom Strip */
+.py-track{position:absolute;left:0;right:0;bottom:0;height:54px;background:rgba(15,23,42,.68);border-top:3px solid #38BDF8;display:flex;align-items:center;overflow:hidden}
+.py-pulse{position:absolute;bottom:14px;left:-140px;font-family:"Fira Code",monospace;font-size:.85rem;font-weight:700;color:#6EE7B7;white-space:nowrap;animation:stream 11s linear infinite}
+.py-pulse.b{animation-delay:-5.5s;color:#FDE68A}
+@keyframes stream{to{left:105%}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="../index.html" class="brand">
+      <span class="brand-avatar"><img src="../premanand.jpeg" alt="Premanand S."></span>
+      <span class="name">Premanand S.</span>
+      <span class="degree-chip">Ph.D.</span>
+    </a>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+      <li><a href="../index.html#teaching">Teaching</a></li>
+      <li><a href="../interactive-learning.html" style="color:var(--signal-dark);font-weight:700;">Interactive Learning</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="wrap">
+  <p class="crumb"><a href="../interactive-learning.html">Interactive Learning</a> / <a href="python.html">Python Programming</a> / Bonus Stage</p>
+  <div class="jb"><a href="python.html">1 Overview</a><i>›</i><b>2 Bonus Stage</b><i>›</i><a href="python-adventure.html">3 The Story</a><i>›</i><a href="python-content.html">4 Syllabus (21 Units)</a></div>
+
+  <section class="py-bridge">
+    <span class="py-tag">🐍 BONUS STAGE · ONE LANGUAGE, THREE WORLDS</span>
+    <h1>Wait—how can one Python language build a Game, run a Backend API, and power Artificial Intelligence?</h1>
+
+    <div class="py-lines">
+      <p>Imagine opening a single app today: 🎮 You play a quick mini-game, 🌐 a live server fetches weather or campus scores, and 🤖 an AI brain predicts your next move.</p>
+      <p>Most students think those three worlds require three separate careers. In reality, <b>Python connects all three seamlessly</b>—and our 21-unit journey teaches you how to build each layer step by step.</p>
+    </div>
+
+    <div class="tri-engines">
+      <div class="eng-card" style="--ec:#F59E0B">
+        <strong>1. 🎮 Language &amp; Game Engine</strong>
+        <span>Clean syntax, loops, OOP &amp; logic—build FLAMES, Monty Hall, Hangman, and Snake &amp; Ladder.</span>
+        <code>if guess == secret: win()</code>
+      </div>
+      <div class="eng-card" style="--ec:#38BDF8">
+        <strong>2. 🌐 Backend &amp; API Pipeline</strong>
+        <span>Read JSON, handle exceptions, call live REST APIs with <code>requests</code>, and persist user scores.</span>
+        <code>res = requests.get(api).json()</code>
+      </div>
+      <div class="eng-card" style="--ec:#34D399">
+        <strong>3. 🤖 Data Science &amp; AI Brain</strong>
+        <span>Vectorize math with NumPy, clean tables with Pandas, visualize with Plotly, and train AI patterns.</span>
+        <code>df.groupby("team").mean()</code>
+      </div>
+    </div>
+
+    <div class="py-chips">
+      <span>🕹️ 3 Game &amp; Project Batches</span>
+      <span>🌐 Live JSON &amp; APIs</span>
+      <span>🧮 NumPy &amp; Pandas</span>
+      <span>📊 Plotly Dashboards</span>
+      <span>🏆 Grand Finale Capstone</span>
+    </div>
+
+    <a class="py-btn" href="python-adventure.html">▶ Press Start: Enter the Python Story (PulseBot Arena)</a>
+    <div class="py-skip">
+      <a href="python.html">&larr; Back to Overview</a>
+      <a href="python-content.html">Skip straight to 21-Unit Syllabus &rarr;</a>
+    </div>
+
+    <div class="py-track">
+      <span class="py-pulse">🎮 Game Loop Ready &nbsp;➜&nbsp; 🌐 JSON API Connected &nbsp;➜&nbsp; 🤖 NumPy + Pandas AI Active</span>
+      <span class="py-pulse b">🐍 import numpy as np &nbsp;|&nbsp; import pandas as pd &nbsp;|&nbsp; import plotly.express as px</span>
+    </div>
+  </section>
+</div>
+
+<footer><div class="wrap">&copy; 2026 Dr. Premanand S. &middot; Interactive Learning &middot; Python Programming</div></footer>
+</body>
+</html>

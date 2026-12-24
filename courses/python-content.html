@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Content — Python Programming (21 Units · 105 Topics) — Dr. Premanand S.</title>
+<meta name="description" content="Complete scenario-based 21-unit, 105-topic Python Programming curriculum unified through PyVerse Studio: Games, Backend APIs, Data Science & AI.">
+<meta name="author" content="Dr. Premanand S.">
+
+<link rel="icon" href="../premanand.jpeg" type="image/jpeg">
+<meta name="theme-color" content="#1F6459">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #141f24;
+  --paper: #EEF2F1;
+  --paper-alt: #E3E9E7;
+  --paper-card: #FFFFFF;
+  --line: #C6D1CD;
+  --line-light: rgba(198, 209, 205, 0.55);
+  --signal: #2E8C7F;
+  --signal-dark: #1F6459;
+  --signal-light: rgba(46, 140, 127, 0.1);
+  --muted: #5B6B68;
+
+  /* 6 Stage Accent Colors */
+  --s1: #2563EB; --s1-bg: #EFF6FF; --s1-bd: #BFDBFE;
+  --s2: #059669; --s2-bg: #ECFDF5; --s2-bd: #A7F3D0;
+  --s3: #D97706; --s3-bg: #FFFBEB; --s3-bd: #FDE68A;
+  --s4: #7C3AED; --s4-bg: #F5F3FF; --s4-bd: #DDD6FE;
+  --s5: #E11D48; --s5-bg: #FFF1F2; --s5-bd: #FECDD3;
+  --s6: #0F766E; --s6-bg: #F0FDFA; --s6-bd: #99F6E4;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.65; }
+h1, h2, h3, h4 { font-family: "Source Serif 4", "Georgia", serif; font-weight: 600; margin: 0 0 .4em; letter-spacing: -0.015em; }
+a { color: var(--signal-dark); text-decoration: none; transition: color .2s ease; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+/* Header */
+header { position: sticky; top: 0; z-index: 100; background: rgba(238, 242, 241, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+nav.wrap { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
+.brand:hover { text-decoration: none; }
+.brand-avatar { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; border: 2px solid var(--signal); display: block; flex-shrink: 0; }
+.brand-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.brand .name { font-family: "Source Serif 4", serif; font-weight: 700; font-size: 1.05rem; }
+.degree-chip { font-size: .68rem; font-weight: 700; color: #fff; background: var(--signal-dark); padding: 2px 7px; border-radius: 12px; letter-spacing: .03em; }
+nav ul { list-style: none; display: flex; align-items: center; gap: 14px; margin: 0; padding: 0; font-size: .88rem; font-weight: 500; flex-wrap: wrap; }
+nav a { color: var(--ink); padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
+nav a:hover { color: var(--signal-dark); background: rgba(46, 140, 127, 0.08); text-decoration: none; }
+
+/* Breadcrumb & Journey */
+.breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.84rem; font-weight: 600; color: var(--muted); margin: 22px 0 10px; }
+.breadcrumb span.sep { color: var(--line); }
+.jb { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 18px; font-size: .78rem; font-weight: 700; }
+.jb a, .jb span, .jb b { padding: 5px 12px; border-radius: 99px; border: 1.5px solid var(--line); color: var(--muted); text-decoration: none; }
+.jb a:hover { border-color: var(--signal); color: var(--signal-dark); }
+.jb b { background: #f59e0b; border-color: #f59e0b; color: #1b1464; }
+.jb i { font-style: normal; color: var(--muted); }
+
+/* Hero */
+.ecosystem-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 50%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: 18px;
+  padding: 34px 32px;
+  margin-bottom: 26px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+}
+.spec-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.spec-pill { font-family: "Fira Code", monospace; font-size: 0.74rem; font-weight: 600; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); color: #E2E8F0; padding: 4px 10px; border-radius: 6px; }
+.spec-pill.highlight { background: rgba(251, 191, 36, 0.18); border-color: rgba(251, 191, 36, 0.45); color: #FDE68A; }
+.ecosystem-hero h1 { color: #ffffff; font-size: 2.15rem; margin: 0 0 10px; }
+.ecosystem-hero p.lead { color: #CBD5E1; font-size: 0.98rem; max-width: 780px; margin: 0 0 20px; }
+
+.campus-modules-box { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px; padding: 16px 18px; }
+.campus-modules-title { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #6EE7B7; margin-bottom: 10px; }
+.campus-pills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+@media (max-width: 780px) { .campus-pills-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 460px) { .campus-pills-grid { grid-template-columns: 1fr; } }
+.campus-chip { background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; padding: 8px 10px; font-size: 0.77rem; font-weight: 600; color: #F1F5F9; }
+
+/* 6-Stage Evolution Pipeline */
+.evolution-card { background: #ffffff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(20, 31, 36, 0.05); }
+.evolution-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.evolution-head h2 { margin: 0; font-size: 1.32rem; color: var(--ink); }
+.evolution-head span { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+.evo-track { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; }
+@media (max-width: 860px) { .evo-track { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 520px) { .evo-track { grid-template-columns: repeat(2, 1fr); } }
+
+.evo-step { background: var(--paper); border: 2px solid var(--line); border-radius: 12px; padding: 12px 10px; text-align: left; cursor: pointer; font-family: inherit; transition: all .2s ease; }
+.evo-step:hover { transform: translateY(-2px); border-color: var(--sc); }
+.evo-step.active { border-color: var(--sc); background: var(--sbg); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+.evo-badge { display: inline-block; font-family: "Fira Code", monospace; font-size: 0.68rem; font-weight: 800; color: #fff; background: var(--sc); padding: 2px 7px; border-radius: 6px; margin-bottom: 5px; }
+.evo-step h4 { margin: 0 0 3px; font-family: "Inter", sans-serif; font-size: 0.85rem; color: var(--ink); }
+.evo-step p { margin: 0; font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
+
+/* Progress Bar Strip */
+.prog-bar-card { background: #ffffff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 20px; margin-bottom: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.prog-track { flex: 1 1 220px; height: 11px; background: #E2E8F0; border-radius: 99px; overflow: hidden; }
+.prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563EB, #059669, #F59E0B); transition: width .25s ease; }
+.reset-btn { border: 1.5px solid var(--signal-dark); background: #fff; color: var(--signal-dark); font: 700 .78rem "Inter", sans-serif; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+.reset-btn:hover { background: var(--signal-light); }
+
+/* Stage Panels */
+.stage-panel { display: none; background: #ffffff; border: 1px solid var(--line); border-top: 6px solid var(--sc); border-radius: 16px; padding: 26px; margin-bottom: 28px; box-shadow: 0 8px 24px rgba(20, 31, 36, 0.05); }
+.stage-panel.active { display: block; }
+
+.stage-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.stage-pill { display: inline-block; font-family: "Fira Code", monospace; font-size: 0.75rem; font-weight: 800; color: #fff; background: var(--sc); padding: 4px 12px; border-radius: 99px; margin-bottom: 6px; }
+.stage-head h2 { margin: 0; font-size: 1.58rem; color: var(--ink); }
+
+.scenario-banner { border-radius: 12px; padding: 16px 18px; margin-bottom: 20px; background: var(--sbg); border-left: 5px solid var(--sc); }
+.scenario-banner h4 { margin: 0 0 5px; font-family: "Inter", sans-serif; font-size: 0.94rem; color: var(--ink); }
+.scenario-banner p { margin: 0; font-size: 0.88rem; color: #2D3B38; }
+
+.unit-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.exp-btn { border: 1.5px solid var(--sc); background: #fff; color: var(--sc); font: 700 .78rem "Inter", sans-serif; padding: 6px 14px; border-radius: 99px; cursor: pointer; }
+.exp-btn:hover { background: var(--sbg); }
+
+/* Accordion Units & Topics */
+details.unit-acc { background: #FAFBFB; border: 1px solid var(--line); border-left: 5px solid var(--sc); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+details.unit-acc summary { cursor: pointer; padding: 13px 16px; font-weight: 700; font-size: 0.98rem; list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+details.unit-acc summary::-webkit-details-marker { display: none; }
+details.unit-acc summary::after { content: "+"; margin-left: auto; color: var(--sc); font-size: 1.2rem; font-weight: 800; }
+details.unit-acc[open] summary::after { content: "–"; }
+
+.u-badge { font-family: "Fira Code", monospace; font-size: 0.72rem; background: var(--sc); color: #fff; padding: 2px 8px; border-radius: 6px; }
+.u-meta { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+
+.unit-body { padding: 4px 18px 18px; border-top: 1px dashed var(--line); background: #ffffff; }
+.topic-block { margin-top: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line-light); }
+.topic-block:last-child { border-bottom: 0; padding-bottom: 0; }
+.topic-block h4 { font-family: "Inter", sans-serif; font-size: 0.93rem; font-weight: 700; color: var(--ink); margin: 0 0 8px; }
+
+.sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 7px 14px; list-style: none; margin: 0; padding: 0; }
+.sub-grid label { display: flex; align-items: flex-start; gap: 8px; font-size: 0.84rem; color: #2D3B38; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+.sub-grid label:hover { background: var(--paper); }
+.sub-grid input { margin-top: 4px; accent-color: var(--signal-dark); cursor: pointer; }
+.sub-grid b { font-family: "Fira Code", monospace; font-size: 0.75rem; color: var(--sc); }
+
+/* Code Teaser */
+.code-teaser { background: #0B1317; color: #E2E8F0; border-radius: 12px; padding: 16px 18px; margin-top: 18px; border: 1px solid #1E2D38; }
+.code-teaser-head { font-size: 0.76rem; font-weight: 700; color: #38BDF8; border-bottom: 1px solid #1E2D38; padding-bottom: 7px; margin-bottom: 10px; }
+.code-teaser pre { margin: 0; font-family: "Fira Code", monospace; font-size: 0.8rem; line-height: 1.55; overflow-x: auto; color: #D7F5EE; }
+
+.outcome-strip { margin-top: 18px; background: linear-gradient(135deg, rgba(46, 140, 127, 0.1), rgba(31, 100, 89, 0.18)); border: 1px solid var(--signal); border-radius: 10px; padding: 13px 16px; font-size: 0.88rem; }
+
+.bottom-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin: 28px 0 56px; font-weight: 600; font-size: 0.94rem; }
+footer { border-top: 1px solid var(--line); padding: 36px 0 50px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 640px) {
+  nav.wrap { flex-direction: column; gap: 10px; }
+  nav ul { justify-content: center; gap: 10px; font-size: .82rem; }
+  .ecosystem-hero { padding: 24px 20px; }
+  .ecosystem-hero h1 { font-size: 1.7rem; }
+  .stage-panel { padding: 18px 15px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="../index.html" class="brand">
+      <span class="brand-avatar"><img src="../premanand.jpeg" alt="Premanand S."></span>
+      <span class="name">Premanand S.</span>
+      <span class="degree-chip">Ph.D.</span>
+    </a>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+      <li><a href="../index.html#teaching">Teaching</a></li>
+      <li><a href="../interactive-learning.html" style="color:var(--signal-dark);font-weight:700;">Interactive Learning</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <div class="breadcrumb">
+    <a href="../interactive-learning.html">Interactive Learning</a>
+    <span class="sep">/</span>
+    <a href="python.html">Python Programming</a>
+    <span class="sep">/</span>
+    <span>Course Content (21 Units · 105 Topics)</span>
+  </div>
+
+  <div class="jb">
+    <a href="python.html">1 Overview</a><i>›</i><a href="python-bridge.html">2 Bonus Stage</a><i>›</i><a href="python-adventure.html">3 The Story</a><i>›</i><b>4 Syllabus (21 Units)</b>
+  </div>
+
+  <!-- HERO: UNIFYING PYTHON SCENARIO -->
+  <section class="ecosystem-hero">
+    <div class="spec-row">
+      <span class="spec-pill highlight">Track: Python to AI (Phase 1)</span>
+      <span class="spec-pill">21 Units &middot; 105 Topics</span>
+      <span class="spec-pill">3 Mini-Project Batches + Capstone</span>
+    </div>
+
+    <h1>PyVerse Studio: Games, Backend APIs &amp; AI Analytics</h1>
+    <p class="lead">
+      Instead of reading 21 disconnected chapters, every unit below powers one living <strong>PyVerse Studio</strong> ecosystem—starting with core Python &amp; beginner games, leveling up into OOP &amp; live JSON APIs, crunching datasets with NumPy &amp; Pandas, plotting interactive Plotly dashboards, and finishing with a full RPG Capstone.
+    </p>
+
+    <div class="campus-modules-box">
+      <div class="campus-modules-title">🐍 8 Real Modules You Will Build Across These 21 Units:</div>
+      <div class="campus-pills-grid">
+        <div class="campus-chip">🕹️ Arcade &amp; AI RPS Games</div>
+        <div class="campus-chip">🎲 Monty Hall Simulator</div>
+        <div class="campus-chip">🪜 OOP Snake &amp; Ladder</div>
+        <div class="campus-chip">📒 JSON Contact Manager</div>
+        <div class="campus-chip">🧮 Vectorized NumPy Engine</div>
+        <div class="campus-chip">🧹 Pandas Data Cleaner</div>
+        <div class="campus-chip">🌦️ Live Weather API Dashboard</div>
+        <div class="campus-chip">🏆 Grand Finale RPG Capstone</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6-STAGE INTERACTIVE SELECTOR -->
+  <section class="evolution-card">
+    <div class="evolution-head">
+      <h2>🔗 Select Any Learning Stage (All 21 Units Organized)</h2>
+      <span>Click a stage card to inspect its units, scenario &amp; sub-topics</span>
+    </div>
+
+    <div class="evo-track">
+      <button type="button" class="evo-step active" style="--sc:var(--s1);--sbg:var(--s1-bg)" onclick="selectStage(1,this)">
+        <span class="evo-badge">STAGE 1</span>
+        <h4>Core &amp; Flow</h4>
+        <p>Units 1–5: Setup, Types, Collections, Loops</p>
+      </button>
+      <button type="button" class="evo-step" style="--sc:var(--s2);--sbg:var(--s2-bg)" onclick="selectStage(2,this)">
+        <span class="evo-badge">STAGE 2</span>
+        <h4>Functions &amp; Games</h4>
+        <p>Units 6–8: Functions, 5 Games, Comprehensions</p>
+      </button>
+      <button type="button" class="evo-step" style="--sc:var(--s3);--sbg:var(--s3-bg)" onclick="selectStage(3,this)">
+        <span class="evo-badge">STAGE 3</span>
+        <h4>OOP, APIs &amp; Apps</h4>
+        <p>Units 9–11: OOP, JSON/APIs, 5 Mid Projects</p>
+      </button>
+      <button type="button" class="evo-step" style="--sc:var(--s4);--sbg:var(--s4-bg)" onclick="selectStage(4,this)">
+        <span class="evo-badge">STAGE 4</span>
+        <h4>NumPy &amp; Pandas</h4>
+        <p>Units 12–15: Arrays, Cleaning, Merging, Pipe</p>
+      </button>
+      <button type="button" class="evo-step" style="--sc:var(--s5);--sbg:var(--s5-bg)" onclick="selectStage(5,this)">
+        <span class="evo-badge">STAGE 5</span>
+        <h4>Visuals &amp; Dashboards</h4>
+        <p>Units 16–19: Matplotlib, Seaborn, Plotly, Data Apps</p>
+      </button>
+      <button type="button" class="evo-step" style="--sc:var(--s6);--sbg:var(--s6-bg)" onclick="selectStage(6,this)">
+        <span class="evo-badge">STAGE 6</span>
+        <h4>Capstone &amp; Recap</h4>
+        <p>Units 20–21: Grand Finale RPG &amp; AI Bridge</p>
+      </button>
+    </div>
+  </section>
+
+  <!-- SESSION-ONLY PROGRESS TRACKER -->
+  <div class="prog-bar-card">
+    <strong id="progText" style="font-size:.88rem;color:var(--signal-dark);">Session Progress: 0 / 0 sub-topics ticked</strong>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <button type="button" class="reset-btn" onclick="resetProgress()">↺ Clear Ticks</button>
+  </div>
+
+  <!-- DYNAMIC STAGE PANELS RENDERED HERE -->
+  <div id="stagesRoot"></div>
+
+  <div class="bottom-nav">
+    <a href="python-adventure.html">&larr; Back to Python Story</a>
+    <a href="../interactive-learning.html">All Subjects &rarr;</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Dr. Premanand S. &middot; Interactive Learning &middot; Python Programming</div>
+</footer>
+
+<script>
+const STAGES = [
+  {
+    id: 1,
+    color: 'var(--s1)', bg: 'var(--s1-bg)',
+    badge: 'STAGE 1 · UNITS 1–5',
+    title: 'Foundations, Collections & Control Flow',
+    scenarioTitle: 'PyVerse Scenario: Building the Studio Command Menu & User Profiles',
+    scenarioText: 'Before PulseBot can play games or fetch APIs, it needs a working environment (VS Code / Jupyter), variables, strings, lists/tuples/dicts/sets to organize player profiles, and loops/conditionals to respond intelligently.',
+    codeTitle: 'Stage 1 Preview — Profile Dictionary & Budget Filter',
+    code: `profile = {"name": "Arun", "skills": {"Python", "SQL"}}
+scores = [82, 91, 76, 95]
+for idx, val in enumerate(scores, start=1):
+    tag = "Top" if val >= 90 else "Pass"
+    print(f"Attempt {idx}: {val} -> {tag}")`,
+    outcome: 'Write clean, bug-free Python scripts using all 4 collection types, string slicing/f-strings, and loop patterns.',
+    units: [
+      {
+        num: 'Unit 1', name: 'INTRODUCTION', count: '1 topic',
+        topics: [
+          { t: '1.1 Getting Started: Full Roadmap, Tools Needed and What You’ll Become', subs: ['1.1.1 What Python is used for', '1.1.2 Course roadmap', '1.1.3 Tools needed', '1.1.4 Skills you will gain'] }
+        ]
+      },
+      {
+        num: 'Unit 2', name: 'ENVIRONMENT SETUP', count: '1 topic',
+        topics: [
+          { t: '2.1 Setting Up Python, VS Code & Jupyter Notebook', subs: ['2.1.1 Install Python', '2.1.2 VS Code and extensions', '2.1.3 Jupyter Notebook', '2.1.4 First program'] }
+        ]
+      },
+      {
+        num: 'Unit 3', name: 'PYTHON BASICS', count: '6 topics',
+        topics: [
+          { t: '3.1 Variables & Data Types', subs: ['3.1.1 Variables and naming', '3.1.2 int and float', '3.1.3 str', '3.1.4 bool', '3.1.5 type()', '3.1.6 Type casting'] },
+          { t: '3.2 Operators', subs: ['3.2.1 Arithmetic', '3.2.2 Comparison', '3.2.3 Logical', '3.2.4 Bitwise', '3.2.5 Assignment', '3.2.6 Walrus :='] },
+          { t: '3.3 User Input & Built-in Functions', subs: ['3.3.1 input()', '3.3.2 print()', '3.3.3 type() and id()', '3.3.4 isinstance()', '3.3.5 len()', '3.3.6 range()'] },
+          { t: '3.4 Strings', subs: ['3.4.1 Creating strings', '3.4.2 Indexing', '3.4.3 Slicing', '3.4.4 Escape characters'] },
+          { t: '3.5 String Methods', subs: ['3.5.1 Changing case', '3.5.2 strip', '3.5.3 split and join', '3.5.4 replace', '3.5.5 find and count', '3.5.6 startswith and endswith'] },
+          { t: '3.6 String Formatting', subs: ['3.6.1 % style', '3.6.2 .format()', '3.6.3 f-strings', '3.6.4 Template strings'] }
+        ]
+      },
+      {
+        num: 'Unit 4', name: 'COLLECTIONS', count: '9 topics',
+        topics: [
+          { t: '4.1 Lists', subs: ['4.1.1 Creating lists', '4.1.2 Indexing', '4.1.3 Slicing', '4.1.4 Nested lists'] },
+          { t: '4.2 List Methods', subs: ['4.2.1 append, insert, extend', '4.2.2 remove and pop', '4.2.3 sort and reverse', '4.2.4 copy'] },
+          { t: '4.3 Tuples', subs: ['4.3.1 Creating tuples', '4.3.2 Immutability', '4.3.3 Packing', '4.3.4 Unpacking'] },
+          { t: '4.4 Tuple Methods & When to Use Tuple over List', subs: ['4.4.1 count()', '4.4.2 index()', '4.4.3 Tuple vs list', '4.4.4 Use cases'] },
+          { t: '4.5 Dictionaries', subs: ['4.5.1 Creating dictionaries', '4.5.2 Accessing values', '4.5.3 Nested dictionaries', '4.5.4 Insertion order'] },
+          { t: '4.6 Dictionary Methods', subs: ['4.6.1 keys, values, items', '4.6.2 get and setdefault', '4.6.3 update and merge', '4.6.4 pop'] },
+          { t: '4.7 Sets', subs: ['4.7.1 Creating sets', '4.7.2 Set properties', '4.7.3 Union and intersection', '4.7.4 Difference and symmetric difference'] },
+          { t: '4.8 Set Methods', subs: ['4.8.1 add and update', '4.8.2 remove and discard', '4.8.3 issubset and issuperset', '4.8.4 isdisjoint'] },
+          { t: '4.9 Collection Type Conversion', subs: ['4.9.1 list() and tuple()', '4.9.2 set()', '4.9.3 dict()', '4.9.4 When to convert'] }
+        ]
+      },
+      {
+        num: 'Unit 5', name: 'CONTROL FLOW', count: '4 topics',
+        topics: [
+          { t: '5.1 Conditional Statements', subs: ['5.1.1 if statement', '5.1.2 if-else', '5.1.3 if-elif-else ladder', '5.1.4 Nested if', '5.1.5 Ternary operator'] },
+          { t: '5.2 Loops', subs: ['5.2.1 for loop', '5.2.2 while loop', '5.2.3 range() with start, stop, step', '5.2.4 enumerate()', '5.2.5 Real examples'] },
+          { t: '5.3 Loop Control', subs: ['5.3.1 break', '5.3.2 continue', '5.3.3 pass', '5.3.4 for-else and while-else'] },
+          { t: '5.4 Nested Loops & Loop Patterns', subs: ['5.4.1 Nested loops', '5.4.2 Star pyramids', '5.4.3 Number patterns', '5.4.4 Matrix traversal'] }
+        ]
+      }
+    ]
+  },
+  {
+    id: 2,
+    color: 'var(--s2)', bg: 'var(--s2-bg)',
+    badge: 'STAGE 2 · UNITS 6–8',
+    title: 'Functions, Game Batch 1 & Comprehensions',
+    scenarioTitle: 'PyVerse Scenario: Launching the Arcade Mini-Game Hub',
+    scenarioText: 'Now turn raw loops into modular functions (*args, **kwargs, lambda, recursion), build 5 playable mini-games including Monty Hall probability and AI Pattern-Learning Rock-Paper-Scissors, and write expressive Pythonic comprehensions.',
+    codeTitle: 'Stage 2 Preview — AI RPS Predictor + List Comprehension',
+    code: `beats = {"rock": "paper", "paper": "scissors", "scissors": "rock"}
+wins = [1 for you, bot in rounds if beats[bot] == you]
+# Lazy generator for huge simulations:
+sim_gen = (play_monty_hall(switch=True) for _ in range(100_000))`,
+    outcome: 'Modularize code with functions & closures, build 5 complete beginner games, and transform data cleanly with comprehensions.',
+    units: [
+      {
+        num: 'Unit 6', name: 'FUNCTIONS', count: '6 topics',
+        topics: [
+          { t: '6.1 Functions', subs: ['6.1.1 def and calling', '6.1.2 Parameters and arguments', '6.1.3 return values', '6.1.4 Default arguments', '6.1.5 Docstrings'] },
+          { t: '6.2 Advanced Functions', subs: ['6.2.1 *args', '6.2.2 **kwargs', '6.2.3 Keyword-only arguments', '6.2.4 Positional-only arguments'] },
+          { t: '6.3 Unpacking Operators', subs: ['6.3.1 * in calls', '6.3.2 ** in calls', '6.3.3 Starred assignment', '6.3.4 Unpacking in loops'] },
+          { t: '6.4 Scope & Namespaces', subs: ['6.4.1 Local', '6.4.2 Enclosing', '6.4.3 Global', '6.4.4 Built-in', '6.4.5 global and nonlocal'] },
+          { t: '6.5 Lambda, map(), filter(), zip(), reduce()', subs: ['6.5.1 lambda', '6.5.2 map()', '6.5.3 filter()', '6.5.4 zip()', '6.5.5 reduce()'] },
+          { t: '6.6 Recursion', subs: ['6.6.1 Base and recursive case', '6.6.2 Factorial', '6.6.3 Fibonacci', '6.6.4 Tower of Hanoi', '6.6.5 Tree traversal'] }
+        ]
+      },
+      {
+        num: 'Unit 7', name: 'GAME BATCH 1 — BEGINNER GAMES', count: '5 topics',
+        topics: [
+          { t: '7.1 Mini Project: FLAMES Love Calculator Between Two Names', subs: ['7.1.1 Letter cancelling', '7.1.2 Counting remaining letters', '7.1.3 FLAMES elimination', '7.1.4 Result display'] },
+          { t: '7.2 Mini Project: The Right Door Challenge (Monty Hall Problem)', subs: ['7.2.1 Problem rules', '7.2.2 Random door setup', '7.2.3 Stay or switch', '7.2.4 Simulating win rates'] },
+          { t: '7.3 Mini Project: Number Guessing Game (You vs Computer — Both Modes)', subs: ['7.3.1 You guess mode', '7.3.2 Computer guess mode', '7.3.3 Binary search idea', '7.3.4 Score and replay'] },
+          { t: '7.4 Mini Project: Rock Paper Scissors with AI Pattern Learning', subs: ['7.4.1 Game rules', '7.4.2 User and computer moves', '7.4.3 Recording move history', '7.4.4 Predicting the next move'] },
+          { t: '7.5 Mini Project: Mad Libs Story Generator', subs: ['7.5.1 Story template', '7.5.2 Collecting words', '7.5.3 Formatting the story', '7.5.4 Replay option'] }
+        ]
+      },
+      {
+        num: 'Unit 8', name: 'COMPREHENSIONS', count: '3 topics',
+        topics: [
+          { t: '8.1 List Comprehension', subs: ['8.1.1 Basic syntax', '8.1.2 With condition', '8.1.3 With if-else', '8.1.4 Nested comprehension', '8.1.5 Comparison with loops'] },
+          { t: '8.2 Dictionary & Set Comprehension', subs: ['8.2.1 Dictionary comprehension', '8.2.2 Set comprehension', '8.2.3 Filtering data', '8.2.4 Transforming data'] },
+          { t: '8.3 Generator Expressions', subs: ['8.3.1 Generator syntax', '8.3.2 Lazy evaluation', '8.3.3 Memory comparison', '8.3.4 When to use'] }
+        ]
+      }
+    ]
+  },
+  {
+    id: 3,
+    color: 'var(--s3)', bg: 'var(--s3-bg)',
+    badge: 'STAGE 3 · UNITS 9–11',
+    title: 'OOP, Production Python, APIs & Game Batch 2',
+    scenarioTitle: 'PyVerse Scenario: Scaling Into Backend APIs, Persistence & OOP Board Games',
+    scenarioText: 'Real software outlives a single script. You design reusable Python classes (inheritance, @property, dunder methods), safely handle files, JSON, exceptions, decorators, regex, and live HTTP requests—culminating in 5 intermediate OOP & storage projects.',
+    codeTitle: 'Stage 3 Preview — Safe API Client with Decorator & JSON',
+    code: `class WeatherClient:
+    def fetch_city(self, city: str) -> dict:
+        try:
+            r = requests.get(f"https://api.example.com/{city}", timeout=5)
+            r.raise_for_status()
+            return r.json()
+        except requests.RequestException as err:
+            return {"error": str(err)}`,
+    outcome: 'Architect clean OOP systems, consume live REST APIs, manage virtual environments, and build persistent JSON apps.',
+    units: [
+      {
+        num: 'Unit 9', name: 'OOP — OBJECT ORIENTED PROGRAMMING', count: '6 topics',
+        topics: [
+          { t: '9.1 Why OOP?', subs: ['9.1.1 Procedural vs object oriented', '9.1.2 Real-world analogy', '9.1.3 Class vs object', '9.1.4 When to use OOP'] },
+          { t: '9.2 Classes & Objects', subs: ['9.2.1 Defining a class', '9.2.2 __init__', '9.2.3 self', '9.2.4 Instance and class variables', '9.2.5 Methods'] },
+          { t: '9.3 Inheritance', subs: ['9.3.1 Single', '9.3.2 Multilevel', '9.3.3 Multiple', '9.3.4 super()', '9.3.5 Method resolution order'] },
+          { t: '9.4 Polymorphism', subs: ['9.4.1 Method overriding', '9.4.2 Duck typing', '9.4.3 Operator overloading'] },
+          { t: '9.5 Encapsulation', subs: ['9.5.1 Public', '9.5.2 Protected', '9.5.3 Private', '9.5.4 Getters and setters', '9.5.5 @property'] },
+          { t: '9.6 Dunder / Magic Methods', subs: ['9.6.1 __str__ and __repr__', '9.6.2 __len__', '9.6.3 __eq__', '9.6.4 __add__'] }
+        ]
+      },
+      {
+        num: 'Unit 10', name: 'ADVANCED PYTHON', count: '16 topics',
+        topics: [
+          { t: '10.1 Modules & Packages', subs: ['10.1.1 import, from, as', '10.1.2 __name__', '10.1.3 Your own module', '10.1.4 Packages'] },
+          { t: '10.2 File Handling', subs: ['10.2.1 open and modes', '10.2.2 Read', '10.2.3 Write and append', '10.2.4 with statement', '10.2.5 CSV', '10.2.6 JSON files'] },
+          { t: '10.3 json Module Deep Dive', subs: ['10.3.1 dumps and loads', '10.3.2 Nested JSON', '10.3.3 Pretty printing', '10.3.4 JSON from APIs'] },
+          { t: '10.4 Exception Handling', subs: ['10.4.1 try and except', '10.4.2 else', '10.4.3 finally', '10.4.4 raise', '10.4.5 Custom exceptions'] },
+          { t: '10.5 Decorators', subs: ['10.5.1 Functions as objects', '10.5.2 Writing a decorator', '10.5.3 Arguments in decorators', '10.5.4 Chaining', '10.5.5 Real uses'] },
+          { t: '10.6 Iterators & Generators', subs: ['10.6.1 Iterable vs iterator', '10.6.2 next()', '10.6.3 yield', '10.6.4 Lazy pipelines'] },
+          { t: '10.7 collections Module', subs: ['10.7.1 Counter', '10.7.2 defaultdict', '10.7.3 OrderedDict', '10.7.4 deque', '10.7.5 namedtuple'] },
+          { t: '10.8 itertools Module', subs: ['10.8.1 chain', '10.8.2 product', '10.8.3 permutations and combinations', '10.8.4 groupby', '10.8.5 islice'] },
+          { t: '10.9 random Module Deep Dive', subs: ['10.9.1 seed', '10.9.2 randint', '10.9.3 choice and sample', '10.9.4 shuffle', '10.9.5 Distributions'] },
+          { t: '10.10 math & cmath Module', subs: ['10.10.1 Common functions', '10.10.2 Constants', '10.10.3 Rounding', '10.10.4 Complex numbers with cmath'] },
+          { t: '10.11 datetime Module', subs: ['10.11.1 Date and time objects', '10.11.2 timedelta', '10.11.3 strftime', '10.11.4 strptime', '10.11.5 Time zones'] },
+          { t: '10.12 os & sys Module', subs: ['10.12.1 File paths', '10.12.2 Directories', '10.12.3 Environment variables', '10.12.4 Command-line arguments'] },
+          { t: '10.13 re Module', subs: ['10.13.1 match and search', '10.13.2 findall', '10.13.3 sub', '10.13.4 Groups', '10.13.5 Common patterns'] },
+          { t: '10.14 typing Module', subs: ['10.14.1 Basic type hints', '10.14.2 List and Dict', '10.14.3 Optional and Union', '10.14.4 Callable'] },
+          { t: '10.15 requests Library', subs: ['10.15.1 GET', '10.15.2 POST', '10.15.3 Status codes', '10.15.4 JSON responses', '10.15.5 Error handling'] },
+          { t: '10.16 Virtual Environments & pip', subs: ['10.16.1 Creating a venv', '10.16.2 Activating it', '10.16.3 pip install', '10.16.4 requirements.txt'] }
+        ]
+      },
+      {
+        num: 'Unit 11', name: 'GAME BATCH 2 — INTERMEDIATE PROJECTS', count: '5 topics',
+        topics: [
+          { t: '11.1 Mini Project: Hangman with ASCII Art & Word Categories Loaded from File', subs: ['11.1.1 Word categories from file', '11.1.2 Guess checking', '11.1.3 ASCII art stages', '11.1.4 Win and lose logic'] },
+          { t: '11.2 Mini Project: Python Quiz Game with Timer, Levels & JSON Leaderboard', subs: ['11.2.1 Question bank', '11.2.2 Timer', '11.2.3 Difficulty levels', '11.2.4 JSON leaderboard'] },
+          { t: '11.3 Mini Project: Password Generator & Strength Checker Tool', subs: ['11.3.1 Random generation', '11.3.2 Character rules', '11.3.3 Strength scoring', '11.3.4 Suggestions'] },
+          { t: '11.4 Mini Project: Snake & Ladder Full Board Game (OOP Design)', subs: ['11.4.1 Board class', '11.4.2 Player class', '11.4.3 Dice and turns', '11.4.4 Snakes and ladders rules'] },
+          { t: '11.5 Mini Project: Contact Book App — Add, Search, Update, Delete with JSON Storage', subs: ['11.5.1 Add', '11.5.2 Search', '11.5.3 Update', '11.5.4 Delete', '11.5.5 JSON storage'] }
+        ]
+      }
+    ]
+  },
+  {
+    id: 4,
+    color: 'var(--s4)', bg: 'var(--s4-bg)',
+    badge: 'STAGE 4 · UNITS 12–15',
+    title: 'NumPy & Pandas: High-Speed Data Science Engine',
+    scenarioTitle: 'PyVerse Scenario: Processing Telemetry, Sensor Arrays & Messy Tables',
+    scenarioText: 'Enter the core Data Science engine! Replace slow Python loops with C-level vectorized NumPy arrays, optimize memory, then master Pandas cleaning, merging, time-series resampling, and reusable .pipe() analytical workflows.',
+    codeTitle: 'Stage 4 Preview — Vectorized NumPy + Pandas Pipe Workflow',
+    code: `norm = (signals - signals.mean(axis=0)) / signals.std(axis=0)
+summary = (df.dropna(subset=["amount"])
+             .assign(month=pd.to_datetime(df["date"]).dt.to_period("M"))
+             .groupby(["month", "category"])["amount"].sum())`,
+    outcome: 'Write production-grade NumPy & Pandas pipelines capable of cleaning, merging, and profiling large datasets fast.',
+    units: [
+      {
+        num: 'Unit 12', name: 'NUMPY — CORE', count: '7 topics',
+        topics: [
+          { t: '12.1 NumPy Intro', subs: ['12.1.1 Why NumPy', '12.1.2 ndarray vs list', '12.1.3 Installation', '12.1.4 Shape and dtype'] },
+          { t: '12.2 NumPy Arrays', subs: ['12.2.1 zeros and ones', '12.2.2 arange', '12.2.3 linspace', '12.2.4 eye', '12.2.5 Random arrays'] },
+          { t: '12.3 NumPy Indexing & Slicing', subs: ['12.3.1 1D indexing', '12.3.2 2D and 3D slicing', '12.3.3 Boolean masking', '12.3.4 Fancy indexing'] },
+          { t: '12.4 NumPy Operations', subs: ['12.4.1 Element-wise math', '12.4.2 Vectorization', '12.4.3 Broadcasting rules', '12.4.4 Universal functions'] },
+          { t: '12.5 NumPy Statistical & Linear Algebra', subs: ['12.5.1 mean and std', '12.5.2 dot', '12.5.3 matmul', '12.5.4 linalg module'] },
+          { t: '12.6 NumPy Array Manipulation', subs: ['12.6.1 concatenate', '12.6.2 stack', '12.6.3 split', '12.6.4 reshape', '12.6.5 flatten and ravel'] },
+          { t: '12.7 NumPy Sorting & Searching', subs: ['12.7.1 sort', '12.7.2 argsort', '12.7.3 unique', '12.7.4 where', '12.7.5 argmin and argmax'] }
+        ]
+      },
+      {
+        num: 'Unit 13', name: 'NUMPY — ADVANCED & AUTOMATION', count: '6 topics',
+        topics: [
+          { t: '13.1 np.where & np.select', subs: ['13.1.1 np.where', '13.1.2 Nested np.where', '13.1.3 np.select', '13.1.4 Loop comparison'] },
+          { t: '13.2 np.vectorize & np.frompyfunc', subs: ['13.2.1 np.vectorize', '13.2.2 np.frompyfunc', '13.2.3 Output types', '13.2.4 Performance limits'] },
+          { t: '13.3 np.apply_along_axis & np.piecewise', subs: ['13.3.1 apply_along_axis', '13.3.2 Axis choice', '13.3.3 piecewise'] },
+          { t: '13.4 NumPy Memory Optimization', subs: ['13.4.1 dtype', '13.4.2 astype', '13.4.3 Views vs copies', '13.4.4 np.save and np.load'] },
+          { t: '13.5 NumPy Random Module', subs: ['13.5.1 Generators and seeds', '13.5.2 Distributions', '13.5.3 Sampling', '13.5.4 Shuffling'] },
+          { t: '13.6 NumPy Structured & Record Arrays', subs: ['13.6.1 Structured dtypes', '13.6.2 Field access', '13.6.3 Record arrays', '13.6.4 Sorting by field'] }
+        ]
+      },
+      {
+        num: 'Unit 14', name: 'PANDAS — CORE', count: '9 topics',
+        topics: [
+          { t: '14.1 Pandas Intro', subs: ['14.1.1 Series', '14.1.2 DataFrame', '14.1.3 CSV and Excel', '14.1.4 JSON', '14.1.5 SQL'] },
+          { t: '14.2 Pandas Selection', subs: ['14.2.1 loc', '14.2.2 iloc', '14.2.3 at and iat', '14.2.4 Filtering rows', '14.2.5 Selecting columns'] },
+          { t: '14.3 Pandas Cleaning', subs: ['14.3.1 Finding missing values', '14.3.2 Filling and dropping', '14.3.3 Duplicates', '14.3.4 Replacing', '14.3.5 Interpolating'] },
+          { t: '14.4 Pandas Transformation', subs: ['14.4.1 apply', '14.4.2 map (element-wise)', '14.4.3 replace', '14.4.4 rename', '14.4.5 astype'] },
+          { t: '14.5 Pandas Aggregation', subs: ['14.5.1 groupby', '14.5.2 agg', '14.5.3 pivot_table', '14.5.4 crosstab', '14.5.5 value_counts'] },
+          { t: '14.6 Pandas Merging & Joining', subs: ['14.6.1 merge', '14.6.2 join', '14.6.3 concat', '14.6.4 Inner, outer, left, right'] },
+          { t: '14.7 Pandas DateTime', subs: ['14.7.1 to_datetime', '14.7.2 DatetimeIndex', '14.7.3 resample', '14.7.4 Time-based slicing'] },
+          { t: '14.8 Pandas String Accessor', subs: ['14.8.1 str.contains', '14.8.2 str.extract', '14.8.3 str.replace', '14.8.4 str.split'] },
+          { t: '14.9 Pandas Built-in Plotting', subs: ['14.9.1 .plot()', '14.9.2 .hist()', '14.9.3 .boxplot()', '14.9.4 Labels and titles'] }
+        ]
+      },
+      {
+        num: 'Unit 15', name: 'PANDAS — ADVANCED & AUTOMATION', count: '7 topics',
+        topics: [
+          { t: '15.1 Method Chaining & pipe()', subs: ['15.1.1 Method chaining', '15.1.2 assign()', '15.1.3 pipe()', '15.1.4 Reusable pipelines'] },
+          { t: '15.2 pd.eval() & query()', subs: ['15.2.1 query()', '15.2.2 eval()', '15.2.3 Using variables', '15.2.4 When it is faster'] },
+          { t: '15.3 Window Functions', subs: ['15.3.1 rolling()', '15.3.2 expanding()', '15.3.3 ewm()', '15.3.4 Moving averages'] },
+          { t: '15.4 cut(), qcut(), explode(), get_dummies()', subs: ['15.4.1 cut()', '15.4.2 qcut()', '15.4.3 explode()', '15.4.4 get_dummies()'] },
+          { t: '15.5 Pandas Styling & Conditional Formatting', subs: ['15.5.1 Highlighting', '15.5.2 Gradients', '15.5.3 Bars', '15.5.4 Number formats'] },
+          { t: '15.6 ydata-profiling', subs: ['15.6.1 Installation', '15.6.2 Generating a report', '15.6.3 Reading the report', '15.6.4 Limitations'] },
+          { t: '15.7 Pandas Performance & Optimization', subs: ['15.7.1 Memory usage', '15.7.2 Categoricals', '15.7.3 Chunking', '15.7.4 option_context'] }
+        ]
+      }
+    ]
+  },
+  {
+    id: 5,
+    color: 'var(--s5)', bg: 'var(--s5-bg)',
+    badge: 'STAGE 5 · UNITS 16–19',
+    title: 'Matplotlib, Seaborn, Plotly & Real Data Projects',
+    scenarioTitle: 'PyVerse Scenario: Live Dashboards, Weather APIs & Sports/Netflix Storytelling',
+    scenarioText: 'Bring insights to life! Master static scientific plots in Matplotlib, statistical heatmaps & distributions in Seaborn, interactive zoomable dashboards in Plotly, and ship 3 flagship Data Science projects.',
+    codeTitle: 'Stage 5 Preview — Interactive Plotly Analytics from Live API',
+    code: `fig = px.bar(expenses_df, x="category", y="amount",
+             color="month", barmode="group",
+             title="Monthly Expense Breakdown")
+fig.update_layout(hovermode="x unified")`,
+    outcome: 'Communicate complex patterns visually through interactive dashboards, live API weather trackers, and compelling data stories.',
+    units: [
+      {
+        num: 'Unit 16', name: 'MATPLOTLIB', count: '3 topics',
+        topics: [
+          { t: '16.1 Matplotlib Basics', subs: ['16.1.1 Line', '16.1.2 Bar', '16.1.3 Scatter', '16.1.4 Histogram', '16.1.5 Pie'] },
+          { t: '16.2 Matplotlib Subplots & Customization', subs: ['16.2.1 Figure and Axes', '16.2.2 subplots', '16.2.3 Titles and labels', '16.2.4 Legends', '16.2.5 Grid'] },
+          { t: '16.3 Matplotlib Advanced', subs: ['16.3.1 Twin axes', '16.3.2 Annotations', '16.3.3 Styles', '16.3.4 High-resolution saving'] }
+        ]
+      },
+      {
+        num: 'Unit 17', name: 'SEABORN', count: '3 topics',
+        topics: [
+          { t: '17.1 Seaborn Distribution Plots', subs: ['17.1.1 histplot', '17.1.2 kdeplot', '17.1.3 boxplot', '17.1.4 violinplot'] },
+          { t: '17.2 Seaborn Categorical Plots', subs: ['17.2.1 barplot', '17.2.2 countplot', '17.2.3 stripplot', '17.2.4 swarmplot', '17.2.5 pointplot'] },
+          { t: '17.3 Seaborn Advanced', subs: ['17.3.1 heatmap', '17.3.2 pairplot', '17.3.3 clustermap', '17.3.4 FacetGrid', '17.3.5 Themes and palettes'] }
+        ]
+      },
+      {
+        num: 'Unit 18', name: 'PLOTLY — INTERACTIVE VISUALIZATION', count: '2 topics',
+        topics: [
+          { t: '18.1 Plotly Basics', subs: ['18.1.1 Line', '18.1.2 Bar', '18.1.3 Scatter', '18.1.4 Pie', '18.1.5 Hover and zoom'] },
+          { t: '18.2 Plotly Advanced', subs: ['18.2.1 Subplots', '18.2.2 Animations', '18.2.3 Choropleth maps', '18.2.4 Express vs Graph Objects'] }
+        ]
+      },
+      {
+        num: 'Unit 19', name: 'GAME BATCH 3 — ADVANCED DATA PROJECTS', count: '3 topics',
+        topics: [
+          { t: '19.1 Mini Project: Personal Expense Tracker with Pandas + NumPy + Plotly Analytics', subs: ['19.1.1 Data entry', '19.1.2 Cleaning with Pandas', '19.1.3 Calculations with NumPy', '19.1.4 Plotly charts'] },
+          { t: '19.2 Mini Project: Live Weather Dashboard using requests API + Pandas + Plotly', subs: ['19.2.1 Getting an API key', '19.2.2 Fetching data', '19.2.3 Preparing tables', '19.2.4 Dashboard charts'] },
+          { t: '19.3 Mini Project: Sports / IPL / Netflix Data Analysis — Tell a Story with Data', subs: ['19.3.1 Choosing a dataset', '19.3.2 Cleaning', '19.3.3 Exploring questions', '19.3.4 Charts', '19.3.5 Telling the story'] }
+        ]
+      }
+    ]
+  },
+  {
+    id: 6,
+    color: 'var(--s6)', bg: 'var(--s6-bg)',
+    badge: 'STAGE 6 · UNITS 20–21',
+    title: 'Grand Finale Capstone & AI Launchpad',
+    scenarioTitle: 'PyVerse Finale: Architecting a Complete Save-Capable RPG & Stepping Into AI',
+    scenarioText: 'Bring everything full-circle: design a multi-room RPG world with OOP classes, combat mechanics, JSON save/load persistence, and unit tests—then consolidate your Python + Data stack to transition smoothly into Statistics & Machine Learning.',
+    codeTitle: 'Stage 6 Preview — Capstone World Engine & Save State',
+    code: `class GameEngine:
+    def save_game(self, path="save.json"):
+        state = {"room": self.current_room.id, "hp": self.player.hp}
+        with open(path, "w") as f:
+            json.dump(state, f, indent=2)`,
+    outcome: 'Graduate from Python Phase 1 with a complete portfolio capstone, 13+ mini-projects, and full readiness for Statistics & ML.',
+    units: [
+      {
+        num: 'Unit 20', name: 'GRAND FINALE — CAPSTONE', count: '2 topics',
+        topics: [
+          { t: '20.1 Grand Finale Part 1', subs: ['20.1.1 Story and world design', '20.1.2 Class design', '20.1.3 Rooms and items', '20.1.4 Combat rules'] },
+          { t: '20.2 Grand Finale Part 2', subs: ['20.2.1 Player actions', '20.2.2 Game loop', '20.2.3 Save and load', '20.2.4 Testing'] }
+        ]
+      },
+      {
+        num: 'Unit 21', name: 'PHASE RECAP', count: '1 topic',
+        topics: [
+          { t: '21.1 Python Phase Complete Recap', subs: ['21.1.1 Core Python recap', '21.1.2 Libraries recap', '21.1.3 Project recap', '21.1.4 Preview of Statistics'] }
+        ]
+      }
+    ]
+  }
+];
+
+let checkedSet = new Set();
+
+function renderStages() {
+  const root = document.getElementById('stagesRoot');
+  let totalSubs = 0;
+
+  root.innerHTML = STAGES.map((st, sIdx) => {
+    const unitsHtml = st.units.map((u, uIdx) => {
+      const topicsHtml = u.topics.map(tp => {
+        const subsHtml = tp.subs.map(sub => {
+          totalSubs++;
+          const key = sub.split(' ')[0];
+          return `<li><label><input type="checkbox" data-k="${key}" onchange="toggleSub('${key}', this.checked)"> <span><b>${key}</b> ${sub.substring(key.length).trim()}</span></label></li>`;
+        }).join('');
+        return `<div class="topic-block"><h4>${tp.t}</h4><ul class="sub-grid">${subsHtml}</ul></div>`;
+      }).join('');
+
+      return `<details class="unit-acc" ${uIdx === 0 ? 'open' : ''}>
+        <summary><span class="u-badge">${u.num}</span><span>${u.name}</span><span class="u-meta">${u.count}</span></summary>
+        <div class="unit-body">${topicsHtml}</div>
+      </details>`;
+    }).join('');
+
+    return `<section class="stage-panel ${sIdx === 0 ? 'active' : ''}" id="stage-${st.id}" style="--sc:${st.color};--sbg:${st.bg}">
+      <div class="stage-head">
+        <div>
+          <span class="stage-pill">${st.badge}</span>
+          <h2>${st.title}</h2>
+        </div>
+      </div>
+      <div class="scenario-banner">
+        <h4>🎯 ${st.scenarioTitle}</h4>
+        <p>${st.scenarioText}</p>
+      </div>
+      <div class="unit-actions">
+        <strong style="font-size:.9rem;color:var(--ink);">Units &amp; Sub-Topics in This Stage:</strong>
+        <button type="button" class="exp-btn" onclick="toggleAllUnits(${st.id}, this)">Expand All Units</button>
+      </div>
+      ${unitsHtml}
+      <div class="code-teaser">
+        <div class="code-teaser-head">💻 ${st.codeTitle}</div>
+        <pre>${st.code.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</pre>
+      </div>
+      <div class="outcome-strip">
+        <strong>🏁 Stage Outcome:</strong> ${st.outcome}
+      </div>
+    </section>`;
+  }).join('');
+
+  window.__TOTAL_SUBS = totalSubs;
+  updateProgress();
+}
+
+function selectStage(id, btn) {
+  document.querySelectorAll('.evo-step').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('stage-' + id);
+  if (target) target.classList.add('active');
+}
+
+function toggleAllUnits(stageId, btn) {
+  const panel = document.getElementById('stage-' + stageId);
+  const details = panel.querySelectorAll('details.unit-acc');
+  const openNow = btn.dataset.open !== '1';
+  details.forEach(d => d.open = openNow);
+  btn.dataset.open = openNow ? '1' : '0';
+  btn.textContent = openNow ? 'Collapse All Units' : 'Expand All Units';
+}
+
+function toggleSub(key, isChecked) {
+  if (isChecked) checkedSet.add(key);
+  else checkedSet.delete(key);
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = window.__TOTAL_SUBS || 0;
+  const done = checkedSet.size;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('progText').textContent = `Session Progress: ${done} / ${total} sub-topics ticked (${pct}%)`;
+  document.getElementById('progFill').style.width = pct + '%';
+}
+
+function resetProgress() {
+  checkedSet.clear();
+  document.querySelectorAll('.sub-grid input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+  updateProgress();
+}
+
+window.addEventListener('pagehide', resetProgress);
+renderStages();
+</script>
+</body>
+</html>
