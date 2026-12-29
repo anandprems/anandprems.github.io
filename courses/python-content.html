@@ -148,6 +148,12 @@ details.unit-acc[open] summary::after { content: "–"; }
 .sub-grid label:hover { background: var(--paper); }
 .sub-grid input { margin-top: 4px; accent-color: var(--signal-dark); cursor: pointer; }
 .sub-grid b { font-family: "Fira Code", monospace; font-size: 0.75rem; color: var(--sc); }
+.deep-pill {
+  display: inline-block; margin-left: 6px; font-size: 0.71rem; font-weight: 800;
+  background: var(--sc); color: #ffffff !important; padding: 2px 9px; border-radius: 99px;
+  text-decoration: none !important; vertical-align: middle;
+}
+.deep-pill:hover { opacity: 0.9; }
 
 /* Code Teaser */
 .code-teaser { background: #0B1317; color: #E2E8F0; border-radius: 12px; padding: 16px 18px; margin-top: 18px; border: 1px solid #1E2D38; }
@@ -311,7 +317,12 @@ for idx, val in enumerate(scores, start=1):
       {
         num: 'Unit 1', name: 'INTRODUCTION', count: '1 topic',
         topics: [
-          { t: '1.1 Getting Started: Full Roadmap, Tools Needed and What You’ll Become', subs: ['1.1.1 What Python is used for', '1.1.2 Course roadmap', '1.1.3 Tools needed', '1.1.4 Skills you will gain'] }
+          { t: '1.1 Getting Started: Full Roadmap, Tools Needed and What You’ll Become', subs: [
+            { text: '1.1.1 What Python is used for', href: 'python-u1-t1.html' },
+            '1.1.2 Course roadmap',
+            '1.1.3 Tools needed',
+            '1.1.4 Skills you will gain'
+          ] }
         ]
       },
       {
@@ -616,10 +627,13 @@ function renderStages() {
   root.innerHTML = STAGES.map((st, sIdx) => {
     const unitsHtml = st.units.map((u, uIdx) => {
       const topicsHtml = u.topics.map(tp => {
-        const subsHtml = tp.subs.map(sub => {
+        const subsHtml = tp.subs.map(item => {
           totalSubs++;
-          const key = sub.split(' ')[0];
-          return `<li><label><input type="checkbox" data-k="${key}" onchange="toggleSub('${key}', this.checked)"> <span><b>${key}</b> ${sub.substring(key.length).trim()}</span></label></li>`;
+          const subText = typeof item === 'string' ? item : item.text;
+          const href = typeof item === 'object' && item.href ? item.href : null;
+          const key = subText.split(' ')[0];
+          const linkHtml = href ? ` <a href="${href}" class="deep-pill">🔍 Deep Dive &rarr;</a>` : '';
+          return `<li><label><input type="checkbox" data-k="${key}" onchange="toggleSub('${key}', this.checked)"> <span><b>${key}</b> ${subText.substring(key.length).trim()}${linkHtml}</span></label></li>`;
         }).join('');
         return `<div class="topic-block"><h4>${tp.t}</h4><ul class="sub-grid">${subsHtml}</ul></div>`;
       }).join('');
